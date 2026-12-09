@@ -8,9 +8,9 @@
 
 | URL | File | What it shows |
 |---|---|---|
-| `/` | [`page.tsx`](page.tsx) | Home: Hero → KPI strip → Upcoming Events → Community → Testimonials |
-| `/about` | [`about/page.tsx`](about/page.tsx) | Short intro to the community. Full page coming soon |
-| `/events` | [`events/page.tsx`](events/page.tsx) | Intro plus the Upcoming Events panel (sample data until the Meetup sync) |
+| `/` | [`page.tsx`](page.tsx) | Home: Hero → KPI strip → Upcoming Events → Our focus (AI system on a circuit board) → Community → Testimonials |
+| `/about` | [`about/page.tsx`](about/page.tsx) | Header with landmark banner, mission, vision and goals, how we differ, India map, leadership. See [`about/README.md`](about/README.md) |
+| `/events` | [`events/page.tsx`](events/page.tsx) | Next-up hero with countdown, then Upcoming (live from Meetup, refreshed every 24 hours) and Past events with filters and search. See [`events/README.md`](events/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Placeholder for hands-on challenges, levels and badges |
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) |
 
@@ -28,12 +28,14 @@ Any other URL shows Next.js's built-in "page not found".
 | Section | Classes |
 |---|---|
 | Layout | `.wrap` – the page container. Grows with the screen up to 1600px, side padding `clamp(16px, 4vw, 64px)` |
-| Header and buttons | `.site-header`, `.nav-link`, `.btn`, `.btn-primary`, `.btn-hero`, `.btn-ghost` |
+| Header and buttons | `.site-header`, `.nav-link`, `.btn`, `.btn-hero`, `.btn-ghost` |
 | Hero | `.hero-split*` (photo, curved edge), `.hero-note*` (paper note with the looping logo) |
-| KPI strip | `.kpi-band`, `.kpi-tile`, `.kpi-stars`, `.kpi-source` |
+| KPI strip | `.kpi-band`, `.kpi-tile`, `.kpi-stars` |
 | Events | `.ev-*`, `.dtile` (date tiles) |
+| Our focus | `.fx-*` (board, chips, traces, packets, MLOps loop) |
+| Events page | `.evp-*` |
 | Community | `.cm-*` |
-| Testimonials | `.t-*`, `.t-cta` (story card), `.t-more` (phone-only toggle) |
+| Testimonials | `.t-*`, `.t-more` (phone-only toggle) |
 | Logo animation | `.logo-anim` (draws in once), `.logo-loop` (calm loop), `.logo-bold` (thicker lines for small sizes) |
 | Inner pages | `.page-sec`, `.page-title`, `.page-lede`, `.page-soon`, `.coc` |
 

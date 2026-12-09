@@ -45,7 +45,7 @@ export default function CodeOfConductPage() {
   const blocks = loadBlocks();
   return (
     <>
-      <PageIntro eyebrow="Community rules" title="Code of Conduct">
+      <PageIntro title="Code of Conduct">
         We adopt the <a className="text-orange-700 underline" href="https://aws.amazon.com/codeofconduct/" target="_blank" rel="noopener">AWS Code of Conduct</a> and
         add rules for our own online and in-person meetups. Version 1.0, proposed and awaiting the organisers&apos; approval.
       </PageIntro>

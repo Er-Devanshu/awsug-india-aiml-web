@@ -8,7 +8,11 @@
 
 | File | What it holds |
 |---|---|
-| [`site.ts`](site.ts) | `site`: name, Meetup URL and members-list URL, header nav, footer socials (Meetup, LinkedIn, Instagram), member initials, KPI stats with their source and date. `getUpcomingEvents()` (**sample** events) and `testimonials` (**sample** quotes) |
+| [`site.ts`](site.ts) | `site`: name, Meetup URL and members-list URL, header nav, footer socials (Meetup, LinkedIn, Instagram), member initials, KPI stats with their source and date. `testimonials` (**sample** quotes), `focus` (the services on the "Our focus" board) |
+| [`meetup.ts`](meetup.ts) | Upcoming events from Meetup's public iCal feed: `parseIcs` (pure, tested in `meetup.test.ts` with `fixtures/meetup.ics`) and `fetchMeetupEvents` (cached 24 hours, never throws, keeps the last good list) |
+| [`events.ts`](events.ts) | One event shape for the site; `splitEvents` (ended feed events move to Past), `topicsFor`, `summarise`. Tested in `events.test.ts` |
+| [`past-events.ts`](past-events.ts) | Past events entered by hand (the iCal feed has none) |
+| [`when.ts`](when.ts) | Date pieces in IST for event cards |
 | [`format.ts`](format.ts) | `formatKpi(n, kind, decimals)`: turns a raw number into the value to animate to and the text to show |
 | [`format.test.ts`](format.test.ts) | Unit tests for `formatKpi`, run with `npm test` (Node's built-in test runner, no extra packages) |
 
@@ -29,7 +33,7 @@
 ## Rules
 
 - **Never invent numbers.** Every KPI is a real Meetup figure with a date.
-- **Sample data stays labelled.** `getUpcomingEvents()` and `testimonials` are samples until the Meetup sync and members' permission arrive; the page labels them "Sample".
+- **Sample data stays labelled.** `testimonials` are samples until members give permission for real quotes; names read "Sample Member". Events are real, from Meetup.
 - **Social links** are the group's official accounts (confirmed 8 Dec 2026). Change them only here.
 
 ## See also

@@ -34,7 +34,6 @@ export function Hero() {
 
         <div className="relative z-[2] wrap">
           <div className="hero-split-text">
-            <p className="hero-split-eyebrow">Learn · Build · Share · Grow</p>
             <h1 id="hero-title" className="hero-split-h1">
               A community for AI/ML builders on AWS in{" "}
               <span className="hero-india">

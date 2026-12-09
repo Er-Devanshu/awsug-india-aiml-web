@@ -9,10 +9,3 @@ export function AnimatedLogo({ className = "", mark = false }: { className?: str
   );
 }
 
-/** Static logo mark only (cropped to the hexagon), used in the header. */
-export function LogoMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="300 88 654 742" className={className} aria-hidden="true" focusable="false"
-      dangerouslySetInnerHTML={{ __html: LOGO_ART }} />
-  );
-}

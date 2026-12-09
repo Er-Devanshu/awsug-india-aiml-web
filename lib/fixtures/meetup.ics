@@ -1,0 +1,85 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Meetup//Meetup Calendar 1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:AWS User Group India AI ML
+X-WR-CALNAME:AWS User Group India AI ML
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+TZURL:http://tzurl.org/zoneinfo-outlook/Asia/Kolkata
+X-LIC-LOCATION:Asia/Kolkata
+BEGIN:STANDARD
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:event_317367143@meetup.com
+SEQUENCE:1
+DTSTAMP:20261209T195425Z
+DTSTART;TZID=Asia/Kolkata:20261218T190000
+DTEND;TZID=Asia/Kolkata:20261218T193000
+SUMMARY:AI-DLC in practice
+DESCRIPTION:AWS User Group India AI ML\nAI-DLC (AI-Driven Development Life
+  Cycle) is the AWS Labs workflow for building software with AI as a collab
+ orator. In this session\, I'll walk through a full run of the v2.9.0 featu
+ re-scope workflow on a small real app: how the stages work\, where the hum
+ an stays in the loop\, and what tripped me up along the way. The demo show
+ s the workflow running from ideation through to operation\, ending with a 
+ deployed app.\n\n**Takeaways:**\n\n* How AI-DLC structures AI-assisted dev
+ elopment into stages with human checkpoints\n* What a complete run looks l
+ ike in practice (28 of 32 stages executed\, 4 skipped by conditions\, 39 u
+ nit tests passing)\n* Practical pitfalls and tips for trying it on your ow
+ n projects
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/317367143/
+STATUS:CONFIRMED
+CREATED:20261110T113750Z
+LAST-MODIFIED:20261110T113750Z
+CLASS:PUBLIC
+END:VEVENT
+BEGIN:VEVENT
+UID:event_317655013@meetup.com
+SEQUENCE:1
+DTSTAMP:20261209T195425Z
+DTSTART;TZID=Asia/Kolkata:20270116T190000
+DTEND;TZID=Asia/Kolkata:20270116T200000
+SUMMARY:Building Real-Time Voice Agents with Strands Agents Bidi
+DESCRIPTION:AWS User Group India AI ML\nEver wondered how to build an AI a
+ gent that can actually hold a natural\, real-time conversation with you?\n
+ \nIn this session\, we'll explore how to build real-time voice agents usin
+ g Strands Agents Bidi and Amazon Nova Sonic. Through a hands-on demo of an
+  English Speaking Buddy\, an AI-powered language tutor designed to help no
+ n-native English speakers practice their speaking skills\, we'll discover 
+ the key components of voice agents\, how bidirectional streaming works\, a
+ nd how to bring everything together to create interactive\, conversational
+  AI experiences.\nYou'll walk away with a practical understanding of how t
+ o start building your own real-time voice agents!
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/317655013/
+STATUS:CONFIRMED
+CREATED:20261201T071105Z
+LAST-MODIFIED:20261201T071105Z
+CLASS:PUBLIC
+END:VEVENT
+BEGIN:VEVENT
+UID:event_999000001@meetup.com
+DTSTART:20270210T043000Z
+DTEND:20270210T073000Z
+SUMMARY:Hands-on workshop: RAG with Amazon Bedrock\, in person
+LOCATION:Example Tech Park\, Level 3 (12 MG Road\, Benga
+ luru\, India)
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/999000001/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:event_999000002@meetup.com
+DTSTART;TZID=Asia/Kolkata:20270301T190000
+SUMMARY:Cancelled session
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/999000002/
+STATUS:CANCELLED
+END:VEVENT
+X-ORIGINAL-URL:https://www.meetup.com/awsaimlindia/events/ical/
+X-WR-CALNAME:AWS User Group India AI ML
+END:VCALENDAR

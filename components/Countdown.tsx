@@ -1,0 +1,24 @@
+"use client";
+import { useEffect, useState } from "react";
+
+/** Live countdown to an event: days, hours, minutes, seconds. Renders nothing until it runs in the browser. */
+export function Countdown({ iso }: { iso: string }) {
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setLeft(Math.max(0, new Date(iso).getTime() - Date.now()));
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, [iso]);
+  if (left === null) return <div className="evp-count" aria-hidden="true" />;
+  if (left === 0) return <div className="evp-count"><span className="evp-live">Happening now</span></div>;
+  const s = Math.floor(left / 1000);
+  const parts: [number, string][] = [[Math.floor(s / 86400), "days"], [Math.floor(s / 3600) % 24, "hrs"], [Math.floor(s / 60) % 60, "min"], [s % 60, "sec"]];
+  return (
+    <div className="evp-count" role="timer" aria-label={`Starts in ${parts[0][0]} days ${parts[1][0]} hours`}>
+      {parts.map(([n, l]) => (
+        <span key={l}><b>{String(n).padStart(2, "0")}</b><small>{l}</small></span>
+      ))}
+    </div>
+  );
+}

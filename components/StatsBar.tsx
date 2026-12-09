@@ -4,7 +4,6 @@ import { CountUp } from "./CountUp";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 
-const asOf = new Date(site.statsAsOf).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
 /** Five stars, filled in proportion to the rating (4.6 → 92%). */
 function Stars({ value }: { value: number }) {
@@ -40,12 +39,12 @@ export function StatsBar() {
                 <CountUp to={f.value} text={f.text} decimals={decimals} />
                 {"star" in s && <Stars value={s.value} />}
               </dd>
-              <dd className="kpi-sub">{s.sub}</dd>
+              {/* an empty line when there is no sub-line, so all four tiles line up */}
+              <dd className="kpi-sub" aria-hidden={"sub" in s && s.sub ? undefined : true}>{"sub" in s && s.sub ? s.sub : "\u00a0"}</dd>
             </div>
             );
           })}
         </dl>
-        <p className="kpi-source">Source: <a href={site.meetupUrl} target="_blank" rel="noopener">{site.statsSource}</a>, as of {asOf}</p>
       </div>
     </Reveal>
   );
