@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="70" viewBox="0 0 1280 70" role="img" aria-label="AWS User Group India AI/ML">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0A1428"/><stop offset=".5" stop-color="#2B1456"/><stop offset="1" stop-color="#0A1428"/></linearGradient>
+<linearGradient id="w" x1="0" x2="1280" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6D28D9" stop-opacity="0"/><stop offset=".5" stop-color="#C99BFA"/><stop offset="1" stop-color="#6D28D9" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-1280 0;1280 0" dur="5s" repeatCount="indefinite"/></linearGradient>
+<clipPath id="c"><rect width="1280" height="70" rx="14"/></clipPath></defs>
+<style>.t{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g clip-path="url(#c)"><rect width="1280" height="70" fill="url(#g)"/>
+<path d="M0 60 Q 320.0 46 640.0 60 T 1280 60" fill="none" stroke="url(#w)" stroke-width="2"/>
+<text x="640.0" y="32" text-anchor="middle" class="t" font-size="15" font-weight="700" letter-spacing="3" fill="#C99BFA">AWS USER GROUP INDIA AI/ML</text>
+<text x="640.0" y="50" text-anchor="middle" class="t" font-size="13" fill="#B8C2D9">Learn, build and share AI/ML on AWS, together.</text></g></svg>
