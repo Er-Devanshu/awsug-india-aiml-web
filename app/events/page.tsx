@@ -8,19 +8,19 @@ import { coverFor } from "@/lib/event-images";
 import { Icon } from "@/components/Icon";
 import { EventsBrowser } from "@/components/EventsBrowser";
 import talksPhoto from "@/public/images/events-tech-talks.jpg";
-import speakerPhoto from "@/public/images/event-speaker.jpg";
-import communityPhoto from "@/public/images/community-meetup.jpg";
+import handsPhoto from "@/public/images/events-hands-on.jpg";
+import meetupsPhoto from "@/public/images/events-meetups.jpg";
 
 export const metadata: Metadata = { title: "Events · AWS User Group India AI/ML" };
 
 // Upcoming events come live from Meetup; rebuild this page at most once every 24 hours (lib/meetup.ts).
 export const revalidate = 86400;
 
-/** Photo tiles under the grid. Stock photos (see public/images/CREDITS.md), not from our own events. */
+/** Photo tiles under the grid. Stock photos used only here (see public/images/CREDITS.md), not from our own events. */
 const highlights = [
   { label: "Tech talks", icon: "mic", photo: talksPhoto },
-  { label: "Speaker sessions", icon: "users", photo: speakerPhoto },
-  { label: "Community meetups", icon: "heart", photo: communityPhoto },
+  { label: "Hands-on sessions", icon: "laptop", photo: handsPhoto },
+  { label: "Community meetups", icon: "users", photo: meetupsPhoto },
 ];
 
 export default async function EventsPage() {

@@ -2,28 +2,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { formatKpi } from "./format.ts";
 
-test("members round down to 100 and show compact with +", () => {
-  assert.equal(formatKpi(3092, "members").text, "3K+");
-  assert.equal(formatKpi(3092, "members").value, 3000);
-  assert.equal(formatKpi(3150, "members").text, "3.1K+");
-  assert.equal(formatKpi(12480, "members").text, "12.4K+");
-  assert.equal(formatKpi(1_250_000, "members").text, "1.2M+");
-  assert.equal(formatKpi(999, "members").text, "900+");
-  assert.equal(formatKpi(3000, "members").text, "3K+");
+test("members and RSVPs round down to 100 with +: full and short forms", () => {
+  for (const kind of ["members", "rsvps"] as const) {
+    assert.deepEqual(formatKpi(3110, kind), { value: 3100, text: "3.1K+", full: "3,100+" });
+    assert.deepEqual(formatKpi(1098, kind), { value: 1000, text: "1K+", full: "1,000+" });
+    assert.deepEqual(formatKpi(1059, kind), { value: 1000, text: "1K+", full: "1,000+" });
+    assert.equal(formatKpi(12480, kind).text, "12.4K+");
+    assert.equal(formatKpi(1_250_000, kind).text, "1.2M+");
+    assert.equal(formatKpi(1_250_050, kind).full, "1,250,000+");
+    assert.deepEqual(formatKpi(999, kind), { value: 900, text: "900+", full: "900+" });
+  }
 });
 
-test("RSVPs round up to 50 and show compact, no +", () => {
-  assert.equal(formatKpi(1059, "rsvps").text, "1.1K");
-  assert.equal(formatKpi(1059, "rsvps").value, 1100);
-  assert.equal(formatKpi(1101, "rsvps").text, "1.15K");
-  assert.equal(formatKpi(1150, "rsvps").text, "1.15K");
-  assert.equal(formatKpi(2000, "rsvps").text, "2K");
-  assert.equal(formatKpi(1_234_567, "rsvps").text, "1.23M");
-  assert.equal(formatKpi(12, "rsvps").text, "50");
-});
-
-test("exact values stay as they are", () => {
-  assert.equal(formatKpi(9, "exact").text, "9");
+test("exact values are shown as is", () => {
+  assert.equal(formatKpi(11, "exact").text, "11");
   assert.equal(formatKpi(4.6, "exact", 1).text, "4.6");
+  assert.equal(formatKpi(4.6, "exact", 1).full, "4.6");
   assert.equal(formatKpi(4.6, "exact", 1).value, 4.6);
 });

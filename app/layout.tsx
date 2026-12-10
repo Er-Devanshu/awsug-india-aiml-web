@@ -23,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <footer className="site-footer bg-charcoal-950 py-8 text-[13px] text-stone-300">
           <div className="wrap flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <span>© 2026 AWS User Group India AI/ML. Community-run.</span>
+            <div className="flex flex-col gap-1">
+              <span>© 2026 AWS User Group India AI/ML. Community-run.</span>
+              <a href={site.network.url} target="_blank" rel="noopener" className="text-stone-400 hover:text-white hover:underline">Part of the {site.network.name} on Meetup</a>
+            </div>
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/code-of-conduct" className="hover:text-white hover:underline">Code of Conduct</Link>
               {site.socials.map((s) => (

@@ -48,7 +48,7 @@ export function Hero() {
               <a href={site.meetupUrl} target="_blank" rel="noopener" className="btn btn-hero">
                 Join on Meetup <Icon name="arrow" className="arrow size-[18px]" />
               </a>
-              <a href="/events" className="btn btn-outline-light">See upcoming events</a>
+              <a href="/about" className="btn btn-outline-light">Know more about us</a>
             </div>
           </div>
         </div>

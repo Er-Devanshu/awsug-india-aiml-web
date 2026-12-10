@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
-import { leaders } from "@/lib/site";
+import { leaders, site } from "@/lib/site";
+import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
 
@@ -108,7 +109,7 @@ export default function AboutPage() {
       <section className="av-sec" aria-labelledby="av-diff">
         <div className="wrap av-diff">
           <Reveal className="av-diff-head">
-            <h2 id="av-diff" className="av-h2">How we are <em>different</em> from other AWS User Groups</h2>
+            <h2 id="av-diff" className="av-h2">Why we&apos;re <em>different</em></h2>
           </Reveal>
           <Reveal className="av-table" delay={120}>
             <div className="av-row av-row-head" aria-hidden="true">
@@ -152,13 +153,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Leadership */}
-      <section className="av-sec av-sec-last" aria-labelledby="av-team">
+      {/* 5. The people behind it */}
+      <section className="av-sec" aria-labelledby="av-team">
         <div className="wrap">
           <Reveal className="av-panel av-team">
             <div className="av-team-head">
               <div>
-                <h2 id="av-team" className="av-h2 av-ink">Meet the Leadership Team</h2>
+                <h2 id="av-team" className="av-h2 av-ink">The people behind it</h2>
               </div>
               <p className="av-team-lede">Volunteers who organise sessions, find speakers and look after the community.</p>
             </div>
@@ -174,6 +175,20 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. The global network we belong to */}
+      <section className="av-sec av-sec-last" aria-labelledby="av-network">
+        <div className="wrap">
+          <Reveal className="av-network">
+            <AnimatedLogo mark className="logo-loop logo-bold logo-on-dark av-network-logo" />
+            <div className="min-w-0">
+              <h2 id="av-network" className="av-network-title">Part of the global AWS User Group community</h2>
+              <p>We&apos;re one of hundreds of community-run AWS User Groups around the world in the {site.network.name} on Meetup.</p>
+            </div>
+            <a className="btn btn-hero" href={site.network.url} target="_blank" rel="noopener">See the network <Icon name="arrow" className="arrow size-[18px]" /></a>
           </Reveal>
         </div>
       </section>

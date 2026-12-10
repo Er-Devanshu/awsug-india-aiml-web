@@ -8,8 +8,8 @@
 
 | URL | File | What it shows |
 |---|---|---|
-| `/` | [`page.tsx`](page.tsx) | Home: Hero → KPI strip → Upcoming Events → Our focus (AI system on a circuit board) → Community → Testimonials |
-| `/about` | [`about/page.tsx`](about/page.tsx) | Header with landmark banner, mission, vision and goals, how we differ, India map, leadership. See [`about/README.md`](about/README.md) |
+| `/` | [`page.tsx`](page.tsx) | Home: Hero ("Join on Meetup", "Know more about us") → KPI strip → "What's next" (cream) → "What we build with", the AI system on a circuit board (dark) → "In their words" testimonials (cream) |
+| `/about` | [`about/page.tsx`](about/page.tsx) | Header with landmark banner, mission, vision and goals, "Why we're different", India map, "The people behind it". See [`about/README.md`](about/README.md) |
 | `/events` | [`events/page.tsx`](events/page.tsx) | Next-up hero with countdown, then Upcoming (live from Meetup, refreshed every 24 hours) and Past events with filters and search. See [`events/README.md`](events/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Placeholder for hands-on challenges, levels and badges |
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) |
@@ -34,7 +34,6 @@ Any other URL shows Next.js's built-in "page not found".
 | Events | `.ev-*`, `.dtile` (date tiles) |
 | Our focus | `.fx-*` (board, chips, traces, packets, MLOps loop) |
 | Events page | `.evp-*` |
-| Community | `.cm-*` |
 | Testimonials | `.t-*`, `.t-more` (phone-only toggle) |
 | Logo animation | `.logo-anim` (draws in once), `.logo-loop` (calm loop), `.logo-bold` (thicker lines for small sizes) |
 | Inner pages | `.page-sec`, `.page-title`, `.page-lede`, `.page-soon`, `.coc` |

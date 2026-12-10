@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseIcs } from "./meetup.ts";
 import { fromMeetup, fromPast, splitEvents, summarise, topicsFor } from "./events.ts";
 import { pastEvents } from "./past-events.ts";
+import type { EventItem } from "./events.ts";
 
 const feed = parseIcs(readFileSync(new URL("./fixtures/meetup.ics", import.meta.url), "utf8")).map(fromMeetup);
 const past = pastEvents.map(fromPast);
@@ -35,7 +36,7 @@ test("the past list is real and complete: 10 entries, 9 held, newest first in th
   assert.deepEqual(pastEvents, sorted);
 });
 
-import { meetupEventId, ogImageFrom } from "./event-images.ts";
+import { goingFrom, meetupEventId, ogImageFrom } from "./event-images.ts";
 
 test("event images: Meetup IDs and og:image from Meetup's image host only", () => {
   assert.equal(meetupEventId("https://www.meetup.com/awsaimlindia/events/317367143/"), "317367143");
@@ -43,4 +44,26 @@ test("event images: Meetup IDs and og:image from Meetup's image host only", () =
   assert.equal(ogImageFrom('<meta property="og:image" content="https://secure.meetupstatic.com/photos/event/3/4/1/d/600_537073341.jpeg" data-next-head=""/>'), "https://secure.meetupstatic.com/photos/event/3/4/1/d/600_537073341.jpeg");
   assert.equal(ogImageFrom('<meta property="og:image" content="https://evil.example/x.jpg">'), undefined);
   assert.equal(ogImageFrom("<html></html>"), undefined);
+});
+
+import { eventStats } from "./events.ts";
+
+test("eventStats: hosted excludes cancelled, ended feed events count as hosted, RSVPs are summed", () => {
+  const ev = (id: string, startsAt: string, extra: Partial<EventItem> = {}): EventItem => ({ id, title: id, startsAt, online: true, location: "Online", url: "u", summary: "", topics: [], ...extra });
+  const past = [ev("a", "2026-10-01T10:00:00+05:30", { attendees: 40 }), ev("b", "2026-10-10T10:00:00+05:30", { attendees: 20, cancelled: true }), ev("c", "2026-11-01T10:00:00+05:30", { attendees: 60 })];
+  const feed = [ev("d", "2026-12-01T10:00:00+05:30"), ev("e", "2027-01-01T10:00:00+05:30")];
+  const s = eventStats(feed, past, Date.parse("2026-12-10T00:00:00Z"));
+  assert.equal(s.upcoming, 1);
+  assert.equal(s.hosted, 3); // a, c, and d (ended)
+  assert.equal(s.total, 4);
+  assert.equal(s.rsvps, 100);
+  assert.deepEqual(s.series.map((x) => x.n), [40, 60, 0]);
+  // upcoming RSVPs count only when every upcoming page was read
+  assert.equal(eventStats(feed, past, Date.parse("2026-12-10T00:00:00Z"), [12]).rsvps, 112);
+  assert.equal(eventStats(feed, past, Date.parse("2026-12-10T00:00:00Z"), [undefined]).rsvps, 100);
+});
+
+test("goingFrom reads the going count from a Meetup event page", () => {
+  assert.equal(goingFrom('x"goingCount":{"__typename":"RsvpConnection","totalCount":29},"w"'), 29);
+  assert.equal(goingFrom("<html></html>"), undefined);
 });

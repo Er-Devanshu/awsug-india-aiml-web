@@ -3,48 +3,149 @@ import { site } from "@/lib/site";
 import { CountUp } from "./CountUp";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import { INDIA_DOTS, WORLD_COLS, WORLD_DOTS, WORLD_LAT0, WORLD_LON0, WORLD_ROWS, WORLD_STEP, WORLD_TWINKLE } from "./world-dots";
+import { pastEvents } from "@/lib/past-events";
+import { fetchMeetupEvents } from "@/lib/meetup";
+import { eventStats, fromMeetup, fromPast, splitEvents } from "@/lib/events";
+import { goingFor } from "@/lib/event-images";
 
 
-/** Five stars, filled in proportion to the rating (4.6 → 92%). */
+const css = (o: Record<string, string | number>) => o as React.CSSProperties;
+
+/* Builders: a dotted world map (Natural Earth land, see scripts/world-dots.mjs) with India brighter and arcs from
+   India to the other continents. Decorative: no data, members are worldwide. */
+const wx = (lon: number) => +((lon - WORLD_LON0 - WORLD_STEP / 2) / WORLD_STEP).toFixed(2);
+const wy = (lat: number) => +((WORLD_LAT0 - lat) / WORLD_STEP).toFixed(2);
+const HOME: [number, number] = [wx(78), wy(22)];
+const ARC_TO: [number, number][] = [[-98, 40], [-58, -12], [10, 50], [20, 2], [134, -25], [138, 36]];
+const ARCS = ARC_TO.map(([lon, lat]) => {
+  const x = wx(lon), y = wy(lat), [hx, hy] = HOME;
+  const lift = Math.min(10, Math.hypot(x - hx, y - hy) * 0.35);
+  return { d: `M${hx} ${hy} Q${(hx + x) / 2} ${Math.min(hy, y) - lift} ${x} ${y}`, x, y };
+});
+function WorldMap() {
+  return (
+    <svg viewBox={`-1 -1 ${WORLD_COLS + 1} ${WORLD_ROWS + 1}`} className="kb-world" aria-hidden="true">
+      <path d={WORLD_DOTS} className="kb-world-land" />
+      <path d={INDIA_DOTS} className="kb-world-india" />
+      {WORLD_TWINKLE.map(([c, r], i) => <circle key={i} cx={c} cy={r} r=".42" className="kb-tw" style={css({ "--d": `${((i * 37) % 50) / 10}s` })} />)}
+      {ARCS.map((a, i) => (
+        <g key={i} className="kb-arc" style={css({ "--d": i })}>
+          <path d={a.d} pathLength="100" className="kb-arc-line" />
+          <path d={a.d} pathLength="100" className="kb-arc-run" />
+          <circle cx={a.x} cy={a.y} r=".75" />
+        </g>
+      ))}
+      <circle cx={HOME[0]} cy={HOME[1]} r="1.1" className="kb-home" />
+    </svg>
+  );
+}
+
+/* Community rating: five stars filling to the rating, one after another. */
 function Stars({ value }: { value: number }) {
-  const row = (cls: string) => (
-    <span className={cls} aria-hidden="true">
-      {Array.from({ length: 5 }, (_, i) => <Icon key={i} name="star" className="kpi-star" />)}
+  return (
+    <span className="kb-stars" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span key={i} className="kb-star" style={css({ "--f": `${Math.round(Math.min(1, Math.max(0, value - i)) * 100)}%`, "--d": i })}>
+          <svg viewBox="0 0 24 24"><path d={STAR} /></svg>
+          <span className="kb-star-fill"><svg viewBox="0 0 24 24"><path d={STAR} /></svg></span>
+        </span>
+      ))}
     </span>
   );
+}
+const STAR = "M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z";
+
+/* Sessions: one bar split by share, held (orange) then coming up (light, striped). Proportional, so it works at any count. */
+function SplitBar({ held, upcoming }: { held: number; upcoming: number }) {
+  const total = Math.max(1, held + upcoming);
   return (
-    <span className="kpi-stars" role="img" aria-label={`${value} out of 5 stars`}>
-      {row("kpi-stars-base")}
-      <span className="kpi-stars-fill" style={{ width: `${(value / 5) * 100}%` }}>{row("")}</span>
+    <span className="kb-sb">
+      <span className="kb-sb-bar">
+        <i className="kb-sb-held" style={css({ "--w": `${(held / total) * 100}%` })} />
+        {upcoming > 0 && <i className="kb-sb-up" style={css({ "--w": `${(upcoming / total) * 100}%` })} />}
+      </span>
+      <span className="kb-sb-key">
+        <span><b><CountUp to={held} text={String(held)} /></b> held</span>
+        {upcoming > 0 && <span className="is-up"><em className="kb-live" /><b><CountUp to={upcoming} text={String(upcoming)} /></b> coming up</span>}
+      </span>
     </span>
   );
 }
 
-/** Dark KPI band under the hero: real figures from Meetup (see lib/site.ts). */
-export function StatsBar() {
+/* Seats claimed: one bar per session in date order; upcoming ones lighter. Decorative, summarised in aria-label. */
+function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
+  const peak = Math.max(1, ...series.map((s) => s.n));
   return (
-    <Reveal className="kpi-band">
+    <span className="kb-bars" aria-hidden="true">
+      {series.map((s, i) => <i key={i} className={s.upcoming ? "is-up" : undefined} style={css({ "--h": `${(s.n / peak) * 100}%`, "--d": i })} />)}
+    </span>
+  );
+}
+
+/**
+ * KPI strip under the hero: four equal dark tiles, each with the figure on the left and a chart on the right
+ * (below it on phones). Builders and rating come from lib/site.ts; sessions and RSVPs from the same Meetup data as
+ * /events (feed + past list, refreshed every 24 h), with upcoming RSVPs read from each event page when available.
+ * Charts animate once on first view, then a soft shimmer idles over them; reduced motion shows the final state.
+ */
+export async function StatsBar() {
+  const raw = await fetchMeetupEvents();
+  const feed = (raw ?? []).map(fromMeetup);
+  const past = pastEvents.map(fromPast);
+  const upcomingNow = splitEvents(feed, past).upcoming;
+  const going = await Promise.all(upcomingNow.map((e) => goingFor(e)));
+  const stats = eventStats(feed, past, Date.now(), going);
+  const c = site.community;
+  const members = formatKpi(c.members, "members");
+  const rsvps = formatKpi(stats.rsvps, "rsvps");
+
+  const Value = ({ f }: { f: ReturnType<typeof formatKpi> }) => (
+    <dd className="kb-value">
+      {/* full figure when the tile is wide enough, short form when tight (container query in globals.css) */}
+      <span className="kb-full"><CountUp to={f.value} text={f.full} /></span>
+      <span className="kb-short" aria-hidden="true"><CountUp to={f.value} text={f.text} /></span>
+    </dd>
+  );
+  const Head = ({ icon, label }: { icon: string; label: string }) => (
+    <dt className="kb-head">
+      <span className={`kb-ic kb-ic-${icon}`}><Icon name={icon} className="kb-ic-svg" /></span>
+      <span className="kb-label">{label}</span>
+    </dt>
+  );
+
+  return (
+    <Reveal className="kpi-band" pauseOffscreen>
       <div className="wrap">
-        <dl aria-label="Community at a glance" className="kpi">
-          {site.stats.map((s) => {
-            const decimals = "decimals" in s ? s.decimals : 0;
-            const f = formatKpi(s.value, s.kind, decimals);
-            return (
-            <div key={s.label} className="kpi-tile">
-              <dt className="kpi-label">
-                <span className="kpi-ic"><Icon name={s.icon} className="size-[18px]" /></span>
-                {s.label}
-              </dt>
-              <dd className="kpi-value">
-                <CountUp to={f.value} text={f.text} decimals={decimals} />
-                {"star" in s && <Stars value={s.value} />}
-              </dd>
-              {/* an empty line when there is no sub-line, so all four tiles line up */}
-              <dd className="kpi-sub" aria-hidden={"sub" in s && s.sub ? undefined : true}>{"sub" in s && s.sub ? s.sub : "\u00a0"}</dd>
-            </div>
-            );
-          })}
-        </dl>
+        <div role="group" aria-label="Community at a glance" className="kb">
+          <dl className="kb-tile" style={css({ "--i": 0 })}>
+              <Head icon="users" label="Builders" />
+              <Value f={members} />
+            <dd className="kb-viz kb-viz-world" aria-hidden="true"><WorldMap /></dd>
+            <Icon name="users" className="kb-mark" />
+          </dl>
+
+          <dl className="kb-tile" style={css({ "--i": 1 })}>
+              <Head icon="star" label="Community rating" />
+              <dd className="kb-value"><CountUp to={c.rating} text={c.rating.toFixed(1)} decimals={1} /><span className="kb-of">/ 5</span><span className="sr-only"> out of 5</span></dd>
+            <dd className="kb-viz" aria-hidden="true"><Stars value={c.rating} /></dd>
+            <Icon name="star" className="kb-mark" />
+          </dl>
+
+          <dl className="kb-tile" style={css({ "--i": 2 })}>
+              <Head icon="calendar" label="Sessions" />
+              <dd className="kb-value"><CountUp to={stats.total} text={String(stats.total)} /><span className="sr-only">{` sessions: ${stats.hosted} held, ${stats.upcoming} coming up`}</span></dd>
+            <dd className="kb-viz" aria-hidden="true"><SplitBar held={stats.hosted} upcoming={stats.upcoming} /></dd>
+            <Icon name="calendar" className="kb-mark" />
+          </dl>
+
+          <dl className="kb-tile" style={css({ "--i": 3 })}>
+              <Head icon="ticket" label="Seats claimed" />
+              <Value f={rsvps} />
+            <dd className="kb-viz" role="img" aria-label={`RSVPs per session, oldest first${stats.series.some((s) => s.upcoming) ? ", the last ones still open" : ""}`}><Bars series={stats.series} /></dd>
+            <Icon name="ticket" className="kb-mark" />
+          </dl>
+        </div>
       </div>
     </Reveal>
   );

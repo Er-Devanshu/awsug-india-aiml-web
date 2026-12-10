@@ -13,7 +13,7 @@
 | [`events.ts`](events.ts) | One event shape for the site; `splitEvents` (ended feed events move to Past), `topicsFor`, `summarise`. Tested in `events.test.ts` |
 | [`past-events.ts`](past-events.ts) | Past events entered by hand (the iCal feed has none) |
 | [`when.ts`](when.ts) | Date pieces in IST for event cards |
-| [`format.ts`](format.ts) | `formatKpi(n, kind, decimals)`: turns a raw number into the value to animate to and the text to show |
+| [`format.ts`](format.ts) | `formatKpi(n, kind, decimals)`: the value to animate to, the short text and the full text. Members and RSVPs round down to 100 with "+" (3,110 → "3,100+" or "3.1K+"); exact values as is |
 | [`format.test.ts`](format.test.ts) | Unit tests for `formatKpi`, run with `npm test` (Node's built-in test runner, no extra packages) |
 
 ## KPI rounding rules

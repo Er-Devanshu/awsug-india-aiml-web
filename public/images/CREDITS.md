@@ -3,12 +3,13 @@
 | File | Used in | Photo | Source | Licence |
 |---|---|---|---|---|
 | `hero-community-aws.jpg` | Home hero (932×644, cropped from the supplied design) | AWS User Group India AI/ML attendees | Supplied by the AWS User Group India AI/ML team, 8 Dec 2026 | Owned by the user group |
-| `event-speaker.jpg` | Home, Upcoming Events panel; Events, "Speaker sessions" tile | [Woman holding microphone](https://unsplash.com/photos/woman-holding-microphone-w1s5H_3Zn48) | Wonderlane, Unsplash | [Unsplash License](https://unsplash.com/license) |
-| `community-meetup.jpg` | Home, Community panel; Events, "Community meetups" tile (2400×1600) | [A group of people sitting next to each other](https://unsplash.com/photos/a-group-of-people-sitting-next-to-each-other-SibmTDx0qRQ) | Kunal Thakkar, Unsplash | [Unsplash License](https://unsplash.com/license) |
+| `event-speaker.jpg` | Home, Upcoming Events panel | [Woman holding microphone](https://unsplash.com/photos/woman-holding-microphone-w1s5H_3Zn48) | Wonderlane, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `events-tech-talks.jpg` | Events, "Tech talks" tile (1200×800) | [Speaker on stage addressing large audience](https://unsplash.com/photos/6vAjp0pscX0) | Alexandre Pellaes, Unsplash | [Unsplash License](https://unsplash.com/license) |
+| `events-hands-on.jpg` | Events, "Hands-on sessions" tile (1600×1067) | [Group of people using laptop computer](https://unsplash.com/photos/QckxruozjRg) | Annie Spratt, Unsplash | [Unsplash License](https://unsplash.com/license) |
+| `events-meetups.jpg` | Events, "Community meetups" tile (1600×1067) | [People gathering in room](https://unsplash.com/photos/5H0p6JPUHbI) | Product School, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `events/<Meetup event ID>.jpg` | Events, past event cards | Each event's own banner from its Meetup page | AWS User Group India AI/ML on Meetup, saved 10 Dec 2026 | Owned by the user group |
 
-Unsplash License: free for commercial and non-commercial use, no permission or attribution required (credited here anyway). Downloaded 8 Dec 2026.
+Unsplash License: free for commercial and non-commercial use, no permission or attribution required (credited here anyway). Downloaded 8 Dec 2026 (events tiles 10 Dec 2026).
 
 ## About header skyline (traced, photos not shipped)
 

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import eventPhoto from "@/public/images/event-speaker.jpg";
-import communityPhoto from "@/public/images/community-meetup.jpg";
 import { formatKpi } from "@/lib/format";
 import { testimonials, site, type Testimonial } from "@/lib/site";
 import { fetchMeetupEvents, upcoming, type MeetupEvent } from "@/lib/meetup";
@@ -80,7 +79,7 @@ export async function UpcomingEvents() {
   return (
     <section aria-labelledby="ev-title" className="ev-sec">
       <div className="wrap">
-        <SectionHead id="ev-title" title="Upcoming Events" icon="calendar" link={{ href: "/events", label: "View all events" }} />
+        <SectionHead id="ev-title" title="What's next" icon="calendar" link={{ href: "/events", label: "View all events" }} />
 
         {!first ? (
           <p className="ev-empty">
@@ -137,39 +136,6 @@ export async function UpcomingEvents() {
   );
 }
 
-/* Community: photo panel, member initials and the live member count. */
-export function Community() {
-  const members = formatKpi(site.stats[0].value, "members");
-  return (
-    <section aria-labelledby="cm-title" className="cm-sec">
-      <div className="wrap">
-        <Reveal className="cm-panel">
-          <div className="cm-photo"><Image src={communityPhoto} alt="" fill sizes="(max-width: 767px) 100vw, 720px" className="object-cover object-[50%_35%]" /></div>
-          <div className="cm-head">
-            <SectionHead id="cm-title" title="Community" icon="users" dark />
-            <p>Meet, collaborate and grow with builders, learners and experts across India.</p>
-          </div>
-
-          <div className="cm-strip">
-            <div className="min-w-0">
-              <ul className="cm-faces" aria-label="Initials of some members on Meetup">
-                {site.memberInitials.map((l, i) => <li key={i} title="Member on Meetup" className={i % 2 ? "cm-face-alt" : ""}>{l}</li>)}
-                <li className="cm-face-more">{members.text}</li>
-              </ul>
-              <p className="cm-note">Initials from our Meetup members list. Photos come with members&apos; permission.</p>
-              <a href={site.meetupMembersUrl} target="_blank" rel="noopener" className="btn btn-hero mt-5">See who&apos;s joining <Icon name="arrow" className="arrow size-[18px]" /></a>
-            </div>
-            <div className="cm-stat">
-              <Icon name="users" className="cm-stat-ic" />
-              <b><CountUp to={members.value} text={members.text} /></b>
-              <span>members<br />and growing</span>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 /* Testimonials: cream bento grid. Sample quotes until real ones are collected with consent. */
 const VARIANT = ["t-featured", "t-light", "t-light", "t-light", "t-orange"] as const;
@@ -195,7 +161,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="t-title" className="home-sec t-sec">
       <div className="wrap">
-        <SectionHead id="t-title" title="What members say" icon="heart" />
+        <SectionHead id="t-title" title="In their words" icon="heart" />
         <MoreStories>
           {testimonials.slice(0, 5).map((t, i) => (
             <Reveal key={t.name} delay={i * 90} className={`t-cell t-cell-${i}`}>

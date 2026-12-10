@@ -64,3 +64,25 @@ export function splitEvents(feed: EventItem[], past: EventItem[], now = Date.now
   const allPast = [...past, ...moved].sort((a, b) => b.startsAt.localeCompare(a.startsAt));
   return { upcoming, past: allPast };
 }
+
+/**
+ * Event figures for the home KPI strip, from the same data as /events (refreshed with the Meetup feed every 24 h).
+ * Held = past events (the hand-kept list plus feed events that have ended), cancelled ones excluded.
+ * RSVPs = attendee counts of held events, plus the "going" counts of upcoming events when every one of them could
+ * be read (`going`, in upcoming order); if any is missing, upcoming RSVPs are left out rather than show a partial total.
+ */
+export function eventStats(feed: EventItem[], past: EventItem[], now = Date.now(), going?: (number | undefined)[]) {
+  const split = splitEvents(feed, past, now);
+  const held = split.past.filter((e) => !e.cancelled);
+  const series = held.slice().reverse().map((e) => ({ n: e.attendees ?? 0, upcoming: false })); // oldest first
+  const withUpcoming = !!going && going.length === split.upcoming.length && going.every((n) => typeof n === "number");
+  if (withUpcoming) for (const n of going as number[]) series.push({ n, upcoming: true });
+  return {
+    upcoming: split.upcoming.length,
+    hosted: held.length,
+    total: split.upcoming.length + held.length,
+    rsvps: series.reduce((a, s) => a + s.n, 0),
+    rsvpSessions: series.length,
+    series,
+  };
+}

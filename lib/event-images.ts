@@ -4,7 +4,8 @@
  * Order: a manual override here (by Meetup event ID) → `image` on a past event (lib/past-events.ts) →
  * the event's own preview image (og:image) from its public Meetup page → a branded fallback cover.
  * Reading og:image was approved by Devanshu (9 Dec 2026): one request per event per day (cached 24 h),
- * a short timeout, a plain User-Agent, and nothing else is taken from the page.
+ * a short timeout, a plain User-Agent. The same request also reads the event's "going" count (the RSVPs so far,
+ * approved by Devanshu 10 Dec 2026) for the home KPI strip; nothing else is taken from the page.
  * Put local images in public/images/events/ and reference them as "/images/events/<file>".
  */
 export const IMAGE_OVERRIDES: Record<string, string> = {
@@ -35,17 +36,33 @@ export function ogImageFrom(html: string): string | undefined {
   return src && src.startsWith(MEETUP_IMAGE_HOST) ? src.replace(/&amp;/g, "&") : undefined;
 }
 
-async function fetchOgImage(url: string): Promise<string | undefined> {
+/** The "going" RSVP count in a Meetup event page's embedded data, or undefined if it isn't there. */
+export function goingFrom(html: string): number | undefined {
+  const n = /"goingCount":\{"__typename":"RsvpConnection","totalCount":(\d+)\}/.exec(html)?.[1];
+  return n === undefined ? undefined : Number(n);
+}
+
+type PageInfo = { image?: string; going?: number };
+
+/** One request per event page per day (Next dedupes the same URL within a render and caches it 24 h). */
+async function fetchPage(url: string): Promise<PageInfo> {
   try {
     const res = await fetch(url, {
       next: { revalidate: 86400 },
       signal: AbortSignal.timeout(6000),
       headers: { "user-agent": "AWSUGIndiaAIML-website/1.0", accept: "text/html" },
     } as RequestInit);
-    return res.ok ? ogImageFrom(await res.text()) : undefined;
+    if (!res.ok) return {};
+    const html = await res.text();
+    return { image: ogImageFrom(html), going: goingFrom(html) };
   } catch {
-    return undefined; // the card shows the branded cover instead
+    return {}; // the card shows the branded cover; the KPI strip falls back to past RSVPs only
   }
+}
+
+/** RSVPs so far for an upcoming Meetup event, or undefined if the page couldn't be read. Never throws. */
+export async function goingFor(e: { url: string }): Promise<number | undefined> {
+  return meetupEventId(e.url) ? (await fetchPage(e.url)).going : undefined;
 }
 
 /** Cover for one event, or undefined for the branded fallback. Never throws. */
@@ -53,5 +70,5 @@ export async function coverFor(e: { url: string; image?: string }): Promise<stri
   const id = meetupEventId(e.url);
   if (id && IMAGE_OVERRIDES[id]) return IMAGE_OVERRIDES[id];
   if (e.image) return e.image;
-  return id ? fetchOgImage(e.url) : undefined;
+  return id ? (await fetchPage(e.url)).image : undefined;
 }

@@ -2,31 +2,23 @@
 export const site = {
   name: "AWS User Group India AI/ML",
   meetupUrl: "https://www.meetup.com/awsaimlindia/",
+  /* The Meetup Pro network the group belongs to (our Meetup page links to it; checked 10 Dec 2026). */
+  network: { name: "Global AWS User Group Community", url: "https://www.meetup.com/pro/global-aws-user-group-community/" },
   nav: [
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
     { label: "Challenges", href: "/challenges" },
   ],
-  meetupMembersUrl: "https://www.meetup.com/awsaimlindia/members/",
   // Official group accounts (confirmed by the organisers, 8 Dec 2026). Icons: components/BrandIcon.tsx.
   socials: [
     { label: "Meetup", href: "https://www.meetup.com/awsaimlindia/", icon: "meetup" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/aws-user-group-india-ai-ml/", icon: "linkedin" },
     { label: "Instagram", href: "https://www.instagram.com/aws_ug_india_aiml/", icon: "instagram" },
   ],
-  /* KPI band. Source: meetup.com/awsaimlindia (group page + past events list), checked 2026-12-10.
-     Events hosted = 9 held (the cancelled 24 Oct session not counted). RSVPs = sum of "attendees" on those 9
-     (46+33+66+95+169+273+93+151+133 = 1,059; matches lib/past-events.ts).
-     Raw values here; lib/format.ts rounds them for display (3,110 -> 3K+, 1,059 -> 1.1K). */
-  statsAsOf: "2026-12-10",
-  // First letters shown on the Meetup members list (public). Used as avatar initials in the Community panel.
-  memberInitials: ["K", "V", "D", "F", "P", "A"],
-  stats: [
-    { icon: "users", value: 3110, kind: "members", label: "Members", sub: "on Meetup" },
-    { icon: "star", value: 4.6, kind: "exact", decimals: 1, label: "Meetup rating", sub: "from 83 ratings, all 4★ or 5★", star: true },
-    { icon: "calendar", value: 9, kind: "exact", label: "Events hosted" },
-    { icon: "ticket", value: 1059, kind: "rsvps", label: "Event RSVPs", sub: "across those 9 events" },
-  ],
+  /* Home KPI strip: the two figures that aren't in the Meetup calendar feed, entered by hand from the group page
+     (meetup.com/awsaimlindia), checked 2026-12-10. Event counts and RSVPs are computed from the events data
+     (lib/events.ts, eventStats) and refresh with the Meetup feed. lib/format.ts rounds members for display (3,110 -> 3.1K+). */
+  community: { members: 3110, rating: 4.6, ratings: 83 },
 } as const;
 
 /* About page. Only real people: the two co-organisers. Other roles are open slots, never made-up names. */

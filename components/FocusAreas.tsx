@@ -31,7 +31,7 @@ export function FocusAreas() {
   return (
     <section className="fx" aria-labelledby="fx-title">
       <div className="wrap">
-        <SectionHead id="fx-title" title="Key areas in the AI/ML ecosystem on AWS" icon="layers" />
+        <SectionHead id="fx-title" title="What we build with" icon="layers" dark />
         <p className="fx-lede">Everything we cover, shown the way it fits together in a real AI system on AWS. These are where we start, not where we stop: as AWS ships new services, they join the board.</p>
 
         <Reveal>
