@@ -1,5 +1,7 @@
 /**
- * Past events, entered by hand: Meetup's iCal feed lists upcoming events only.
+ * Past events, the hand-kept fallback. The site reads the live list daily from Meetup's Past events page
+ * (lib/meetup-page.ts) and merges it with this file: Meetup wins for title, date, venue, RSVPs and status;
+ * this file adds what Meetup lacks (recording, slides, image) and keeps events Meetup no longer lists.
  * Source: the group's Past events list on Meetup (meetup.com/awsaimlindia/events/?type=past), checked 2026-12-10.
  * Titles, dates (IST), format, venue, status and the "attendees" count are as Meetup shows them (emoji removed).
  * Format rule: Online only when Meetup marks the event "Online"; otherwise in person, with the venue.

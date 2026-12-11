@@ -2,30 +2,36 @@
 export const site = {
   name: "AWS User Group India AI/ML",
   meetupUrl: "https://www.meetup.com/awsaimlindia/",
+  /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL once the
+     Cloudflare domain exists (e.g. in Cloudflare's build settings); until then it's the local dev address. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /* Contact email for the Contact page. Empty until the community leaders give one; the page hides the email card until then. */
+  contactEmail: "",
   /* The Meetup Pro network the group belongs to (our Meetup page links to it; checked 10 Dec 2026). */
   network: { name: "Global AWS User Group Community", url: "https://www.meetup.com/pro/global-aws-user-group-community/" },
   nav: [
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
     { label: "Challenges", href: "/challenges" },
+    { label: "Contact", href: "/contact" },
   ],
-  // Official group accounts (confirmed by the organisers, 8 Dec 2026). Icons: components/BrandIcon.tsx.
+  // Official group accounts (confirmed by the community leaders, 8 Dec 2026). Icons: components/BrandIcon.tsx.
   socials: [
     { label: "Meetup", href: "https://www.meetup.com/awsaimlindia/", icon: "meetup" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/aws-user-group-india-ai-ml/", icon: "linkedin" },
     { label: "Instagram", href: "https://www.instagram.com/aws_ug_india_aiml/", icon: "instagram" },
   ],
-  /* Home KPI strip: the two figures that aren't in the Meetup calendar feed, entered by hand from the group page
-     (meetup.com/awsaimlindia), checked 2026-12-10. Event counts and RSVPs are computed from the events data
-     (lib/events.ts, eventStats) and refresh with the Meetup feed. lib/format.ts rounds members for display (3,110 -> 3.1K+). */
+  /* Home KPI strip fallback: members and rating are read daily from the Meetup group page (lib/meetup-page.ts);
+     these hand-entered values (checked 2026-12-10) show only if that page can't be read.
+     lib/format.ts rounds members for display (3,121 -> 3,100+ / 3.1K+). */
   community: { members: 3110, rating: 4.6, ratings: 83 },
 } as const;
 
-/* About page. Only real people: the two co-organisers. Other roles are open slots, never made-up names. */
+/* Only real people: the two Community Leaders of AWS User Group India AI/ML (Devanshu, 11 Dec 2026). Other roles are open slots, never made-up names. */
 export type Leader = { name: string; initials: string; role: string; linkedin?: string };
 export const leaders: Leader[] = [
-  { name: "Devanshu Tayal", initials: "DT", role: "Co-organiser" },
-  { name: "Priyanka Khatri", initials: "PK", role: "Co-organiser" },
+  { name: "Devanshu Tayal", initials: "DT", role: "Community Leader" },
+  { name: "Priyanka Khatri", initials: "PK", role: "Community Leader" },
 ];
 
 export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string };

@@ -13,6 +13,9 @@
 | `/events` | [`events/page.tsx`](events/page.tsx) | Next-up hero with countdown, then Upcoming (live from Meetup, refreshed every 24 hours) and Past events with filters and search. See [`events/README.md`](events/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Placeholder for hands-on challenges, levels and badges |
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) |
+| `/contact` | [`contact/page.tsx`](contact/page.tsx) | "Let's Connect": six topic tiles, an "Email us" card, direct channels and landmark line art. See [`contact/README.md`](contact/README.md) |
+| `/robots.txt` | [`robots.ts`](robots.ts) | Allows all crawlers; points to the sitemap |
+| `/sitemap.xml` | [`sitemap.ts`](sitemap.ts) | The finished pages (Challenges stays out while it's a placeholder). Uses `site.url`: set `NEXT_PUBLIC_SITE_URL` when the Cloudflare domain exists |
 
 Any other URL shows Next.js's built-in "page not found".
 
@@ -20,7 +23,7 @@ Any other URL shows Next.js's built-in "page not found".
 
 | File | Purpose |
 |---|---|
-| [`layout.tsx`](layout.tsx) | Root layout for every page: Inter font, page metadata, skip link, `SiteHeader`, `<main>`, and the footer (Code of Conduct, Meetup, LinkedIn, Instagram, "Not an official AWS website") |
+| [`layout.tsx`](layout.tsx) | Root layout for every page: Inter font, page metadata, skip link, `SiteHeader`, `<main>`, and the footer ([`SiteFooter`](../components/SiteFooter.tsx)) |
 | [`globals.css`](globals.css) | Tailwind v4 `@theme` colour tokens and every component style. See the map below |
 
 ### What's in `globals.css`
@@ -36,7 +39,7 @@ Any other URL shows Next.js's built-in "page not found".
 | Events page | `.evp-*` |
 | Testimonials | `.t-*`, `.t-more` (phone-only toggle) |
 | Logo animation | `.logo-anim` (draws in once), `.logo-loop` (calm loop), `.logo-bold` (thicker lines for small sizes) |
-| Inner pages | `.page-sec`, `.page-title`, `.page-lede`, `.page-soon`, `.coc` |
+| Inner pages | `.page-sec`, `.page-title`, `.page-lede`, `.page-soon`; Code of Conduct `.cc-*` |
 
 ## Rules
 

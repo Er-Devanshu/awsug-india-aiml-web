@@ -8,7 +8,7 @@ import { IndiaMap } from "@/components/IndiaMap";
 
 export const metadata: Metadata = {
   title: "About · AWS User Group India AI/ML",
-  description: "AWS User Group India AI/ML is a volunteer-run community for AI and machine learning on AWS, open to builders and learners across India.",
+  description: "AWS User Group India AI/ML is a community-run group for AI and machine learning on AWS, open to builders and learners across India.",
 };
 
 /* Mission, vision and goals: approved by Devanshu on 9 Dec 2026 (9 Dec 2026, 07:57). */
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <Reveal className="av-head-copy">
             <h1 className="av-h1">AWS User Group <span>India – AI/ML</span></h1>
             <p className="av-lede">
-              A volunteer-run community for AI and machine learning on AWS. Builders, learners and practitioners from across
+              A community-run group for AI and machine learning on AWS. Builders, learners and practitioners from across
               India meet here to learn from each other and share what they build.
             </p>
           </Reveal>
@@ -161,7 +161,7 @@ export default function AboutPage() {
               <div>
                 <h2 id="av-team" className="av-h2 av-ink">The people behind it</h2>
               </div>
-              <p className="av-team-lede">Volunteers who organise sessions, find speakers and look after the community.</p>
+              <p className="av-team-lede">The Community Leaders of AWS User Group India AI/ML. They plan the sessions, bring in speakers and look after the community.</p>
             </div>
             <ul className="av-people">
               {leaders.map((l, i) => (

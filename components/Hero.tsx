@@ -14,7 +14,7 @@ export function Hero() {
       <section aria-labelledby="hero-title" className="hero-split">
         <div className="hero-split-media">
           <div className="hero-split-photo">
-            <Image src={heroPhoto} alt="Smiling attendees in AWS User Group lanyards listening at an AWS User Group India AI/ML meetup" priority placeholder="blur" sizes="(min-width:1024px) 58vw, 100vw" className="size-full object-cover object-[0%_40%]" />
+            <Image src={heroPhoto} alt="Smiling people in AWS User Group lanyards listening at a meetup" priority placeholder="blur" sizes="(min-width:1024px) 58vw, 100vw" className="size-full object-cover object-[0%_40%]" />
           </div>
           <div className={`hero-note ${hand.className}`}>
             <span className="hero-note-tape" aria-hidden="true" />

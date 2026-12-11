@@ -3,7 +3,7 @@ import Image from "next/image";
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
 import { NextUpCard, speakerFrom } from "@/components/NextUpCard";
-import { pastEvents } from "@/lib/past-events";
+import { getPastEvents } from "@/lib/meetup-page";
 import { coverFor } from "@/lib/event-images";
 import { Icon } from "@/components/Icon";
 import { EventsBrowser } from "@/components/EventsBrowser";
@@ -24,10 +24,10 @@ const highlights = [
 ];
 
 export default async function EventsPage() {
-  const raw = await fetchMeetupEvents();
+  const [raw, pastList] = await Promise.all([fetchMeetupEvents(), getPastEvents()]);
   const withCovers = (list: EventItem[]) => Promise.all(list.map(async (e) => ({ ...e, image: await coverFor(e) })));
   const feed = await withCovers((raw ?? []).map(fromMeetup));
-  const past = await withCovers(pastEvents.map(fromPast));
+  const past = await withCovers(pastList.map(fromPast));
   const renderedAt = Date.now();
   const split = splitEvents(feed, past, renderedAt);
   // The top card: the next event, or the most recent held one when nothing is scheduled.

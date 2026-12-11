@@ -1,10 +1,9 @@
 import { formatKpi } from "@/lib/format";
-import { site } from "@/lib/site";
 import { CountUp } from "./CountUp";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { INDIA_DOTS, WORLD_COLS, WORLD_DOTS, WORLD_LAT0, WORLD_LON0, WORLD_ROWS, WORLD_STEP, WORLD_TWINKLE } from "./world-dots";
-import { pastEvents } from "@/lib/past-events";
+import { getCommunity, getPastEvents } from "@/lib/meetup-page";
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { eventStats, fromMeetup, fromPast, splitEvents } from "@/lib/events";
 import { goingFor } from "@/lib/event-images";
@@ -85,18 +84,18 @@ function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
 
 /**
  * KPI strip under the hero: four equal dark tiles, each with the figure on the left and a chart on the right
- * (below it on phones). Builders and rating come from lib/site.ts; sessions and RSVPs from the same Meetup data as
- * /events (feed + past list, refreshed every 24 h), with upcoming RSVPs read from each event page when available.
+ * (below it on phones). Builders and rating come from the Meetup group page; sessions and RSVPs from the same Meetup
+ * data as /events (feed + Past events page, refreshed every 24 h), with upcoming RSVPs read from each event page.
+ * Everything falls back to the hand-entered values in lib/site.ts and lib/past-events.ts if Meetup can't be read.
  * Charts animate once on first view, then a soft shimmer idles over them; reduced motion shows the final state.
  */
 export async function StatsBar() {
-  const raw = await fetchMeetupEvents();
+  const [raw, pastList, c] = await Promise.all([fetchMeetupEvents(), getPastEvents(), getCommunity()]);
   const feed = (raw ?? []).map(fromMeetup);
-  const past = pastEvents.map(fromPast);
+  const past = pastList.map(fromPast);
   const upcomingNow = splitEvents(feed, past).upcoming;
   const going = await Promise.all(upcomingNow.map((e) => goingFor(e)));
   const stats = eventStats(feed, past, Date.now(), going);
-  const c = site.community;
   const members = formatKpi(c.members, "members");
   const rsvps = formatKpi(stats.rsvps, "rsvps");
 

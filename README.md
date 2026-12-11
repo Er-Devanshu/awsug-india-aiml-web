@@ -56,7 +56,7 @@
 
 ## 🌏 About
 
-**AWS User Group India AI/ML** is a free, volunteer-run community for people who build with **machine learning, generative AI, data science and MLOps on AWS**. We started in **June 2026**, crossed **3,000 members** within six months, and run about **two sessions a month**, mostly online in the evening (IST) so anyone in India can join after work or classes.
+**AWS User Group India AI/ML** is a free, community-run group for people who build with **machine learning, generative AI, data science and MLOps on AWS**. We started in **June 2026**, crossed **3,000 members** within six months, and run about **two sessions a month**, mostly online in the evening (IST) so anyone in India can join after work or classes.
 
 This repository is the community's home on the web: who we are, what's coming up, and how to take part, with events that stay current on their own.
 
@@ -507,7 +507,7 @@ Read the [contributing guide](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF
 <details>
 <summary><b>Is this an official AWS website?</b></summary>
 
-No. It's run by community volunteers. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.
+It's the official website of AWS User Group India AI/ML, which is run by the community and is part of the Global AWS User Group Community. It isn't an Amazon or AWS website. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.
 </details>
 
 <details>
@@ -538,8 +538,8 @@ No. Release 1 has no accounts. RSVPs happen on Meetup.
 
 <table>
 <tr>
-<td align="center" width="220"><img src="assets/brand/readme/avatar-dt.svg" width="88" alt=""><br><b>Devanshu Tayal</b><br><sub>Co-organiser</sub></td>
-<td align="center" width="220"><img src="assets/brand/readme/avatar-pk.svg" width="88" alt=""><br><b>Priyanka Khatri</b><br><sub>Co-organiser</sub></td>
+<td align="center" width="220"><img src="assets/brand/readme/avatar-dt.svg" width="88" alt=""><br><b>Devanshu Tayal</b><br><sub>Community Leader</sub></td>
+<td align="center" width="220"><img src="assets/brand/readme/avatar-pk.svg" width="88" alt=""><br><b>Priyanka Khatri</b><br><sub>Community Leader</sub></td>
 </tr>
 </table>
 

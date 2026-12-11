@@ -6,7 +6,7 @@
 
 > **Single source of truth** for the colours of AWS User Group India AI/ML. Website code, designs and social graphics all use these values.
 >
-> Updated 2026-12-07 · Status: **Proposed** (colours measured from the official logo; Devanshu may replace them with official values)
+> Updated 2026-12-11 · Status: **Confirmed** for the website: warm cream, charcoal and orange, no blue or purple (Devanshu, 8 Dec 2026). The values match the `@theme` block in `app/globals.css`.
 
 ## Contents
 - [Core brand colours](#core-brand-colours)
@@ -18,56 +18,57 @@
 
 ## Core brand colours
 
-| Swatch | Token | Hex | Role in the logo |
-|:-:|---|---|---|
-| ![](https://img.shields.io/badge/-%20%20%20-0F1D36?style=flat-square) | `navy-900` | `#0F1D36` | Background |
-| ![](https://img.shields.io/badge/-%20%20%20-9050E8?style=flat-square) | `purple-500` | `#9050E8` | "User Groups", "India AI/ML", hexagon, dot pattern |
-| ![](https://img.shields.io/badge/-%20%20%20-B05EF8?style=flat-square) | `purple-400` | `#B05EF8` | Hexagon highlight, bulb stem |
-| ![](https://img.shields.io/badge/-%20%20%20-FFFFFF?style=flat-square) | `white` | `#FFFFFF` | "AWS" wordmark, line art, sparkles |
+The website uses the logo in its orange colourway: the logo art takes its colours from CSS variables (`--logo-primary` `#F27A1A`, `--logo-accent` `#FFB066`, `--logo-line` `#17130F`, or cream lines on dark via `.logo-on-dark`). The original purple-on-navy artwork (`logo-official.png`) stays in the logo kit for reference only and is not used on the site.
 
-Hex values were measured from `logo-official.png` (1254 × 1254). The colour roles are **Confirmed**; the exact hex values are **Assumed** until official codes are supplied.
+| Swatch | Token | Hex | Role |
+|:-:|---|---|---|
+| ![](https://img.shields.io/badge/-%20%20%20-F27A1A?style=flat-square) | `orange-500` | `#F27A1A` | Logo primary, brand accent |
+| ![](https://img.shields.io/badge/-%20%20%20-FFB066?style=flat-square) | `logo-accent` | `#FFB066` | Logo highlight, warm glows |
+| ![](https://img.shields.io/badge/-%20%20%20-17130F?style=flat-square) | `ink` | `#17130F` | Logo line art on light |
+| ![](https://img.shields.io/badge/-%20%20%20-FBF6EF?style=flat-square) | `cream` | `#FBF6EF` | Logo line art on dark, page background |
 
 ## Interface palette
 
-| Token | Hex | Use |
-|---|---|---|
-| `--navy-950` | `#0A1428` | Page background (deepest) |
-| `--navy-900` | `#0F1D36` | Main background (logo navy) |
-| `--navy-800` | `#16264A` | Cards, header on scroll |
-| `--navy-700` | `#24355C` | Borders, dividers on dark |
-| `--purple-700` | `#6D28D9` | Purple text and links on light backgrounds |
-| `--purple-600` | `#7C3AED` | Primary button hover |
-| `--purple-500` | `#9050E8` | Primary button, brand accents, large display text |
-| `--purple-400` | `#B05EF8` | Highlights, focus ring on dark |
-| `--purple-300` | `#C99BFA` | Links and small purple text on dark |
-| `--purple-50` | `#F5F3FF` | Light section background |
-| `--white` | `#FFFFFF` | Text on dark, light background |
-| `--slate-300` | `#B8C2D9` | Secondary text on dark |
-| `--slate-600` | `#4A5570` | Secondary text on light |
-| `--success` | `#4ADE80` on dark / `#15803D` on light | "Online", success states |
-| `--warning` | `#FBBF24` on dark / `#B45309` on light | Notices |
-| `--danger` | `#F87171` on dark / `#B91C1C` on light | "Cancelled", errors |
+Tailwind names are `--color-<token>` (e.g. `bg-cream`, `text-orange-700`).
+
+| Swatch | Token | Hex | Use |
+|:-:|---|---|---|
+| ![](https://img.shields.io/badge/-%20%20%20-FBF6EF?style=flat-square) | `cream` | `#FBF6EF` | Page background, light sections, text on dark |
+| ![](https://img.shields.io/badge/-%20%20%20-17130F?style=flat-square) | `ink` | `#17130F` | Headings and body text on light |
+| ![](https://img.shields.io/badge/-%20%20%20-E6DCD0?style=flat-square) | `sand` | `#E6DCD0` | Borders and dividers on light |
+| ![](https://img.shields.io/badge/-%20%20%20-14110F?style=flat-square) | `charcoal-950` | `#14110F` | Dark bands (KPI strip, footer), dark cards |
+| ![](https://img.shields.io/badge/-%20%20%20-26201C?style=flat-square) | `charcoal-800` | `#26201C` | Raised surfaces on dark |
+| ![](https://img.shields.io/badge/-%20%20%20-FFB877?style=flat-square) | `orange-300` | `#FFB877` | Small accent text on dark |
+| ![](https://img.shields.io/badge/-%20%20%20-FF9A3D?style=flat-square) | `orange-400` | `#FF9A3D` | Highlights, gradient start |
+| ![](https://img.shields.io/badge/-%20%20%20-F27A1A?style=flat-square) | `orange-500` | `#F27A1A` | Brand accent, icons, logo primary |
+| ![](https://img.shields.io/badge/-%20%20%20-EA580C?style=flat-square) | `orange-600` | `#EA580C` | Gradient end, focus ring |
+| ![](https://img.shields.io/badge/-%20%20%20-C2410C?style=flat-square) | `orange-700` | `#C2410C` | Primary button, links on light |
+| ![](https://img.shields.io/badge/-%20%20%20-CFC6BC?style=flat-square) | `stone-300` | `#CFC6BC` | Secondary text on dark |
+| ![](https://img.shields.io/badge/-%20%20%20-5B5249?style=flat-square) | `stone-600` | `#5B5249` | Secondary text on light |
+| ![](https://img.shields.io/badge/-%20%20%20-4A423B?style=flat-square) | `stone-700` | `#4A423B` | Body text on light panels |
+| | `--grad` | `#FFB066 → #F27A1A → #C2410C` | Brand gradient (icon tiles, highlights) |
+
+No blue or purple anywhere on the site.
 
 ## Contrast ratios
 
 WCAG AA needs 4.5:1 for normal text and 3:1 for large text (≥ 24 px or ≥ 18.66 px bold).
 | Foreground on background | Ratio | Allowed for |
 |---|---|---|
-| white on navy-900 | 16.81 | Everything |
-| slate-300 on navy-900 | 9.41 | Body and secondary text |
-| purple-300 on navy-900 | 7.65 | Links, small purple text |
-| purple-400 on navy-900 | 4.64 | Text OK; focus rings |
-| **purple-500 on navy-900** | **3.60** | **Large text and icons only** (e.g. "User Groups" display) |
-| white on navy-800 | 14.89 | Everything |
-| purple-300 on navy-800 | 6.77 | Links in cards |
-| white on purple-500 (button) | 4.67 | Button labels |
-| white on purple-600 (hover) | 5.70 | Button labels |
-| navy-900 on white | 16.81 | Everything |
-| slate-600 on white | 7.43 | Secondary text |
-| purple-700 on white | 7.10 | Links on light |
-| purple-500 on white | 4.67 | Text OK, prefer purple-700 for links |
-| success/warning/danger dark variants on navy-900 | 9.65 / 10.07 / 6.08 | Badges |
-| success/warning/danger light variants on white | 5.02 / 5.02 / 6.47 | Badges |
+| ink on cream | 17.19 | Everything |
+| stone-600 on cream | 7.11 | Secondary text |
+| orange-700 on cream | 4.82 | Text and links on light |
+| **orange-600 on cream** | **3.31** | **Large text, icons and focus rings only** |
+| **orange-500 on cream** | **2.58** | **Decoration only** (underlines, shapes), never text |
+| white on orange-700 (primary button) | 5.18 | Button labels |
+| **white on orange-600** | **3.56** | **Large or bold labels only** |
+| cream on charcoal-950 | 17.49 | Everything |
+| stone-300 on charcoal-950 | 11.15 | Secondary text on dark |
+| orange-300 on charcoal-950 | 11.08 | Accent text on dark |
+| orange-400 on charcoal-950 | 8.90 | Accent text on dark |
+| orange-500 on charcoal-950 | 6.78 | Text OK on dark |
+| cream on charcoal-800 | 14.96 | Everything |
+| orange-300 on charcoal-800 | 9.48 | Accent text in cards |
 
 Ratios were calculated with the WCAG 2.x formula, not estimated.
 
@@ -80,15 +81,15 @@ Ratios were calculated with the WCAG 2.x formula, not estimated.
 | **Wordmark** | Bold for "AWS", Light for "User Groups", Regular for "India AI/ML" |
 
 ## Graphic motifs
-- Rounded hexagon outline in purple
-- White line-art lightbulb with a purple accent and rays
-- White line-art clouds and plus-sign sparkles
-- Fading purple dot grid
+- Rounded hexagon outline in orange
+- Line-art lightbulb with an orange accent and rays (ink on light, cream on dark)
+- Line-art clouds and plus-sign sparkles
+- Dotted maps and dot grids in orange and gold (the KPI world map, the About India map)
 
 ## Usage rules
 - Logos, icons and social images: [`logo-kit/`](logo-kit/README.md). Nine colourways: [`logo-kit/colourways/`](logo-kit/colourways/README.md).
 - Never stretch, rotate, add effects to, or recolour the logo outside these tokens.
-- The official AWS logo is **not** used until AWS gives written permission. See [`aws-official/`](aws-official/README.md).
+- The AWS logo may appear in limited ways, as in the home hero photo (Devanshu, 11 Dec 2026); don't use it as our own logo or mark. See [`aws-official/`](aws-official/README.md).
 - The group name uses "AWS" in plain text. Confirm with the group's AWS community contact that this follows the AWS User Group programme's brand rules (**Assumed**).
 
 <p align="center"><img src="readme/footer.svg" alt="" width="100%"></p>
