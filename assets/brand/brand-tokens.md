@@ -6,7 +6,7 @@
 
 > **Single source of truth** for the colours of AWS User Group India AI/ML. Website code, designs and social graphics all use these values.
 >
-> Updated 2026-12-11 · Status: **Confirmed** for the website: warm cream, charcoal and orange, no blue or purple (Devanshu, 8 Dec 2026). The values match the `@theme` block in `app/globals.css`.
+> Updated 2026-12-11 · Status: **Confirmed** for the website: warm cream, charcoal and orange, no blue or purple (Devanshu, 8 Dec 2026). Since 13 Dec 2026 that is the **light** theme; the header lamp switches to a **dark** theme in the logo's navy and violet (Devanshu). The values match `app/styles/base.css`.
 
 ## Contents
 - [Core brand colours](#core-brand-colours)
@@ -48,7 +48,24 @@ Tailwind names are `--color-<token>` (e.g. `bg-cream`, `text-orange-700`).
 | ![](https://img.shields.io/badge/-%20%20%20-4A423B?style=flat-square) | `stone-700` | `#4A423B` | Body text on light panels |
 | | `--grad` | `#FFB066 → #F27A1A → #C2410C` | Brand gradient (icon tiles, highlights) |
 
-No blue or purple anywhere on the site.
+No blue or purple in the light theme.
+
+### Dark theme (lamp off)
+
+Sampled from the original logo. The CSS token names stay the same, so `cream` is the navy page and `orange` is the violet accent.
+
+| Token | Dark value | Use |
+|---|---|---|
+| `cream` | `#0F1C35` | Page background |
+| `charcoal-950` | `#0A1429` | Deepest bands |
+| `charcoal-800` | `#16264A` | Panels |
+| `sand` | `#2C4070` | Borders |
+| `ink` | `#F5F5F7` | Main text |
+| `stone-600` | `#B9C4DC` | Secondary text |
+| `orange-500` | `#A45BF7` | Violet, large accents |
+| `orange-600` | `#BC6BFC` | Accent text, focus ring |
+| `orange-700` | `#7638D6` | Button fill, white label |
+| `--grad` | `#BC66FC → #A45BF7 → #7638D6` | Gradient |
 
 ## Contrast ratios
 

@@ -1,0 +1,40 @@
+/* Logo draw-in, once on page load (only inside .logo-anim) */
+.logo-anim .lg-glow { transform-origin: 627px 390px; animation: glowIn 1.2s var(--ease-brand) both; }
+.logo-anim .lg-dots { animation: fade 1.4s ease .9s both; }
+.logo-anim .lg-hex { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease-brand) .15s forwards; }
+.logo-anim .lg-bulb, .logo-anim .lg-fil { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease-brand) .7s forwards; }
+.logo-anim .lg-fil { animation-delay: 1.3s; }
+.logo-anim .lg-base { opacity: 0; animation: showIn .5s ease 1.4s forwards; }
+.logo-anim .lg-ray { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ray .5s var(--ease-brand) 1.7s forwards; }
+.logo-anim .lg-cloud { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease-brand) 1s forwards; }
+.logo-anim .lg-c2 { animation-delay: 1.15s } .logo-anim .lg-c3 { animation-delay: 1.3s }
+.logo-anim .lg-spark { opacity: 0; animation: showIn .6s ease 2s forwards; }
+.logo-anim .lg-s2 { animation-delay: 2.2s; }
+.logo-anim .lg-t { opacity: 0; transform: translateY(24px); animation: fadeUp .8s var(--ease-brand) forwards; }
+.logo-anim .lg-t1 { animation-delay: 1.6s } .logo-anim .lg-t2 { animation-delay: 1.75s } .logo-anim .lg-t3 { animation-delay: 1.9s }
+
+/* Non-stop logo near the hero photo. Calm loop: no rotation, the tile never moves. */
+.logo-loop .lg-glow { transform-origin: 627px 390px; animation: glowSoft 3s ease-in-out infinite; }
+.logo-loop .lg-dots { animation: none; }
+.logo-loop .lg-hex { stroke-dasharray: 1; animation: hexLoop 6s var(--ease-brand) infinite; }
+.logo-loop .lg-bulb, .logo-loop .lg-fil { stroke-dasharray: 1; stroke-dashoffset: 0; animation: bulbGlow 3s ease-in-out infinite; }
+:where([data-theme="dark"]) .logo-loop .lg-bulb, :where([data-theme="dark"]) .logo-loop .lg-fil { animation-name: bulbGlow-dark; }
+.logo-loop .lg-fil { animation-name: filGlow; }
+.logo-loop .lg-base { opacity: 1; animation: none; }
+.logo-loop .lg-ray { opacity: 1; transform: none; animation: rayFade 3s ease-in-out infinite; }
+.logo-loop .lg-r5 { animation-delay: .5s } .logo-loop .lg-r1 { animation-delay: 1s } .logo-loop .lg-r2 { animation-delay: 1.5s } .logo-loop .lg-r3 { animation-delay: 2s } .logo-loop .lg-r4 { animation-delay: 2.5s }
+.logo-loop .lg-cloud { stroke-dasharray: 1; stroke-dashoffset: 0; animation: cloudDrift 4s ease-in-out infinite; }
+.logo-loop .lg-c2 { animation-delay: -1.6s } .logo-loop .lg-c3 { animation-delay: -3.1s }
+.logo-loop .lg-spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: sparkTwinkle 2.6s ease-in-out infinite; }
+.logo-loop .lg-s2 { animation-delay: 1.3s; }
+.logo-loop .lg-t { opacity: 1; transform: none; animation: none; }
+@keyframes hexLoop { 0% { stroke-dashoffset: 1 } 35%, 75% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: -1 } }
+/* Amplitudes are in logo units (the mark is ~650 units wide), so they stay visible at 40-60px. */
+@keyframes bulbGlow { 0%, 100% { opacity: .55; filter: drop-shadow(0 0 0 rgba(242,122,26,0)) } 50% { opacity: 1; filter: drop-shadow(0 0 40px rgba(242,122,26,1)) } }
+@keyframes bulbGlow-dark { 0%, 100% { opacity: .55; filter: drop-shadow(0 0 0 rgba(162,90,245,0)) } 50% { opacity: 1; filter: drop-shadow(0 0 40px rgba(162,90,245,1)) } }
+@keyframes filGlow { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+@keyframes glowSoft { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+@keyframes rayFade { 0%, 100% { opacity: 1 } 50% { opacity: .1 } }
+@keyframes cloudDrift { 0%, 100% { transform: translateX(-22px) } 50% { transform: translateX(22px) } }
+@keyframes sparkTwinkle { 0%, 100% { opacity: 0; transform: scale(.3) } 50% { opacity: 1; transform: scale(1.35) } }
+@media (prefers-reduced-motion: reduce) { .logo-loop * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }

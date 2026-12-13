@@ -12,12 +12,12 @@
 import { ROW, SCENE, type Landmark } from "./skyline-data";
 
 const GRADS: Record<string, [string, string, number][]> = {
-  lit: [["0", "#F27A1A", 0.62], [".55", "#9A4410", 0.5], ["1", "#14110F", 0.96]],
-  lit2: [["0", "#D9651A", 0.45], [".6", "#6E2F0C", 0.55], ["1", "#14110F", 0.97]],
-  side: [["0", "#A8481A", 0.62], [".7", "#3A1808", 0.9], ["1", "#0E0B09", 1]],
-  deep: [["0", "#2B1609", 0.9], ["1", "#0B0908", 1]],
-  void: [["0", "#14110F", 1], ["1", "#14110F", 1]],
-  gold: [["0", "#EAB774", 0.42], [".6", "#8A5A1E", 0.4], ["1", "#14110F", 0.95]],
+  lit: [["0", "var(--art-f27a1a)", 0.62], [".55", "var(--art-9a4410)", 0.5], ["1", "var(--art-14110f)", 0.96]],
+  lit2: [["0", "var(--art-d9651a)", 0.45], [".6", "var(--art-6e2f0c)", 0.55], ["1", "var(--art-14110f)", 0.97]],
+  side: [["0", "var(--art-a8481a)", 0.62], [".7", "var(--art-3a1808)", 0.9], ["1", "var(--art-0e0b09)", 1]],
+  deep: [["0", "var(--art-2b1609)", 0.9], ["1", "var(--art-0b0908)", 1]],
+  void: [["0", "var(--art-14110f)", 1], ["1", "var(--art-14110f)", 1]],
+  gold: [["0", "var(--art-eab774)", 0.42], [".6", "var(--art-8a5a1e)", 0.4], ["1", "var(--art-14110f)", 0.95]],
 };
 
 function Mark({ l, i }: { l: Landmark; i: number }) {
@@ -49,15 +49,15 @@ export function AboutSkyline() {
             </linearGradient>
           ))}
           <radialGradient id="av-g-dome" cx=".68" cy=".3" r=".9">
-            <stop offset="0" stopColor="#FFB066" stopOpacity=".72" /><stop offset=".5" stopColor="#C2581A" stopOpacity=".45" /><stop offset="1" stopColor="#14110F" stopOpacity=".92" />
+            <stop offset="0" stopColor="var(--art-ffb066)" stopOpacity=".72" /><stop offset=".5" stopColor="var(--art-c2581a)" stopOpacity=".45" /><stop offset="1" stopColor="var(--art-14110f)" stopOpacity=".92" />
           </radialGradient>
           <linearGradient id="av-g-cyl" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#14110F" stopOpacity=".95" /><stop offset=".62" stopColor="#E8862E" stopOpacity=".72" /><stop offset="1" stopColor="#14110F" stopOpacity=".95" />
+            <stop offset="0" stopColor="var(--art-14110f)" stopOpacity=".95" /><stop offset=".62" stopColor="var(--art-e8862e)" stopOpacity=".72" /><stop offset="1" stopColor="var(--art-14110f)" stopOpacity=".95" />
           </linearGradient>
           <linearGradient id="av-sun" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#FF9A3D" /><stop offset=".5" stopColor="#E0620F" stopOpacity=".95" /><stop offset=".9" stopColor="#8A3A0E" stopOpacity=".2" /><stop offset="1" stopColor="#14110F" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--art-ff9a3d)" /><stop offset=".5" stopColor="var(--art-e0620f)" stopOpacity=".95" /><stop offset=".9" stopColor="var(--art-8a3a0e)" stopOpacity=".2" /><stop offset="1" stopColor="var(--art-14110f)" stopOpacity="0" />
           </linearGradient>
-          <radialGradient id="av-halo"><stop offset="0" stopColor="#F27A1A" stopOpacity=".3" /><stop offset="1" stopColor="#F27A1A" stopOpacity="0" /></radialGradient>
+          <radialGradient id="av-halo"><stop offset="0" stopColor="var(--art-f27a1a)" stopOpacity=".3" /><stop offset="1" stopColor="var(--art-f27a1a)" stopOpacity="0" /></radialGradient>
           <linearGradient id="av-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
           <mask id="av-refl" maskUnits="userSpaceOnUse" x="0" y="276" width={W} height="60"><rect x="0" y="276" width={W} height="60" fill="url(#av-fade)" /></mask>
           <clipPath id="av-above"><rect x="-400" y="-200" width={W + 800} height="476" /></clipPath>

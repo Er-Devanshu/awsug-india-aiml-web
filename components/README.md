@@ -9,6 +9,7 @@
 | File | Type | What it does |
 |---|---|---|
 | [`SiteHeader.tsx`](SiteHeader.tsx) | client | Fixed header: logo on the left, About · Events · Challenges in the centre, "Join on Meetup" on the right. Shrinks and blurs on scroll. On the home page the Join button appears only after you scroll past the hero, so one Join button shows at a time. Phone menu with a toggle button |
+| [`ThemeLamp.tsx`](ThemeLamp.tsx) | client | The light switch in the header: the logo's bulb hanging on a cord that swings and springs. Lit = light theme, out = dark, with the new theme opening from the bulb. Saves the choice; instant and still under reduced motion |
 | [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for inner pages: eyebrow, title, intro text, optional "Full page coming soon" chip, Join on Meetup and Back to home buttons |
 
 ## Home page

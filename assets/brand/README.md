@@ -19,7 +19,7 @@
 | Where | Palette | Why |
 |---|---|---|
 | Logo and social graphics | Navy and purple (`brand-tokens.md`) | Matches the official group logo |
-| Website | Cream, charcoal and orange (`app/globals.css`) | Warm, readable site theme. The logo on the site uses the orange values through `--logo-primary` / `--logo-accent` |
+| Website | Light theme: cream, charcoal and orange. Dark theme: navy and violet (`app/styles/base.css`) | Warm, readable site theme. The logo on the site uses the orange values through `--logo-primary` / `--logo-accent` |
 
 ## Rules
 

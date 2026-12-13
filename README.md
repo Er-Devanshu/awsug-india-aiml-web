@@ -435,7 +435,8 @@ Every folder has its own README that explains what's inside.
 │   ├── challenges/           # /challenges                                      → app/challenges/README.md
 │   ├── code-of-conduct/      # /code-of-conduct (renders CODE_OF_CONDUCT.md)    → app/code-of-conduct/README.md
 │   ├── events/               # /events                                          → app/events/README.md
-│   ├── globals.css           # theme tokens and all component styles
+│   ├── globals.css           # imports the files in styles/
+│   ├── styles/               # light and dark theme tokens, one CSS file per area
 │   ├── layout.tsx            # header, footer, fonts, metadata
 │   └── page.tsx              # home page
 ├── components/               # React building blocks                            → components/README.md
@@ -489,7 +490,7 @@ npm run dev          # http://localhost:3000
 
 ![navy-900](https://img.shields.io/badge/navy--900-0F1D36-0F1D36?style=for-the-badge) ![purple-500](https://img.shields.io/badge/purple--500-9050E8-9050E8?style=for-the-badge) ![purple-400](https://img.shields.io/badge/purple--400-B05EF8-B05EF8?style=for-the-badge) ![purple-300](https://img.shields.io/badge/purple--300-C99BFA-C99BFA?style=for-the-badge) ![slate-300](https://img.shields.io/badge/slate--300-B8C2D9-B8C2D9?style=for-the-badge)
 
-**Website theme:** ![cream](https://img.shields.io/badge/cream-FBF6EF-FBF6EF?style=flat-square) ![charcoal](https://img.shields.io/badge/charcoal-14110F-14110F?style=flat-square) ![orange](https://img.shields.io/badge/orange-F27A1A-F27A1A?style=flat-square). The logo and social graphics keep the navy and purple above; the site uses a warm cream, charcoal and orange theme (see [`assets/brand/README.md`](assets/brand/README.md#two-palettes-on-purpose)).
+**Website theme:** ![cream](https://img.shields.io/badge/cream-FBF6EF-FBF6EF?style=flat-square) ![charcoal](https://img.shields.io/badge/charcoal-14110F-14110F?style=flat-square) ![orange](https://img.shields.io/badge/orange-F27A1A-F27A1A?style=flat-square). The logo and social graphics keep the navy and purple above; the site's light theme is warm cream, charcoal and orange, and its dark theme uses the logo's navy and violet; the lamp in the header switches between them (see [`assets/brand/README.md`](assets/brand/README.md#two-palettes-on-purpose)).
 
 Nine colourways plus a CSS-themeable SVG, favicon, app icons and a social preview image live in [`assets/brand/logo-kit/`](assets/brand/logo-kit/README.md). Colour tokens live in [`brand-tokens.md`](assets/brand/brand-tokens.md).
 

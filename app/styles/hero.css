@@ -1,0 +1,88 @@
+/* Hero: light split (photo right, painted edge) */
+.hero-split { position: relative; display: flex; align-items: center; min-height: clamp(700px, 42vw, 980px); padding: 96px 0 90px; overflow: hidden; background: var(--color-cream); }
+.hero-split-media { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; }
+.hero-split-photo { position: absolute; inset: 0; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%, 6% 72%, 10% 41%); }
+/* Paper note: a clean rectangle with a strip of tape, holding the animated logo mark */
+.hero-note { position: absolute; z-index: 3; right: 5%; bottom: 122px; width: 260px; padding: 26px 24px 22px 28px; background: #F4EEE4; color: #17130F; border-radius: 4px; transform: rotate(-2deg); box-shadow: 0 22px 40px -18px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.04); }
+:where([data-theme="dark"]) .hero-note { background: #263E78; color: #F5F5F7; box-shadow: 0 22px 40px -18px rgba(3,8,20,.85), 0 2px 0 rgba(211,166,255,.45); }
+.hero-note p span { position: relative; display: block; width: max-content; font-size: 34px; line-height: 1.04; font-weight: 700; }
+.hero-note p span::after { content: ""; position: absolute; left: -2px; right: -4px; bottom: 1px; height: 3px; border-radius: 3px; background: #F27A1A; transform: scaleX(0); transform-origin: left; animation: noteInk 7.5s ease-in-out infinite; }
+:where([data-theme="dark"]) .hero-note p span::after { background: #BC6BFC; }
+.hero-note p span:nth-child(2)::after { animation-delay: 1.5s; }
+.hero-note p span:nth-child(3)::after { animation-delay: 3s; }
+.hero-note { animation: noteSway 7s ease-in-out infinite; transform-origin: 50% -10px; }
+@keyframes noteSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(-.4deg); } }
+@keyframes noteInk { 0% { transform: scaleX(0); opacity: 1; } 12% { transform: scaleX(1); opacity: 1; } 32% { transform: scaleX(1); opacity: 1; } 42%, 100% { transform: scaleX(1); opacity: 0; } }
+.hero-note p em { display: block; margin-top: 6px; font-style: normal; font-size: 38px; line-height: 1; color: #EA580C; }
+:where([data-theme="dark"]) .hero-note p em { color: #D3A6FF; }
+.hero-note-tape { position: absolute; left: 50%; top: -14px; width: 92px; height: 28px; transform: translateX(-50%) rotate(3deg); background: rgba(242,122,26,.55); box-shadow: 0 2px 4px rgba(0,0,0,.12); }
+:where([data-theme="dark"]) .hero-note-tape { background: rgba(188,107,252,.8); box-shadow: 0 2px 4px rgba(3,8,20,.3); }
+:where([data-theme="dark"]) .hero-note .hero-note-logo { --logo-primary: #D3A6FF; --logo-accent: #D3A6FF; }
+.hero-note-logo { position: absolute; right: 14px; top: 18px; width: 56px; height: 63px; }
+.hero-split-edge { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(42% - 1.2%); width: calc(58% * .2 + 1.2%); height: 100%; overflow: visible; pointer-events: none; }
+.hero-split-text { max-width: clamp(540px, 38vw, 820px); padding-top: 70px; }
+.hero-split-h1 { margin: 0; font-size: clamp(60px, 4.4vw, 88px); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; color: var(--color-ink); }
+.hero-india { position: relative; display: inline-block; font-style: italic; color: #F27A1A; padding-right: .06em; }
+:where([data-theme="dark"]) .hero-india { color: #A25AF5; }
+.hero-india svg { position: absolute; left: 0; bottom: -.16em; width: 104%; height: .26em; }
+.hero-split-lede { margin: 26px 0 34px; max-width: clamp(480px, 30vw, 640px); font-size: clamp(19px, 1.2vw, 23px); line-height: 1.55; color: #2A231D; }
+:where([data-theme="dark"]) .hero-split-lede { color: #F5F5F7; }
+/* #C2410C keeps the white label above 4.5:1 contrast (#F27A1A would be ~3:1) */
+.btn-hero { min-height: 56px; padding: 16px 28px; font-size: 17px; border-radius: 12px; background: var(--color-orange-700); color: #fff; box-shadow: 0 14px 30px -12px rgba(242,122,26,.75); }
+:where([data-theme="dark"]) .btn-hero { box-shadow: 0 14px 30px -12px rgba(162,90,245,.75); }
+.btn-hero:hover { background: #A93A0B; transform: translateY(-2px); }
+:where([data-theme="dark"]) .btn-hero:hover { background: #6429C0; }
+.btn-hero:hover .arrow { transform: translateX(4px); }
+.btn-outline-light { min-height: 56px; padding: 16px 26px; font-size: 17px; background: #fff; color: var(--color-ink); border-color: #E6DCD0; }
+:where([data-theme="dark"]) .btn-outline-light { background: #16264A; border-color: #2C4070; }
+.btn-outline-light:hover { border-color: var(--color-orange-500); transform: translateY(-2px); }
+
+/* Home sections */
+.home-sec { padding: 96px 0; }
+.h2 { margin: 0; font-size: clamp(32px, 3.2vw, 56px); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+.link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--color-orange-700); }
+:where([data-theme="dark"]) .link-arrow { color: var(--color-orange-600); }
+.link-arrow .arrow { transition: transform .2s var(--ease-brand); }
+.link-arrow:hover .arrow { transform: translateX(4px); }
+/* One subtle fade-up per section on scroll */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease-brand) var(--rd, 0ms), transform .7s var(--ease-brand) var(--rd, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes draw { to { stroke-dashoffset: 0 } }
+@keyframes fadeUp { to { opacity: 1; transform: none } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes showIn { to { opacity: 1 } }
+@keyframes glowIn { from { opacity: 0; transform: scale(.6) } }
+@keyframes ray { from { opacity: 0; transform: scale(.2) } to { opacity: 1; transform: none } }
+
+@media (max-width: 1023px) {
+  .hero-split { min-height: 0; flex-direction: column; align-items: stretch; padding: 100px 0 0; }
+  .hero-split-text { padding-top: 0; }
+  .hero-split-h1 { font-size: 44px; }
+  .hero-split-media { position: relative; order: 2; width: auto; height: 380px; margin: 32px 16px 44px; }
+  .hero-split-photo { overflow: hidden; border-radius: 24px; clip-path: none; }
+  .hero-note { right: 10px; bottom: -36px; width: 172px; padding: 16px 16px 14px 18px; }
+  .hero-note p span { font-size: 23px; }
+  .hero-note p em { font-size: 26px; }
+  .hero-note-tape { width: 60px; height: 18px; top: -9px; }
+  .hero-note-logo { right: 8px; top: 12px; width: 38px; height: 43px; }
+  .hero-split-edge { display: none; }
+  .kpi-band { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  .hero-split-h1 { font-size: 40px; }
+  .hero-split-lede { font-size: 17px; }
+  .hero-split-media { height: 320px; margin-bottom: 40px; }
+  .hero-note { right: 8px; bottom: -34px; width: 146px; padding: 13px 12px 11px 14px; }
+  .hero-note p span { font-size: 19px; }
+  .hero-note p em { font-size: 21px; margin-top: 3px; }
+  .hero-note-logo { width: 30px; height: 34px; right: 6px; top: 10px; }
+  .home-sec { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* The hero photo file has a cream brush stroke in its top-left corner that only phones show. At night, crop past it. */
+@media (max-width: 1023px) { :where([data-theme="dark"]) .hero-split-photo img { transform: scale(1.22); transform-origin: 100% 100%; } }

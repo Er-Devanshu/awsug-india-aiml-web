@@ -28,8 +28,8 @@ export function Hero() {
           </div>
         </div>
         <svg className="hero-split-edge" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M16.6 0 C 13.5 16, 11 30, 9.6 42 C 8.2 54, 7 64, 5.4 72 C 3.6 82, 1.6 92, -0.6 100 L 1.4 100 C 3.4 92, 5.6 82, 7.4 72 C 9 63, 10.4 53, 11.8 41 C 13.4 29, 15.6 15, 18.6 0 Z" fill="#E9B26A" opacity=".9" />
-          <path d="M17.6 0 C 14.8 15, 12.6 29, 11.2 41 C 9.8 53, 8.4 63, 6.8 72 C 5 82, 3 92, 0.8 100 L 1.6 100 C 3.8 92, 5.8 82, 7.6 72 C 9.2 63, 10.6 53, 12 41 C 13.4 29, 15.6 15, 18.6 0 Z" fill="#F27A1A" opacity=".7" />
+          <path d="M16.6 0 C 13.5 16, 11 30, 9.6 42 C 8.2 54, 7 64, 5.4 72 C 3.6 82, 1.6 92, -0.6 100 L 1.4 100 C 3.4 92, 5.6 82, 7.4 72 C 9 63, 10.4 53, 11.8 41 C 13.4 29, 15.6 15, 18.6 0 Z" fill="var(--art-e9b26a)" opacity=".9" />
+          <path d="M17.6 0 C 14.8 15, 12.6 29, 11.2 41 C 9.8 53, 8.4 63, 6.8 72 C 5 82, 3 92, 0.8 100 L 1.6 100 C 3.8 92, 5.8 82, 7.6 72 C 9.2 63, 10.6 53, 12 41 C 13.4 29, 15.6 15, 18.6 0 Z" fill="var(--art-f27a1a)" opacity=".7" />
         </svg>
 
         <div className="relative z-[2] wrap">
@@ -39,7 +39,7 @@ export function Hero() {
               <span className="hero-india">
                 India
                 <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path d="M4 16 C80 6 190 4 296 10 L292 18 C190 12 90 14 8 22Z" fill="#F27A1A" />
+                  <path d="M4 16 C80 6 190 4 296 10 L292 18 C190 12 90 14 8 22Z" fill="var(--art-f27a1a)" />
                 </svg>
               </span>
             </h1>

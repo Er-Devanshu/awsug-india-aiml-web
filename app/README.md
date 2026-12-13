@@ -24,9 +24,9 @@ Any other URL shows Next.js's built-in "page not found".
 | File | Purpose |
 |---|---|
 | [`layout.tsx`](layout.tsx) | Root layout for every page: Inter font, page metadata, skip link, `SiteHeader`, `<main>`, and the footer ([`SiteFooter`](../components/SiteFooter.tsx)) |
-| [`globals.css`](globals.css) | Tailwind v4 `@theme` colour tokens and every component style. See the map below |
+| [`globals.css`](globals.css) | Imports Tailwind and the files in [`styles/`](styles/), in order. `styles/base.css` holds the colour tokens for both themes. See the map below |
 
-### What's in `globals.css`
+### What's in `styles/`
 
 | Section | Classes |
 |---|---|
@@ -38,12 +38,13 @@ Any other URL shows Next.js's built-in "page not found".
 | Our focus | `.fx-*` (board, chips, traces, packets, MLOps loop) |
 | Events page | `.evp-*` |
 | Testimonials | `.t-*`, `.t-more` (phone-only toggle) |
+| Header lamp | `.lamp*` (`styles/lamp.css`): the light/dark switch |
 | Logo animation | `.logo-anim` (draws in once), `.logo-loop` (calm loop), `.logo-bold` (thicker lines for small sizes) |
 | Inner pages | `.page-sec`, `.page-title`, `.page-lede`, `.page-soon`; Code of Conduct `.cc-*` |
 
 ## Rules
 
-- **Colours:** cream, charcoal and orange only. No blue or purple on the site.
+- **Colours:** two themes (Devanshu, 13 Dec 2026). Light: cream, charcoal and orange, no blue or purple. Dark: the logo's navy, violet and white, no cream or orange. A rule whose colours change at night is followed by its `:where([data-theme="dark"])` twin: change both.
 - **Motion:** no spinning, rotating or bouncing. Every animation turns off under `prefers-reduced-motion`.
 - **Section rhythm:** light and dark sections alternate on the home page: cream hero → dark KPI strip → cream events → dark community → cream testimonials → dark footer.
 - **Adding a page:** create `app/<name>/page.tsx`, export `metadata` with a title, start with `<PageIntro>`, and add it to `site.nav` in [`lib/site.ts`](../lib/site.ts) if it belongs in the header.

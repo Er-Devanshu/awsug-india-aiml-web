@@ -7,6 +7,7 @@ import { FAQ } from "@/components/contact/topics";
 import { SocialButtons } from "@/components/SocialButtons";
 import { site } from "@/lib/site";
 import skyline from "@/public/images/contact-skyline.webp";
+import skylineNight from "@/public/images/contact-skyline-night.webp";
 
 /** The chat card over the image: what people most often write to us about, then our nudge to the buttons. */
 const ASKS = ["Want to give a talk?", "Got a venue for a meetup?", "An idea for the site?"];
@@ -41,7 +42,9 @@ export default function ContactPage() {
         <div className="cx-art">
           <div className="cx-art-frame">
             {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Served as-is. */}
-            <Image src={skyline} alt="" unoptimized priority fill sizes="72vw" />
+            {/* loading="lazy": the copy for the other theme is hidden, so browsers don't download it until the lamp is switched. */}
+            <Image className="cx-sky-day" src={skyline} alt="" unoptimized loading="lazy" fetchPriority="high" fill sizes="72vw" />
+            <Image className="cx-sky-night" src={skylineNight} alt="" unoptimized loading="lazy" fetchPriority="high" fill sizes="72vw" />
             <span className="cx-art-sheen" aria-hidden="true" />
           </div>
           <div className="cx-chat" aria-label="Things people write to us about">

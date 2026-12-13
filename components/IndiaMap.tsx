@@ -24,9 +24,9 @@ export function IndiaMap() {
   return (
     <svg viewBox="0 0 420 470" role="img" aria-label="Map of India with members in Delhi, Jaipur, Lucknow, Guwahati, Kolkata, Mumbai, Pune, Hyderabad, Bengaluru, Chennai, Kochi and beyond">
       <defs>
-        <radialGradient id="im-glow"><stop offset="0" stopColor="#F27A1A" stopOpacity=".22" /><stop offset="1" stopColor="#F27A1A" stopOpacity="0" /></radialGradient>
-        <linearGradient id="im-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A221C" /><stop offset="1" stopColor="#1C1713" /></linearGradient>
-        <pattern id="im-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#FFB877" fillOpacity=".18" /></pattern>
+        <radialGradient id="im-glow"><stop offset="0" stopColor="var(--art-f27a1a)" stopOpacity=".22" /><stop offset="1" stopColor="var(--art-f27a1a)" stopOpacity="0" /></radialGradient>
+        <linearGradient id="im-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--art-2a221c)" /><stop offset="1" stopColor="var(--art-1c1713)" /></linearGradient>
+        <pattern id="im-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="var(--art-ffb877)" fillOpacity=".18" /></pattern>
       </defs>
       <ellipse cx="205" cy="250" rx="210" ry="230" fill="url(#im-glow)" />
       <path d={D} className="im-land" />

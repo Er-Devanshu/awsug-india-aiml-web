@@ -1,0 +1,44 @@
+/* Header light switch (components/ThemeLamp.tsx): the logo's bulb on a cord. Lit = light theme, out = dark theme */
+.lamp { position: relative; align-self: flex-start; flex: none; width: 56px; height: 76px; margin-bottom: -12px; padding: 0; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.lamp:active { cursor: grabbing; }
+.lamp svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lamp path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lamp .bulb-cord { stroke: #17130F; stroke-width: 1.8; }
+.lamp .bulb-cap { fill: #17130F; }
+.lamp .bulb-base { stroke: #17130F; stroke-width: 2.7; }
+.lamp .bulb-glass { fill: #FFF6E2; stroke: #17130F; stroke-width: 4; }
+.lamp .bulb-lit { fill: url(#bulb-lit); }
+.lamp .bulb-wire { stroke: #EA580C; stroke-width: 2.1; }
+.lamp .bulb-shine { stroke: #fff; stroke-width: 1.8; opacity: .9; }
+.lamp .bulb-rays { stroke: #F27A1A; stroke-width: 2.1; }
+
+:where([data-theme="dark"]) .lamp .bulb-cord { stroke: #8FA0C8; }
+:where([data-theme="dark"]) .lamp .bulb-cap { fill: #F8F8FA; }
+:where([data-theme="dark"]) .lamp .bulb-base { stroke: #F8F8FA; }
+:where([data-theme="dark"]) .lamp .bulb-glass { fill: #16264A; stroke: #F8F8FA; }
+:where([data-theme="dark"]) .lamp .bulb-lit { fill: #16264A; }
+:where([data-theme="dark"]) .lamp .bulb-wire { stroke: #BC66FC; }
+:where([data-theme="dark"]) .lamp .bulb-shine { stroke: #B9C4DC; opacity: .55; }
+:where([data-theme="dark"]) .lamp .bulb-rays, :where([data-theme="dark"]) .lamp .bulb-halo { opacity: 0; }
+
+/* the bulb catches: two quick flickers, then steady, and the rays follow */
+.lamp[data-flick] .bulb-halo, .lamp[data-flick] .bulb-lit { animation: lampCatch .75s linear both; }
+.lamp[data-flick] .bulb-rays { animation: lampCatch .75s linear .12s both; }
+@keyframes lampCatch { 0% { opacity: .1; } 14% { opacity: 1; } 22% { opacity: .25; } 34% { opacity: 1; } 42% { opacity: .5; } 56%, 100% { opacity: 1; } }
+
+/* the page change itself is drawn by ThemeLamp: light opens from the bulb, or closes back into it */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-lamp="off"]::view-transition-old(root) { z-index: 2; }
+:root[data-lamp="off"]::view-transition-new(root) { z-index: 1; }
+
+/* Log in button, shown once site.login.href is set (lib/site.ts). On phones it sits in the menu instead. */
+.login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 700; white-space: nowrap; color: #fff; background: var(--color-orange-700); transition: background .2s, transform .2s var(--ease-brand); }
+.login-btn:hover { background: #A93A0B; transform: translateY(-1px); }
+:where([data-theme="dark"]) .login-btn:hover { background: #6429C0; }
+@media (max-width: 767px) { .login-bar { display: none; } }
+@media (min-width: 768px) and (max-width: 899px) { .site-header .nav-link { padding-inline: 8px; } .login-bar { padding: 0 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp[data-flick] .bulb-halo, .lamp[data-flick] .bulb-lit, .lamp[data-flick] .bulb-rays { animation: none; }
+  .login-btn { transition: none; }
+}

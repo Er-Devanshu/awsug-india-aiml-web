@@ -8,7 +8,8 @@
 | `events-hands-on.jpg` | Events, "Hands-on sessions" tile (1600×1067) | [Group of people using laptop computer](https://unsplash.com/photos/QckxruozjRg) | Annie Spratt, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `events-meetups.jpg` | Events, "Community meetups" tile (1600×1067) | [People gathering in room](https://unsplash.com/photos/5H0p6JPUHbI) | Product School, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `events/<Meetup event ID>.jpg` | Events, past event cards | Each event's own banner from its Meetup page | AWS User Group India AI/ML on Meetup, saved 10 Dec 2026 | Owned by the user group |
-| `contact-skyline.jpg` | Contact page background (1670×942) | "Golden Indian Skyline at Sunset" | Supplied by Devanshu, 11 Dec 2026 | Supplied by the team |
+| `contact-skyline.webp` | Contact page background (1670×942) | "Golden Indian Skyline at Sunset" | Supplied by Devanshu, 11 Dec 2026 | Supplied by the team |
+| `contact-skyline-night.webp` | Contact page background, dark theme | Violet dusk recolour of `contact-skyline.webp` | Same source, recoloured 12 Dec 2026 | Supplied by the team |
 
 Unsplash License: free for commercial and non-commercial use, no permission or attribution required (credited here anyway). Downloaded 8 Dec 2026 (events tiles 10 Dec 2026).
 

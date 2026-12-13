@@ -9,6 +9,7 @@
 | File | What it holds |
 |---|---|
 | [`site.ts`](site.ts) | `site`: name, Meetup URL and members-list URL, header nav, footer socials (Meetup, LinkedIn, Instagram), member initials, `community` (fallback members and rating; live values come from `meetup-page.ts`), `network`. `testimonials` (**sample** quotes), `focus` (the services on the "Our focus" board) |
+| [`theme.ts`](theme.ts) | Theme names, storage key, browser bar colours, and the small inline script that sets the saved theme before first paint |
 | [`meetup.ts`](meetup.ts) | Upcoming events from Meetup's public iCal feed: `parseIcs` (pure, tested in `meetup.test.ts` with `fixtures/meetup.ics`) and `fetchMeetupEvents` (cached 24 hours, never throws, keeps the last good list) |
 | [`events.ts`](events.ts) | One event shape for the site; `splitEvents` (ended feed events move to Past), `topicsFor`, `summarise`. Tested in `events.test.ts` |
 | [`meetup-page.ts`](meetup-page.ts) | Read once a day from the public Meetup pages: `getCommunity` (members and rating from the group page) and `getPastEvents` (every past event from the Past events page, merged with `past-events.ts`). Pure parsers `communityFrom`, `pastEventsFrom`, `mergePast` are tested in `meetup-page.test.ts` with `fixtures/meetup-group.html` and `fixtures/meetup-past.html`. Never throws: falls back to the hand values |

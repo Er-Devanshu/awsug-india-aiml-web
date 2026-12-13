@@ -1,0 +1,74 @@
+/* Two themes, switched by the header lamp (components/ThemeLamp.tsx), which sets data-theme="dark" on <html>.
+   Light (lamp on): warm cream, charcoal, orange. Dark (lamp off): navy, violet and white from the original logo.
+   Token names describe the light theme; in the dark theme "cream" is the navy page and "orange" is the violet accent.
+   In every file here, a rule whose colours change at night is followed directly by its :where([data-theme="dark"]) twin.
+   :where() adds no specificity, so the two always win or lose together. Change a colour in one, check the other. */
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-cream: #FBF6EF;
+  --color-ink: #17130F;
+  --color-sand: #E6DCD0;
+  --color-charcoal-950: #14110F;
+  --color-charcoal-800: #26201C;
+  --color-orange-300: #FFB877;
+  --color-orange-400: #FF9A3D;
+  --color-orange-500: #F27A1A;
+  --color-orange-600: #EA580C;
+  --color-orange-700: #C2410C;
+  --color-stone-300: #CFC6BC;
+  --color-stone-600: #5B5249;
+  --color-stone-700: #4A423B;
+  --ease-brand: cubic-bezier(.2,.7,.2,1);
+}
+
+:root {
+  --logo-primary: #F27A1A;
+  --logo-accent: #FFB066;
+  --logo-line: #17130F;
+  --grad: linear-gradient(135deg, #FFB066 0%, #F27A1A 55%, #C2410C 100%);
+  --torn: polygon(0% 2%,8% 0%,14% 3%,22% 1%,30% 3.5%,38% .5%,46% 2.5%,55% 0%,63% 3%,71% 1%,80% 3%,88% .5%,95% 2.5%,100% 1%,100% 99%,92% 97%,84% 99.5%,76% 97.5%,68% 100%,59% 97%,50% 99.5%,41% 97.5%,33% 100%,25% 97%,17% 99.5%,9% 97.5%,0% 99%,3% 92%,.5% 84%,4% 76%,1% 67%,4.5% 58%,1.5% 49%,5% 40%,2% 31%,5.5% 22%,1% 13%,3% 6%);
+  --brush: polygon(0% 22%,10% 12%,20% 26%,30% 10%,40% 24%,50% 8%,60% 20%,70% 12%,80% 25%,90% 9%,100% 18%,100% 84%,90% 76%,80% 90%,70% 78%,60% 92%,50% 80%,40% 91%,30% 77%,20% 89%,10% 79%,0% 86%);
+}
+:root:where([data-theme="dark"]) { color-scheme: dark; --logo-primary: #8B4DE4; --logo-accent: #BC66FC; --logo-line: #F8F8FA; --grad: linear-gradient(135deg, #BC66FC 0%, #A45BF7 55%, #7638D6 100%); }
+:root[data-theme="dark"] {
+  --color-cream: #0F1C35;
+  --color-ink: #F5F5F7;
+  --color-sand: #2C4070;
+  --color-charcoal-950: #0A1429;
+  --color-charcoal-800: #16264A;
+  --color-orange-300: #D3A6FF;
+  --color-orange-400: #BC6BFC;
+  --color-orange-500: #A45BF7;
+  --color-orange-600: #BC6BFC;
+  --color-orange-700: #7638D6;
+  --color-stone-300: #CBD4E8;
+  --color-stone-600: #B9C4DC;
+  --color-stone-700: #CBD4E8;
+}
+/* Colours used inside SVG markup (Hero, IndiaMap, AboutSkyline). Named after the light value. */
+:root { --art-e9b26a: #E9B26A; --art-f27a1a: #F27A1A; --art-2a221c: #2A221C; --art-1c1713: #1C1713; --art-ffb877: #FFB877; --art-9a4410: #9A4410; --art-14110f: #14110F; --art-d9651a: #D9651A; --art-6e2f0c: #6E2F0C; --art-a8481a: #A8481A; --art-3a1808: #3A1808; --art-0e0b09: #0E0B09; --art-2b1609: #2B1609; --art-0b0908: #0B0908; --art-eab774: #EAB774; --art-8a5a1e: #8A5A1E; --art-ffb066: #FFB066; --art-c2581a: #C2581A; --art-e8862e: #E8862E; --art-ff9a3d: #FF9A3D; --art-e0620f: #E0620F; --art-8a3a0e: #8A3A0E; }
+:root:where([data-theme="dark"]) { --art-e9b26a: #C47DFE; --art-f27a1a: #A25AF5; --art-2a221c: #22376A; --art-1c1713: #16264A; --art-ffb877: #D09DFF; --art-9a4410: #6230B7; --art-14110f: #0A1429; --art-d9651a: #8B4CE4; --art-6e2f0c: #47248A; --art-a8481a: #7036CD; --art-3a1808: #12203E; --art-0e0b09: #091225; --art-2b1609: #0E1A34; --art-0b0908: #081123; --art-eab774: #C886FE; --art-8a5a1e: #612FB5; --art-ffb066: #CB8CFF; --art-c2581a: #7F40DC; --art-e8862e: #A85EF8; --art-ff9a3d: #BC6BFC; --art-e0620f: #894AE3; --art-8a3a0e: #582BA6; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--color-orange-600); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--color-ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+:where([data-theme="dark"]) .skip { background: var(--color-orange-700); }
+.skip:focus { left: 8px; }
+
+/* Buttons */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; transition: transform .2s var(--ease-brand), background .2s, border-color .2s; }
+.btn .arrow { transition: transform .2s var(--ease-brand); }
+.btn:hover .arrow { transform: translateX(4px); }
+/* orange-700 background keeps white label contrast above 4.5:1 */
+.btn-outline { background: #fff; color: var(--color-ink); border-color: #D9CFC4; }
+:where([data-theme="dark"]) .btn-outline { background: #16264A; border-color: #2C4070; }
+.btn-outline:hover { border-color: var(--color-orange-500); transform: translateY(-2px); }
+
+.nav-link { position: relative; padding: 10px 14px; font-size: 15px; font-weight: 500; color: var(--color-stone-600); border-radius: 10px; transition: color .2s; }
+.nav-link:hover { color: var(--color-ink); }
+.nav-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-brand); }
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* Page container: grows with the screen (up to 1600px) with side padding that scales with the viewport */
+.wrap { width: 100%; max-width: 2080px; margin-inline: auto; padding-inline: clamp(16px, 4.5vw, 96px); }
