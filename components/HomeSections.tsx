@@ -1,32 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import eventPhoto from "@/public/images/event-speaker.jpg";
-import { formatKpi } from "@/lib/format";
 import { testimonials, site, type Testimonial } from "@/lib/site";
 import { fetchMeetupEvents, upcoming, type MeetupEvent } from "@/lib/meetup";
-import { CountUp } from "./CountUp";
+import { when } from "@/lib/when";
 import { DaysUntil } from "./DaysUntil";
 import { Icon } from "./Icon";
 import { MoreStories } from "./MoreStories";
 import { Reveal } from "./Reveal";
 
-function parts(iso: string) {
-  const d = new Date(iso);
-  const tz = { timeZone: "Asia/Kolkata" } as const;
-  return {
-    day: d.toLocaleString("en-IN", { ...tz, day: "2-digit" }),
-    month: d.toLocaleString("en-IN", { ...tz, month: "short" }).toUpperCase(),
-    dnum: d.toLocaleString("en-IN", { ...tz, day: "numeric" }),
-    mon: d.toLocaleString("en-IN", { ...tz, month: "short" }),
-    wd3: d.toLocaleString("en-IN", { ...tz, weekday: "short" }),
-    time: d.toLocaleString("en-IN", { ...tz, hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase(),
-  };
-}
-
-function DateTile({ p, big = false }: { p: ReturnType<typeof parts>; big?: boolean }) {
+function DateTile({ p, big = false }: { p: ReturnType<typeof when>; big?: boolean }) {
   return (
     <span className={`dtile${big ? " dtile-lg" : ""}`} aria-hidden="true">
-      <small>{p.month}</small>
+      <small>{p.MON}</small>
       <b>{p.day}</b>
     </span>
   );
@@ -62,7 +48,7 @@ export function SectionHead({ id, title, icon, link, dark = false }: {
       <div>
         <h2 id={id} className={`sec-h${dark ? " sec-h-dark" : ""}`}><Icon name={icon} className="sec-h-ic" />{title}</h2>
       </div>
-      {link && <Link href={link.href} className={`link-arrow${dark ? " link-dark" : ""}`}>{link.label} <Icon name="arrow" className="arrow size-4" /></Link>}
+      {link && <Link href={link.href} className="link-arrow">{link.label} <Icon name="arrow" className="arrow size-4" /></Link>}
     </Reveal>
   );
 }
@@ -94,7 +80,7 @@ export async function UpcomingEvents() {
                 <Image src={eventPhoto} alt="" fill sizes="(max-width: 767px) 100vw, 640px" className="object-cover object-[62%_30%]" />
               </div>
               {(() => {
-                const p = parts(first.startsAt);
+                const p = when(first.startsAt);
                 return (
                   <a href={first.url} target="_blank" rel="noopener" className="ev-card ev-card-lg">
                     <DateTile p={p} big />
@@ -104,7 +90,7 @@ export async function UpcomingEvents() {
                       <span className="ev-meta">
                         <span><Icon name="pin" className="size-4" />{where(first)}</span>
                         <i aria-hidden="true" />
-                        <span><Icon name="calendar" className="size-4" />{p.wd3}, {p.mon} {p.dnum} · {p.time} IST</span>
+                        <span><Icon name="calendar" className="size-4" />{p.wd}, {p.mon} {p.dnum} · {p.time} IST</span>
                       </span>
                       <span className="ev-rsvp">RSVP on Meetup <Icon name="arrow" className="arrow size-4" /></span>
                     </div>
@@ -116,7 +102,7 @@ export async function UpcomingEvents() {
 
             <div className="ev-row">
               {rest.map((e) => {
-                const p = parts(e.startsAt);
+                const p = when(e.startsAt);
                 return (
                   <a key={e.id} href={e.url} target="_blank" rel="noopener" className="ev-card ev-card-sm">
                     <DateTile p={p} />
@@ -135,7 +121,6 @@ export async function UpcomingEvents() {
     </section>
   );
 }
-
 
 /* Testimonials: cream bento grid. Sample quotes until real ones are collected with consent. */
 const VARIANT = ["t-featured", "t-light", "t-light", "t-light", "t-orange"] as const;

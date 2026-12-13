@@ -1,5 +1,5 @@
 ## What and why
-<!-- What does this change do, and which issue or ticket does it serve? Link it: Closes #123 -->
+<!-- What does this change do, and which issue does it serve? Link it: Closes #123 -->
 
 ## Type of change
 - [ ] Feature
@@ -8,24 +8,21 @@
 - [ ] Refactor or chore
 
 ## Screenshots
-<!-- Required for UI changes: phone (390 px) and desktop (1280 px), light and dark if relevant. -->
+<!-- For visible changes: phone (390 px) and desktop (1280 px), in both themes. -->
 
-| Phone | Desktop |
-|---|---|
-| | |
+| | Phone | Desktop |
+|---|---|---|
+| Light | | |
+| Dark | | |
 
 ## How it was tested
 <!-- Commands you ran and what you checked by hand. -->
 
-## Quality gates
-- [ ] Lint, format and type-check pass
-- [ ] Unit tests added or updated, and passing
-- [ ] Integration tests pass (if data, sync or routes changed)
-- [ ] Playwright end-to-end and visual tests pass
-- [ ] axe reports zero serious or critical issues (UI changes)
-- [ ] No secrets committed; no new runtime dependency without an architecture approval
+## Checks
+- [ ] `npm run typecheck`, `npm test` and `npm run build` pass
+- [ ] `npm run docs:check` passes (if any Markdown changed)
+- [ ] Works in light and dark, with a keyboard, and with reduced motion
+- [ ] No sideways scrolling at 390 px
+- [ ] No secrets, invented facts or uncredited photos
+- [ ] No new package without a maintainer's yes
 - [ ] No AI features added to the product
-
-## Approvals
-- Architect note: <!-- ID and verdict -->
-- SME consult: <!-- ID and verdict -->

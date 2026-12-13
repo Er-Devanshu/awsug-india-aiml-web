@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-/** sitemap.xml: the finished pages. Challenges stays out until it's more than a "coming soon" page. */
+/** sitemap.xml: the finished pages. Challenges is hidden for now (next.config.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; priority: number }[] = [
     { path: "/", changeFrequency: "daily", priority: 1 },

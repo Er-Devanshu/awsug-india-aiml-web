@@ -1,82 +1,136 @@
-<!-- banner -->
-<!-- title: Contributing to AWS User Group India AI/ML -->
-<a id="contributing-to-aws-user-group-india-aiml"></a>
+<!-- doc {"title":"Contributing","tagline":"How to take part, and what every change must meet","section":"Community","badges":[["sessions","open to all"],["code","small pull requests"],["node","22+","16A34A"]],"links":[["Code of Conduct","CODE_OF_CONDUCT.md"],["Security policy","SECURITY.md"],["Components","components/README.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-<p align="center"><img src="assets/brand/readme/banners/contributing.svg" alt="Contributing to AWS User Group India AI/ML" width="100%"></p>
+<div align="center">
 
-Thank you for helping build the home of India's AI/ML builders on AWS. This guide explains how to take part and what every change must meet.
+<img src="assets/brand/readme/banners/contributing.svg" alt="Contributing. How to take part, and what every change must meet" width="100%">
+
+![sessions: open to all](https://img.shields.io/badge/sessions-open%20to%20all-9050E8?style=for-the-badge)
+![code: small pull requests](https://img.shields.io/badge/code-small%20pull%20requests-B05EF8?style=for-the-badge)
+![node: 22+](https://img.shields.io/badge/node-22%2B-16A34A?style=for-the-badge)
+
+<sub>[Project README](README.md) › Contributing</sub>
+
+[**Code of Conduct**](CODE_OF_CONDUCT.md) · [**Security policy**](SECURITY.md) · [**Components**](components/README.md)
+
+</div>
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+
+- [Ground rules](#-ground-rules)
+- [Ways to contribute](#-ways-to-contribute)
+- [Workflow](#-workflow)
+- [Checks before you open a pull request](#-checks-before-you-open-a-pull-request)
+- [Coding conventions](#-coding-conventions)
+- [Design and content](#-design-and-content)
+- [Documentation](#-documentation)
+- [Getting help](#-getting-help)
+
+</details>
+
+---
+
+<!-- /header -->
+
+> Thank you for helping build the home of India's AI/ML builders on AWS. This guide explains how to take part and what every change must meet.
 
 > [!NOTE]
-> **Code contributions open with Phase 1.** Until then, the best ways to help are to [join a session, give a talk or volunteer on Meetup](https://www.meetup.com/awsaimlindia/), and to open an issue with ideas or feedback.
+> The best ways to help today are to [join a session, give a talk or volunteer on Meetup](https://www.meetup.com/awsaimlindia/), and to open an issue with ideas or feedback. The site is built but not online yet.
 
-## Contents
-- [Ground rules](#ground-rules)
-- [Ways to contribute](#ways-to-contribute)
-- [Workflow](#workflow)
-- [Quality gates](#quality-gates)
-- [Coding conventions](#coding-conventions)
-- [Design and content](#design-and-content)
-- [Getting help](#getting-help)
-
-## Ground rules
+## 🧭 Ground rules
 
 - Follow our [Code of Conduct](CODE_OF_CONDUCT.md) everywhere: issues, pull requests, chats and events.
 - **No AI features in the product.** Proposals that add LLM calls, chatbots, AI recommendations or profiling are closed.
-- **Never commit secrets.** Keys live only in GitHub, Cloudflare and Supabase secret stores.
-- **Never scrape Meetup.** Events come only from the group's public iCal feed.
+- **Never commit secrets.** Keys belong in the hosting provider's secret store.
+- **Be gentle with Meetup.** The site reads only the group's own public pages, at most once a day each. Don't add more requests or use anyone's login.
+- **Never invent facts.** Numbers, events, people and quotes must be real, or clearly labelled as samples.
 - Security problems go through the [security policy](SECURITY.md), never a public issue.
 
-## Ways to contribute
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🤝 Ways to contribute
 
 | You want to | Do this |
 |---|---|
 | Report a bug | Open an issue with steps to reproduce, expected and actual behaviour, and a screenshot |
 | Suggest a feature | Open an issue describing the problem first, then your idea |
-| Fix something | Pick an issue labelled `good first issue` or `help wanted` and comment that you're on it |
+| Fix something | Comment on the issue so others know you're on it |
 | Improve copy or accessibility | Open a small pull request; these are always welcome |
-| Speak or volunteer | Message the organisers on [Meetup](https://www.meetup.com/awsaimlindia/) |
+| Speak or volunteer | Message the Community Leaders on [Meetup](https://www.meetup.com/awsaimlindia/) |
 
-## Workflow
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🚀 Workflow
 
 ```mermaid
 flowchart LR
-  I["Issue"] --> B["Branch from main"] --> T["Tests first"] --> C["Small commits"] --> P["Pull request"] --> Q["All gates green"] --> R["Review"] --> M["Maintainer merges"]
+  I["Issue"] --> B["Branch from main"] --> T["Tests first"] --> C["Small commits"] --> P["Pull request"] --> Q["Checks pass"] --> R["Review"] --> M["Maintainer merges"]
 ```
 
-1. **Branch** from `main`: `feat/<short-name>`, `fix/<short-name>` or `docs/<short-name>`.
-2. **Write tests first**, then the change. Keep pull requests small and focused on one thing.
-3. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
-4. **Open a pull request** using the template. Add phone (390 px) and desktop (1280 px) screenshots for any UI change.
-5. **Pass every gate.** A maintainer reviews, and only maintainers merge to `main`.
+1. **Set up** with the steps in the [project README](README.md#-getting-started).
+2. **Branch** from `main`: `feat/<short-name>`, `fix/<short-name>` or `docs/<short-name>`.
+3. **Write tests first** for anything in `lib/`, then the change. Keep pull requests to one thing.
+4. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
+5. **Open a pull request** using the template. For any visible change, add screenshots at phone (390 px) and desktop (1280 px) width, in light and dark.
 
-## Quality gates
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-| Gate | Requirement |
-|---|---|
-| Lint and types | ESLint, Prettier and TypeScript strict with zero errors |
-| Unit and integration | Vitest all green, with 90% line coverage on `lib/` |
-| End-to-end and visual | Playwright all green, with no unapproved visual differences |
-| Accessibility | axe reports zero serious or critical issues; WCAG 2.2 AA |
-| Performance | Lighthouse performance of 90 or more on mobile |
-| Security | CodeQL, dependency and secret scans with no high or critical findings |
+## 🧪 Checks before you open a pull request
 
-## Coding conventions
+| Check | Command | Must be |
+|---|---|---|
+| Types and unused code | `npm run typecheck` | No errors |
+| Unit tests | `npm test` | All pass |
+| Production build | `npm run build` | Finishes cleanly |
+| Documentation | `npm run docs`, then `npm run docs:check` | No broken links |
+| Both themes | Click the bulb in the header | Readable in light and dark |
+| Reduced motion | Turn it on in your system settings | Nothing moves, nothing is hidden |
+
+You run these by hand for now. Automatic checks on every pull request, browser tests and accessibility scans are on the [list of what's next](README.md#-whats-next).
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🧱 Coding conventions
 
 - **TypeScript strict**, with no untyped `any`.
-- **Server components by default**; use client components only for interactivity.
-- **Design tokens only**: no hard-coded colours, sizes or fonts in components.
-- **Server-only data access**: database code never reaches the browser bundle.
-- **New runtime dependencies** need an architecture approval and an OSI-approved licence.
-- **Accessible by default**: semantic HTML, visible focus, labels on every control, alt text on every image.
+- **Server components by default.** Use client components only for interaction.
+- **Data lives in [`lib/`](lib/README.md).** Don't type numbers, links or names into a component.
+- **Colours come from the tokens** in [`app/styles/base.css`](app/styles/base.css). A rule whose colours change at night is followed by its `:where([data-theme="dark"])` twin: change both.
+- **Accessible by default:** semantic HTML, visible focus, labels on every control, alt text on every photo.
+- **Ask before adding a package.** The site runs on three, and a new one needs an open-source licence and a maintainer's yes.
 
-## Design and content
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-- Use the colours in [`brand-tokens.md`](assets/brand/brand-tokens.md) and the logos in [`logo-kit/`](assets/brand/logo-kit/README.md).
+## 🎨 Design and content
+
+- Use the colours in the [brand tokens](assets/brand/brand-tokens.md) and the logos in the [logo kit](assets/brand/logo-kit/README.md).
 - Write in plain English, in short sentences. Show times in IST.
+- Credit every photo in the [image credits](public/images/CREDITS.md) in the same change.
 - Don't use the official AWS logo. We don't have permission yet.
 
-## Getting help
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-Ask in your issue or pull request, or message the organisers on [Meetup](https://www.meetup.com/awsaimlindia/). Thank you for building with us. 💜
+## 📝 Documentation
 
-<p align="center"><img src="assets/brand/readme/footer.svg" alt="" width="100%"></p>
+Every folder has a README on one template. Write only the text between the header and footer blocks; `npm run docs` builds the banner, the table of contents and the footer. [`scripts/README.md`](scripts/README.md) explains how.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 💬 Getting help
+
+Ask in your issue or pull request, or message the Community Leaders on [Meetup](https://www.meetup.com/awsaimlindia/).
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="README.md">Project README</a></sub>
+
+</div>

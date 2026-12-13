@@ -8,7 +8,7 @@ import { INDIA_ISLANDS, INDIA_MAINLAND } from "./india-outline";
 type LL = [number, number]; // [lat, lon]
 
 /** Equirectangular projection into the 0 0 420 470 viewBox. */
-export const project = ([lat, lon]: LL): [number, number] => [+((lon - 67.5) * 13.4 + 8).toFixed(1), +((37.6 - lat) * 14.2 + 8).toFixed(1)];
+const project = ([lat, lon]: LL): [number, number] => [+((lon - 67.5) * 13.4 + 8).toFixed(1), +((37.6 - lat) * 14.2 + 8).toFixed(1)];
 
 const D = INDIA_MAINLAND;
 const ISLES = INDIA_ISLANDS.join("");

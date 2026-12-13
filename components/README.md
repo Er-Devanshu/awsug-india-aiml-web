@@ -1,73 +1,180 @@
-# components/ · React components
+<!-- doc {"title":"Components","tagline":"The building blocks of every page, and which ones run in the browser","section":"Components","badges":[["files","29"],["react","19.3.1"],["updated","13 Dec 2026"]],"links":[["Pages","../app/README.md"],["Styles","../app/styles/README.md"],["Site data","../lib/README.md"],["Scripts","../scripts/README.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-> The building blocks of every page. Server components by default; the ones marked **client** run in the browser (scroll effects, menus, toggles).
+<div align="center">
 
-[← Back to the project README](../README.md)
+<img src="../assets/brand/readme/banners/components--readme.svg" alt="Components. The building blocks of every page, and which ones run in the browser" width="100%">
 
-## Site shell
+![files: 29](https://img.shields.io/badge/files-29-9050E8?style=for-the-badge)
+![react: 19.3.1](https://img.shields.io/badge/react-19.3.1-B05EF8?style=for-the-badge)
+![updated: 13 Dec 2026](https://img.shields.io/badge/updated-13%20Dec%202026-0F1D36?style=for-the-badge)
+
+<sub>[Project README](../README.md) › Components</sub>
+
+[**Pages**](../app/README.md) · [**Styles**](../app/styles/README.md) · [**Site data**](../lib/README.md) · [**Scripts**](../scripts/README.md)
+
+</div>
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+
+- [Site shell](#-site-shell)
+- [Home page](#-home-page)
+- [Events page](#-events-page)
+- [About and Contact](#-about-and-contact)
+- [Motion, logo and icons](#-motion-logo-and-icons)
+- [Generated data](#-generated-data)
+- [Rules](#-rules)
+- [Done](#-done)
+- [What's next](#-whats-next)
+
+</details>
+
+---
+
+<!-- /header -->
+
+> The React components behind every page. Most are plain server components. Only the ones that react to the visitor run in the browser.
+
+In the tables below:
+
+- **client** starts with `"use client"` and runs in the browser.
+- **shared** has no browser code of its own, but is also used inside a client component.
+- **server** is rendered on the server only.
+- **data** is a generated or plain data file.
+
+## 🧱 Site shell
 
 | File | Type | What it does |
 |---|---|---|
-| [`SiteHeader.tsx`](SiteHeader.tsx) | client | Fixed header: logo on the left, About · Events · Challenges in the centre, "Join on Meetup" on the right. Shrinks and blurs on scroll. On the home page the Join button appears only after you scroll past the hero, so one Join button shows at a time. Phone menu with a toggle button |
-| [`ThemeLamp.tsx`](ThemeLamp.tsx) | client | The light switch in the header: the logo's bulb hanging on a cord that swings and springs. Lit = light theme, out = dark, with the new theme opening from the bulb. Saves the choice; instant and still under reduced motion |
-| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for inner pages: eyebrow, title, intro text, optional "Full page coming soon" chip, Join on Meetup and Back to home buttons |
+| [`SiteHeader.tsx`](SiteHeader.tsx) | client | Fixed header: logo, page links from `site.nav`, light switch, and a menu button on phones. Gets shorter and blurred on scroll. A "Log in" button appears only when `site.login.href` is set |
+| [`ThemeLamp.tsx`](ThemeLamp.tsx) | client | The light switch: the logo's bulb on a cord. Lit is light, out is dark. Click, pull, or press Enter or Space. The new theme opens from the bulb, or closes back into it. The choice is saved and shared with other open tabs |
+| [`SiteFooter.tsx`](SiteFooter.tsx) | client | Logo, copyright and network line, Code of Conduct link, round social icons. The icons are left out on `/contact` |
+| [`SocialButtons.tsx`](SocialButtons.tsx) | shared | Meetup, Instagram and LinkedIn as buttons, or round icons with `iconOnly`. `email` adds an Email button, marked "soon" until `site.contactEmail` is set |
+| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for simple pages: title, text, optional "Full page coming soon" label, and Join and Back to home buttons. Used by Challenges |
 
-## Home page
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-| File | Type | What it does |
-|---|---|---|
-| [`Hero.tsx`](Hero.tsx) | server | Split hero: headline and buttons on cream (left), photo with a curved painted edge (right), paper note with the looping logo. Renders `StatsBar` underneath |
-| [`StatsBar.tsx`](StatsBar.tsx) | server (async) | KPI strip under the hero: four equal dark tiles, figure left and a decorative chart right (below on phones): Builders (dotted world map from `world-dots.ts`, arcs from India), Community rating ("4.6 / 5", five stars filling to the rating), Sessions (total, with one held vs coming-up split bar that stays proportional at any count), Seats claimed (RSVP bars, upcoming striped). Sessions and RSVPs come from the Meetup feed + past list + each upcoming page's going count (`eventStats`, `goingFor`, 24 h); builders and rating from the Meetup group page and past events from the Past events page (`getCommunity`, `getPastEvents` in `lib/meetup-page.ts`, 24 h, hand values as fallback). Loops pause off-screen; static under reduced motion |
-| [`world-dots.ts`](world-dots.ts) | data | Generated by `scripts/world-dots.mjs` from Natural Earth 110m land: dot grid paths for the world map |
-| [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (dark events panel on cream), `Testimonials` (bento grid). Also the shared `SectionHead` |
-| [`BoardTraces.tsx`](BoardTraces.tsx) | client | The animated circuit texture behind the focus board; runs only while on screen |
-| [`FocusAreas.tsx`](FocusAreas.tsx) | server | "Our focus": the six focus areas as an AI system on a dark circuit board. Data → ML → GenAI → Agents chips with traces and flowing packets, Cloud & MLOps loop underneath, Responsible AI frame. Assembles once on scroll; hover, focus or tap lights a chip's traces |
-| [`MoreStories.tsx`](MoreStories.tsx) | client | Wraps the testimonials grid. On phones shows 3 cards and a "More stories ↓" button; all 5 stay in the HTML for search engines |
-
-## Events page
+## 🏠 Home page
 
 | File | Type | What it does |
 |---|---|---|
-| [`EventsBrowser.tsx`](EventsBrowser.tsx) | client | Upcoming / Past / All pills, search, 3-column banner-card grid, sticky Format filter panel |
-| [`NextUpCard.tsx`](NextUpCard.tsx) | server | Beside the /events title: poster-style paper panel (handwritten note, brush underline, taped countdown, speaker note when the description has a "Speaker:" line) |
-| [`EventCover.tsx`](EventCover.tsx) | server | 16:9 event banner, or the branded charcoal cover |
-| [`Countdown.tsx`](Countdown.tsx) | client | Live days/hours/minutes/seconds to the next event |
+| [`Hero.tsx`](Hero.tsx) | server | Headline and two buttons on the left, photo with a painted edge on the right, and a paper note with the looping logo. Renders `StatsBar` underneath |
+| [`StatsBar.tsx`](StatsBar.tsx) | server | KPI strip with four tiles: Builders, Community rating, Sessions and Seats claimed. Details below |
+| [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes), and `SectionHead`, the shared section heading |
+| [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": the six focus areas as an AI system on a circuit board. Hover, focus or tap lights a chip's traces |
+| [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board. Runs only while on screen |
+| [`MoreStories.tsx`](MoreStories.tsx) | client | The testimonials grid. Phones get a "More stories" button. All cards stay in the HTML |
 
-## About page
+<details>
+<summary><b>KPI strip: where each number comes from</b></summary>
+
+| Tile | Figure | Chart |
+|---|---|---|
+| **Builders** | Members, from the Meetup group page | Dotted world map with arcs from India. Decorative |
+| **Community rating** | Average rating, from the Meetup group page | Five stars filled to the rating |
+| **Sessions** | Held plus coming up, from the same data as `/events` | One bar split into held and coming up |
+| **Seats claimed** | RSVPs of held events. RSVPs of upcoming events are added only when every event page could be read | One bar per session, oldest first |
+
+The numbers refresh once a day and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
+
+</details>
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 📅 Events page
 
 | File | Type | What it does |
 |---|---|---|
-| [`AboutSkyline.tsx`](AboutSkyline.tsx) | server | The header's landmark banner: one row of landmarks, shaded 3D faces, water reflections, rising sun, birds |
-| [`contact/`](contact/) | client + server | Contact page parts: `topics.ts` (the FAQ), `CopyEmail` (client; copy-to-clipboard button) |
-| [`SocialButtons.tsx`](SocialButtons.tsx) | server | Meetup, Instagram, LinkedIn (and Email on Contact) as pill buttons, or round icons in the footer (`iconOnly`), that fill with each network's own colour on hover |
-| [`SiteFooter.tsx`](SiteFooter.tsx) | client | One-row footer: logo; centred "© 2026 … · Part of the Global AWS User Group Community" and "Developed and maintained by our team."; Code of Conduct and round social icons (icons hidden on /contact) |
-| [`skyline-data.ts`](skyline-data.ts) | data | Generated by `scripts/skyline/build.mjs` from photo traces. Do not edit by hand |
-| [`IndiaMap.tsx`](IndiaMap.tsx) | server | Nationwide presence map: India outline with a glowing edge and city dots |
-| [`india-outline.ts`](india-outline.ts) | data | Generated by `scripts/india-outline.mjs` from Natural Earth (public domain). Do not edit by hand |
+| [`NextUpCard.tsx`](NextUpCard.tsx) | server | Poster-style paper card for the next event, or the latest held one. Shows the speaker when the description has a "Speaker:" line |
+| [`Countdown.tsx`](Countdown.tsx) | client | Days, hours, minutes and seconds to the event, then "Happening now" |
+| [`EventsBrowser.tsx`](EventsBrowser.tsx) | client | Upcoming, Past and All tabs, search, Format filter and the card grid |
+| [`EventCover.tsx`](EventCover.tsx) | shared | The 16:9 banner, or a branded cover with the logo mark and date |
 
-## Motion and helpers
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🌏 About and Contact
 
 | File | Type | What it does |
 |---|---|---|
-| [`CountUp.tsx`](CountUp.tsx) | client | Counts a number up once when it scrolls into view, then shows the formatted text (e.g. "3K+"). Shows the final text straight away on the server and under reduced motion |
-| [`Reveal.tsx`](Reveal.tsx) | client | Fades and lifts its children in once when they scroll into view |
-| [`DaysUntil.tsx`](DaysUntil.tsx) | client | "today", "tomorrow" or "in N days", worked out in the browser so it never goes stale |
-| [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | server | The logo as inline SVG: full logo or hexagon mark only (`mark`). Animation comes from the class you pass (`logo-anim`, `logo-loop`, `logo-bold`). |
-| [`logo-art.ts`](logo-art.ts) | data | The logo's SVG markup as a string, with `lg-*` classes (hexagon, bulb, rays, clouds, sparkles) that the CSS animations target. Colours come from `--logo-primary`, `--logo-accent`, `--logo-line` |
-| [`Icon.tsx`](Icon.tsx) | server | Outline icon set (24×24, stroke): arrow, calendar, users, heart, pin, star, ticket, menu, close |
-| [`BrandIcon.tsx`](BrandIcon.tsx) | server | Official filled logos for Meetup, LinkedIn and Instagram (from [Simple Icons](https://simpleicons.org), CC0) used in the footer |
+| [`AboutSkyline.tsx`](AboutSkyline.tsx) | server | The landmark line art in the About header |
+| [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 11 glowing city dots |
+| [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text and "Copy email" button |
 
-## Rules
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-- **No eyebrow labels above section titles.** The big title carries each section (Devanshu, 9 Dec 2026). `SectionHead` and `PageIntro` have no eyebrow prop on purpose.
+## 🧰 Motion, logo and icons
 
-- **Data comes from [`lib/site.ts`](../lib/site.ts)**; never hard-code numbers, links or names in a component.
-- **No invented numbers.** KPIs are real Meetup figures and events come live from Meetup; testimonials are placeholders and keep their "Sample Member" names until real quotes arrive.
-- **Motion:** fades, slides and count-ups only. No spinning, rotating or bouncing; every effect respects `prefers-reduced-motion`.
-- **Accessibility:** decorative SVGs get `aria-hidden`, photos get real alt text, interactive toggles use `aria-expanded`.
-- **New icons:** outline UI icons go in `Icon.tsx`; brand logos go in `BrandIcon.tsx`.
+| File | Type | What it does |
+|---|---|---|
+| [`Reveal.tsx`](Reveal.tsx) | client | Fades and lifts its children in once. `pauseOffscreen` also marks them while out of view, so loops can pause |
+| [`CountUp.tsx`](CountUp.tsx) | client | Counts up once, then shows the formatted text. The server and reduced motion show the text straight away |
+| [`DaysUntil.tsx`](DaysUntil.tsx) | client | "today", "tomorrow" or "in N days", worked out in the browser so it is never out of date |
+| [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | shared | The logo as SVG, in full or as the hexagon only (`mark`). It always draws in once. Add `logo-loop`, `logo-bold` or `logo-on-dark` to change it |
+| [`Icon.tsx`](Icon.tsx) | shared | Line icons, 24×24. `anim` adds a small loop to some of them |
+| [`BrandIcon.tsx`](BrandIcon.tsx) | shared | Meetup, Instagram and LinkedIn logos from [Simple Icons](https://simpleicons.org) (CC0) |
 
-## See also
+<details>
+<summary><b>Icon names</b></summary>
 
-- [`app/`](../app/README.md): where these components are used, and the CSS for each one in `globals.css`
-- [`lib/`](../lib/README.md): the data they render
+| Group | Names |
+|---|---|
+| Actions | `arrow`, `check`, `close`, `filter`, `menu`, `plus`, `reset`, `search` |
+| Events | `calendar`, `clock`, `laptop`, `mic`, `pin`, `ticket` |
+| People and community | `handshake`, `heart`, `mail`, `star`, `users` |
+| Topics | `book`, `bot`, `brain`, `chart`, `cloud`, `code`, `flag`, `globe`, `layers`, `shield`, `spark`, `target` |
+
+Icons with an `anim` loop: `book`, `flag`, `layers`, `mic`, `star`, `target`, `users`.
+
+</details>
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 📦 Generated data
+
+Don't edit these by hand.
+
+| File | What it holds | Made by |
+|---|---|---|
+| [`skyline-data.ts`](skyline-data.ts) | Landmark shapes for `AboutSkyline` | [`scripts/skyline/build.mjs`](../scripts/skyline/README.md) |
+| [`india-outline.ts`](india-outline.ts) | India's outer boundary and islands | [`scripts/india-outline.mjs`](../scripts/india-outline.mjs) |
+| [`world-dots.ts`](world-dots.ts) | The dotted world map in the Builders tile | [`scripts/world-dots.mjs`](../scripts/world-dots.mjs) |
+| [`logo-art.ts`](logo-art.ts) | The logo's SVG, with `lg-*` classes for the animations | Generated from [`logo-themeable.svg`](../assets/brand/logo-kit/colourways/logo-themeable.svg). The script is not in the repository |
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🎯 Rules
+
+- **Data comes from [`lib/`](../lib/README.md).** Never type numbers, links or people's names into a component.
+- **No invented facts.** The KPIs and events are real. The testimonials are samples and keep their "Sample Member" names until real quotes arrive, with permission.
+- **No small labels above section titles.** The big title carries each section (Product Owner, 9 Dec 2026).
+- **Calm motion.** Fades, slides and count-ups, with no spinning or bouncing. The header lamp swings on its cord and the leader photo on About pops out of its card, both on purpose. Everything respects `prefers-reduced-motion`.
+- **Accessibility.** Decorative SVGs get `aria-hidden`, meaningful photos get real alt text, and buttons that open something use `aria-expanded`.
+- **Icons.** Line icons go in `Icon.tsx`, company logos in `BrandIcon.tsx`.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## ✅ Done
+
+Everything above is in use. Every component works in both themes.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔜 What's next
+
+- Real member quotes to replace the sample testimonials, with permission.
+- The "Log in" button, once login exists.
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="../assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../README.md">Project README</a></sub>
+
+</div>

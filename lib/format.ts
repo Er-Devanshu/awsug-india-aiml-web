@@ -3,9 +3,9 @@
 // - full form with thousands separators (3,110 -> "3,100+"; 1,098 -> "1,000+"), shown when the tile is wide enough
 // - short form with K/M (3,110 -> "3.1K+"; 1,098 -> "1K+"), shown on narrow tiles
 // - exact: shown as is, with the given decimals (11, 4.6)
-export type KpiKind = "members" | "rsvps" | "exact";
+type KpiKind = "members" | "rsvps" | "exact";
 
-export type FormattedKpi = {
+type FormattedKpi = {
   /** The number the count-up animates to. */
   value: number;
   /** Short text, e.g. "3.1K+" (and the only text for "exact"). */

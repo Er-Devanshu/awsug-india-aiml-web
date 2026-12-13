@@ -1,24 +1,55 @@
-# Mono White colourway
+<!-- doc {"title":"Mono White colourway","tagline":"The logo in plain white, for photos and dark banners","section":"Brand","badges":[["primary","#FFFFFF","FFFFFF"],["files","two versions"]],"links":[["All colourways","../README.md"],["Logo kit","../../README.md"],["Brand tokens","../../../brand-tokens.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-> The group logo in the **mono-white** colours. On photos and dark banners.
+<div align="center">
 
-[← Back to all colourways](../README.md)
+<img src="../../../readme/banners/assets--brand--logo-kit--colourways--mono-white--readme.svg" alt="Mono White colourway. The logo in plain white, for photos and dark banners" width="100%">
 
-| Primary | Accent | Dark background |
-|---|---|---|
-| `white` | `white` | `any dark` |
+![primary: #FFFFFF](https://img.shields.io/badge/primary-%23FFFFFF-FFFFFF?style=for-the-badge)
+![files: two versions](https://img.shields.io/badge/files-two%20versions-B05EF8?style=for-the-badge)
 
-## Files
+<sub>[Project README](../../../../../README.md) › [assets](../../../../README.md) › [brand](../../../README.md) › [logo-kit](../../README.md) › [colourways](../README.md) › Mono White colourway</sub>
 
-| Version | Vector | 1024px PNG | Use on |
+[**All colourways**](../README.md) · [**Logo kit**](../../README.md) · [**Brand tokens**](../../../brand-tokens.md)
+
+</div>
+
+---
+
+<!-- /header -->
+
+> The group logo in plain white, for photos and dark banners.
+
+<p align="center"><img src="logo-mono-white-on-dark.svg" alt="Group logo in the Mono White colourway" width="260"></p>
+
+## 🎨 Colours
+
+| Role | Hex |
+|---|---|
+| Whole logo | `#FFFFFF` |
+| Dark tile | `#0F1D36` |
+
+The logo on the dark tile has a contrast of 16.81:1. See the [accessibility note](../README.md#-accessibility).
+
+## 📁 Files
+
+| Version | Vector | 1024 px PNG | Use on |
 |---|---|---|---|
-| on-dark | [`logo-mono-white-on-dark.svg`](logo-mono-white-on-dark.svg) | [`logo-mono-white-on-dark-1024.png`](logo-mono-white-on-dark-1024.png) | Full logo on its dark tile |
+| on-dark | [`logo-mono-white-on-dark.svg`](logo-mono-white-on-dark.svg) | [`logo-mono-white-on-dark-1024.png`](logo-mono-white-on-dark-1024.png) | Full logo on its own dark tile |
 | transparent-for-dark | [`logo-mono-white-transparent-for-dark.svg`](logo-mono-white-transparent-for-dark.svg) | [`logo-mono-white-transparent-for-dark-1024.png`](logo-mono-white-transparent-for-dark-1024.png) | No background, for dark pages and photos |
 
-Use the SVG wherever you can (it stays sharp at any size); use the PNG where SVG isn't accepted, such as Meetup banners or slides.
+Use the SVG wherever you can, because it stays sharp at any size. Use the PNG where SVG isn't accepted, such as Meetup banners or slides. The [logo rules](../../README.md#-rules) apply: only the colours change, never the shape.
 
-## Rules
+<!-- footer: written by scripts/docs.mjs -->
+---
 
-- Only the colours change, never the shape. Don't stretch, rotate, crop or add effects.
-- Leave clear space around the logo of at least the height of "AWS".
-- Check contrast before using a colourway on a light background: see the [accessibility note](../README.md#accessibility).
+<div align="center">
+
+<img src="../../../readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../../../../../README.md">Project README</a></sub>
+
+</div>

@@ -4,7 +4,7 @@ import { when } from "@/lib/when";
 import { Icon } from "./Icon";
 import { Countdown } from "./Countdown";
 
-/* Handwriting for the paper notes, in the style of the group's event posters. Loaded only on /events. */
+/* Handwriting for the paper notes, in the style of the group's event posters. */
 const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-hand" });
 
 const ordinal = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th");

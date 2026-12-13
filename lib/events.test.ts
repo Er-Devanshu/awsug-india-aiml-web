@@ -41,6 +41,7 @@ import { goingFrom, meetupEventId, ogImageFrom } from "./event-images.ts";
 test("event images: Meetup IDs and og:image from Meetup's image host only", () => {
   assert.equal(meetupEventId("https://www.meetup.com/awsaimlindia/events/317367143/"), "317367143");
   assert.equal(meetupEventId("https://www.meetup.com/awsaimlindia/events/?type=past"), undefined);
+  assert.equal(meetupEventId("https://example.com/meetup.com/x/events/317367143/"), undefined);
   assert.equal(ogImageFrom('<meta property="og:image" content="https://secure.meetupstatic.com/photos/event/3/4/1/d/600_537073341.jpeg" data-next-head=""/>'), "https://secure.meetupstatic.com/photos/event/3/4/1/d/600_537073341.jpeg");
   assert.equal(ogImageFrom('<meta property="og:image" content="https://evil.example/x.jpg">'), undefined);
   assert.equal(ogImageFrom("<html></html>"), undefined);

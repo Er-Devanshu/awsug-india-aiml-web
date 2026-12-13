@@ -133,8 +133,6 @@
 .sec-h-dark { color: var(--color-cream); }
 :where([data-theme="dark"]) .sec-h-dark { color: var(--color-ink); }
 .sec-h-ic { flex: none; width: clamp(30px, 2.8vw, 48px); height: clamp(30px, 2.8vw, 48px); color: var(--color-orange-500); }
-.link-dark { color: #FFB066; }
-:where([data-theme="dark"]) .link-dark { color: #CB8CFF; }
 
 /* ---------- Home: upcoming events ---------- */
 .ev-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 28px; border-radius: 20px; background: #FFFDF9; border: 1px solid #EADCCB; font-size: 17px; color: #5A4E45; }
@@ -194,7 +192,6 @@
 .dtile-lg small { font-size: 14px; padding: 6px 0 4px; }
 .dtile-lg b { font-size: 38px; padding: 4px 0 6px; }
 
-/* ---------- Home: community ---------- */
 .t-sec { padding-bottom: 72px; background: linear-gradient(180deg, #F1E8DC 0, var(--color-cream) 160px); }
 :where([data-theme="dark"]) .t-sec { background: linear-gradient(180deg, #0A1429 0, var(--color-cream) 160px); }
 
@@ -302,4 +299,3 @@
 body { min-height: 100vh; display: flex; flex-direction: column; }
 #main { flex: 1 0 auto; }
 
-/* Home: About teaser strip */

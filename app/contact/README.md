@@ -1,17 +1,83 @@
-# app/contact/ · Contact page
+<!-- doc {"title":"Contact page","tagline":"Four ways to reach us, a skyline that follows the theme, and an FAQ","section":"Pages","badges":[["route","/contact"],["status","live locally","16A34A"],["email","waiting for an address"]],"links":[["Contact parts","../../components/contact/README.md"],["Site data","../../lib/README.md"],["Photo credits","../../public/images/CREDITS.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-> `/contact`: "Let's talk." Rebuilt 11 Dec 2026 to Devanshu's notes: no form, four contact buttons together, FAQ, his Golden Indian Skyline image.
+<div align="center">
 
-[← Back to app/](../README.md)
+<img src="../../assets/brand/readme/banners/app--contact--readme.svg" alt="Contact page. Four ways to reach us, a skyline that follows the theme, and an FAQ" width="100%">
 
-| File | Purpose |
+![route: /contact](https://img.shields.io/badge/route-%2Fcontact-9050E8?style=for-the-badge)
+![status: live locally](https://img.shields.io/badge/status-live%20locally-16A34A?style=for-the-badge)
+![email: waiting for an address](https://img.shields.io/badge/email-waiting%20for%20an%20address-0F1D36?style=for-the-badge)
+
+<sub>[Project README](../../README.md) › [app](../README.md) › Contact page</sub>
+
+[**Contact parts**](../../components/contact/README.md) · [**Site data**](../../lib/README.md) · [**Photo credits**](../../public/images/CREDITS.md)
+
+</div>
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+
+- [What's on the page](#-whats-on-the-page)
+- [Turning on the email](#-turning-on-the-email)
+- [Done](#-done)
+- [What's next](#-whats-next)
+
+</details>
+
+---
+
+<!-- /header -->
+
+> `/contact` says "Let's talk." and puts four buttons in one place: Meetup, Instagram, LinkedIn and Email. There is no form, and the site collects nothing (Product Owner, 11 Dec 2026).
+
+## 🗺 What's on the page
+
+| Part | What it does |
 |---|---|
-| [`page.tsx`](page.tsx) | A full-width sunset skyline (`contact-skyline.jpg`, supplied by Devanshu) with a slow zoom (off under reduced motion). Over the sky: "Let's talk.", one paragraph and four buttons together ([`SocialButtons`](../../components/SocialButtons.tsx) with `email`): Meetup, Instagram, LinkedIn, Email, each filling with its own colour on hover. The FAQ sits on a cream panel that rises over the water. The footer leaves out its social icons on this page |
+| **Intro** | Title, one paragraph and [`SocialButtons`](../../components/SocialButtons.tsx) with `email`. Each button fills with its network's own colour on hover |
+| **Skyline** | `contact-skyline.webp` by day, `contact-skyline-night.webp` in the dark theme. It fades into the page, with a soft light moving over the water |
+| **Chat card** | Three things people write to us about, arriving one by one, then "Pick a button and write to us." A picture of a chat, not a real one. The lines are in `ASKS` in [`page.tsx`](page.tsx) |
+| **FAQ** | Seven questions from [`topics.ts`](../../components/contact/topics.ts). The first one is open |
 
-**No form** (Devanshu, 11 Dec 2026): people email us directly. Nothing is collected on the site.
+Below 1024px the image and chat card sit under the text. The footer leaves out its social icons on this page. Styles are in [`contact.css`](../styles/contact.css).
 
-**FAQ** lives in [`components/contact/topics.ts`](../../components/contact/topics.ts). Facts were checked against Meetup on 11 Dec 2026 (no fees; two in-person sessions, Ahmedabad 110 seats and Gandhinagar 180; the rest online). Re-check them when that changes.
+Only the image for the current theme is shown and downloaded. The other one loads when the visitor switches the lamp.
 
-**To add the email:** set `contactEmail` in [`lib/site.ts`](../../lib/site.ts). The Email button becomes a link (it shows "soon" until then), and the address appears under the buttons with a Copy button.
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-**Brand colours:** the social hover colours (Meetup red, LinkedIn blue, Instagram gradient) are the one place blue and purple appear, by Devanshu's request.
+## 🧰 Turning on the email
+
+Set `contactEmail` in [`lib/site.ts`](../../lib/site.ts). Then:
+
+- the Email button becomes a real link. Until then it shows "soon";
+- the address appears under the buttons with a "Copy email" button ([`CopyEmail`](../../components/contact/CopyEmail.tsx)).
+
+> [!NOTE]
+> The Meetup, LinkedIn and Instagram hover colours are the one place blue and purple appear in the light theme. The Product Owner asked for them.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## ✅ Done
+
+Page, day and night images, buttons and FAQ, in both themes.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔜 What's next
+
+The group contact email.
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="../../assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../../README.md">Project README</a></sub>
+
+</div>

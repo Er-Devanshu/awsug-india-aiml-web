@@ -5,7 +5,7 @@ export const site = {
   /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL once the
      Cloudflare domain exists (e.g. in Cloudflare's build settings); until then it's the local dev address. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  /* Contact email for the Contact page. Empty until the community leaders give one; the page hides the email card until then. */
+  /* Contact email for the Contact page. Empty until the community leaders give one; the Email button shows "soon" until then. */
   contactEmail: "",
   /* The Meetup Pro network the group belongs to (our Meetup page links to it; checked 10 Dec 2026). */
   network: { name: "Global AWS User Group Community", url: "https://www.meetup.com/pro/global-aws-user-group-community/" },
@@ -14,7 +14,6 @@ export const site = {
   nav: [
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
-    { label: "Challenges", href: "/challenges" },
     { label: "Contact", href: "/contact" },
   ],
   // Official group accounts (confirmed by the community leaders, 8 Dec 2026). Icons: components/BrandIcon.tsx.
@@ -30,10 +29,18 @@ export const site = {
 } as const;
 
 /* Only real people: the two Community Leaders of AWS User Group India AI/ML (Devanshu, 11 Dec 2026). Other roles are open slots, never made-up names. */
-export type Leader = { name: string; initials: string; role: string; linkedin?: string };
+/* `photo`: cut out on a transparent background (public/images/), so the colour behind it follows the theme. Without one, the card shows the initials. */
+type Leader = { name: string; initials: string; role: string; bio: string; photo?: string };
 export const leaders: Leader[] = [
-  { name: "Devanshu Tayal", initials: "DT", role: "Community Leader" },
-  { name: "Priyanka Khatri", initials: "PK", role: "Community Leader" },
+  {
+    name: "Devanshu Tayal", initials: "DT", role: "Community Leader",
+    bio: "Leads the technical side of the community.",
+    photo: "/images/leader-devanshu.webp",
+  },
+  {
+    name: "Priyanka Khatri", initials: "PK", role: "Community Leader",
+    bio: "Leads the operations side of the community.",
+  },
 ];
 
 export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string };

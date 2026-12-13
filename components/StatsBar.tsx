@@ -101,7 +101,7 @@ export async function StatsBar() {
 
   const Value = ({ f }: { f: ReturnType<typeof formatKpi> }) => (
     <dd className="kb-value">
-      {/* full figure when the tile is wide enough, short form when tight (container query in globals.css) */}
+      {/* full figure when the tile is wide enough, short form when tight (container query in app/styles/home.css) */}
       <span className="kb-full"><CountUp to={f.value} text={f.full} /></span>
       <span className="kb-short" aria-hidden="true"><CountUp to={f.value} text={f.text} /></span>
     </dd>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
@@ -38,13 +39,6 @@ const PRESENCE = [
   { icon: "handshake", title: "Collaborations", text: "Companies and colleges can host or support a session" },
   { icon: "pin", title: "Expanding presence", text: "In-person meetups planned where members gather" },
 ];
-
-
-/* One-line bios: placeholders for Devanshu to edit. */
-const BIO: Record<string, string> = {
-  "Devanshu Tayal": "Organises sessions and leads the community's plans and website.",
-  "Priyanka Khatri": "Organises sessions and works with speakers and members.",
-};
 
 export default function AboutPage() {
   return (
@@ -161,16 +155,20 @@ export default function AboutPage() {
               <div>
                 <h2 id="av-team" className="av-h2 av-ink">The people behind it</h2>
               </div>
-              <p className="av-team-lede">The Community Leaders of AWS User Group India AI/ML. They plan the sessions, bring in speakers and look after the community.</p>
+              <p className="av-team-lede">The Community Leaders who run AWS User Group India AI/ML.</p>
             </div>
             <ul className="av-people">
               {leaders.map((l, i) => (
                 <li key={l.name} style={{ "--i": i } as React.CSSProperties}>
-                  <div className="av-portrait" aria-hidden="true"><span>{l.initials}</span></div>
+                  <div className="av-portrait">
+                    {l.photo
+                      ? <Image className="av-photo" src={l.photo} alt={l.name} width={1200} height={900} sizes="(max-width: 767px) 118vw, 460px" />
+                      : <span aria-hidden="true">{l.initials}</span>}
+                  </div>
                   <div className="av-person">
                     <h3>{l.name}</h3>
                     <p className="av-role">{l.role}</p>
-                    <p>{BIO[l.name]}</p>
+                    <p>{l.bio}</p>
                   </div>
                 </li>
               ))}

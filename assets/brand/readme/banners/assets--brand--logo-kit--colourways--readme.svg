@@ -84,9 +84,8 @@
 <g class="sweep"><rect x="-200" y="0" width="200" height="240" fill="url(#shine)" transform="skewX(-18)"/></g>
 <g class="rise">
 <text x="64" y="72" class="t" font-size="14" font-weight="700" letter-spacing="3" fill="#C99BFA">AWS USER GROUP INDIA AI/ML · BRAND</text>
-<text x="64" y="142" class="t" font-size="56" font-weight="700" fill="url(#ttl)" letter-spacing="-.5">Logo colourways</text>
-<text x="64" y="175" class="t" font-size="17" fill="#B8C2D9">One design, nine colour themes, so the logo can match any page, event or campaign</text>
-<g transform="translate(64,197)"><rect width="117" height="30" rx="15" fill="#9050E8" fill-opacity=".18" stroke="#9050E8" stroke-width="1.5"/><circle cx="17" cy="15" r="5" fill="#9050E8" class="blink"/><text x="30" y="20" class="t" font-size="14" font-weight="600" fill="#FFFFFF" letter-spacing=".5">PROPOSED</text></g><text x="197" y="217" class="t" font-size="14" fill="#B8C2D9">2026-12-07</text>
+<text x="64" y="138" class="t" font-size="56" font-weight="700" fill="url(#ttl)" letter-spacing="-.5">Logo colourways</text>
+<text x="64" y="176" class="t" font-size="19" fill="#B8C2D9">One logo in nine colour sets, and when to use each</text>
 </g>
 <rect y="235" width="1280" height="5" fill="url(#bar)"/>
 </g>

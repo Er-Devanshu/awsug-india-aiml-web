@@ -1,14 +1,105 @@
-# About page (`/about`)
+<!-- doc {"title":"About page","tagline":"What each section of /about shows and where its content lives","section":"Pages","badges":[["route","/about"],["status","live locally","16A34A"],["updated","13 Dec 2026"]],"links":[["All pages","../README.md"],["Components","../../components/README.md"],["Skyline script","../../scripts/skyline/README.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-Layout follows Devanshu's reference "AWS User Group India AI/ML Community" (9 Dec 2026): dark charcoal page with cream rounded panels and orange accents.
+<div align="center">
 
-1. Header: text on the left; the landmark banner (`components/AboutSkyline.tsx`) starts where the intro text ends and bleeds to the right edge. Landmarks were traced from Unsplash photos (`scripts/skyline/build.mjs`, data in `components/skyline-data.ts`) and sit in one row with nothing drawn over anything else: Bandra–Worli Sea Link and Howrah Bridge over water (with reflections), Lotus Temple, Qutub Minar, Red Fort, Taj Mahal, Charminar, India Gate, Golden Temple over its pool, Mysore Palace, Amber Fort on its hill, a gopuram, palms and trees. Taj, India Gate and Lotus Temple have shaded 3D faces and ground shadows. Animation: lines draw left to right, fills fade in, the sun rises; then it stays still. On phones it sits under the text, cropped to the middle.
-2. Cream panel: Mission and Vision as large statements, then the 5 goals as a bento grid (first goal featured on dark), no numbers (approved copy, 9 Dec 2026).
-3. "Why we're different": comparison table; stacks into cards under 768px.
-4. Nationwide presence: India map (`components/IndiaMap.tsx`, real outer boundary from Natural Earth's India point-of-view file, generated into `components/india-outline.ts` by `scripts/india-outline.mjs`) with glowing city dots, four presence rows. No state borders (Devanshu, 9 Dec 2026).
-5. Cream panel: "The people behind it". Only real organisers from `lib/site.ts`. One-line bios in `BIO` are placeholders for Devanshu to edit.
+<img src="../../assets/brand/readme/banners/app--about--readme.svg" alt="About page. What each section of /about shows and where its content lives" width="100%">
 
-"Our focus" moved to the home page (`components/FocusAreas.tsx`, 9 Dec 2026).
+![route: /about](https://img.shields.io/badge/route-%2Fabout-9050E8?style=for-the-badge)
+![status: live locally](https://img.shields.io/badge/status-live%20locally-16A34A?style=for-the-badge)
+![updated: 13 Dec 2026](https://img.shields.io/badge/updated-13%20Dec%202026-0F1D36?style=for-the-badge)
 
-Rules: no AWS logo, no KPIs, no repeated Join CTAs, no photo credits on the page (credits live in `public/images/CREDITS.md`), no rotating animation, reduced motion shows everything static.
+<sub>[Project README](../../README.md) › [app](../README.md) › About page</sub>
 
+[**All pages**](../README.md) · [**Components**](../../components/README.md) · [**Skyline script**](../../scripts/skyline/README.md)
+
+</div>
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+
+- [Sections, top to bottom](#-sections-top-to-bottom)
+- [Where the content lives](#-where-the-content-lives)
+- [Artwork](#-artwork)
+- [Rules for this page](#-rules-for-this-page)
+- [Done](#-done)
+- [What's next](#-whats-next)
+
+</details>
+
+---
+
+<!-- /header -->
+
+> `/about` says who we are, what we aim for and who runs the group. The code is in [`page.tsx`](page.tsx) and the styles are in [`about.css`](../styles/about.css).
+
+## 🗺 Sections, top to bottom
+
+| # | Section | What it shows |
+|:-:|---|---|
+| 1 | **Header** | Group name and intro, with the landmark skyline ([`AboutSkyline`](../../components/AboutSkyline.tsx)) beside it |
+| 2 | **Mission, Vision, Goals** | A cream panel: two large statements and five goals in a bento grid. The first goal is featured on dark |
+| 3 | **Why we're different** | A fair comparison with other AWS User Groups in general. The table becomes cards under 768px |
+| 4 | **A growing community across India** | The map ([`IndiaMap`](../../components/IndiaMap.tsx)) with 11 glowing city dots, and four short points beside it |
+| 5 | **The people behind it** | The Community Leaders, with a photo or initials, role and a one-line bio. The photo pops out of its card, and the card tilts under the mouse |
+| 6 | **Global AWS User Group community** | A short note and a link to the network on Meetup |
+
+The page has a dark background in both themes: charcoal in light, deep navy in dark. The panels switch from cream to navy.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 📦 Where the content lives
+
+| Content | Place |
+|---|---|
+| Mission, vision and goals | `MISSION`, `VISION`, `GOALS` in `page.tsx`. Approved by the Product Owner on 9 Dec 2026 |
+| Comparison table | `COMPARE` in `page.tsx` |
+| Points beside the map | `PRESENCE` in `page.tsx` |
+| Names, roles, bios and photos | `leaders` in [`lib/site.ts`](../../lib/site.ts). Real people only |
+| City dots | `CITIES` in [`IndiaMap.tsx`](../../components/IndiaMap.tsx) |
+
+> [!IMPORTANT]
+> A leader's photo is one file with no background. The colour behind it comes from the CSS and follows the theme. Without a photo the card shows initials. The photo is larger than its frame, so the head stands out above the card (the 3D effect). Use a 1200×900 WebP file with a transparent background, the head centred, and no company logo in the frame.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🎨 Artwork
+
+**Skyline.** One row of landmarks with nothing drawn over anything else: Bandra-Worli Sea Link, Howrah Bridge, Lotus Temple, Qutub Minar, Red Fort, Taj Mahal, Charminar, India Gate, Golden Temple, Mysore Palace, Amber Fort and a South Indian gopuram, with palms and a tree. The two bridges and the Golden Temple are reflected in water. The lines draw in from left to right, the fills fade in and the sun rises. Then it stays still. On phones it sits under the text. See [how it was made](../../scripts/skyline/README.md).
+
+**Map.** India's outer boundary from Natural Earth's India point-of-view file, with no state lines (Product Owner, 9 Dec 2026).
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🧰 Rules for this page
+
+- No AWS logo and no KPI numbers.
+- No repeated "Join" buttons.
+- No photo credits on the page. They are in [`CREDITS.md`](../../public/images/CREDITS.md).
+- Reduced motion shows everything finished and still.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## ✅ Done
+
+All six sections, in both themes.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔜 What's next
+
+The second Community Leader's photo. Their card shows initials until then.
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="../../assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../../README.md">Project README</a></sub>
+
+</div>

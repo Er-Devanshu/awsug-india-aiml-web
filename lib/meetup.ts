@@ -5,8 +5,8 @@
  * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` asks Next.js to cache the
  * feed for 24 hours (ISR), so the site refreshes itself once a day with no cron job or database.
  */
-export const MEETUP_ICAL_URL = "https://www.meetup.com/awsaimlindia/events/ical/";
-export const REFRESH_SECONDS = 86_400; // 24 hours
+const MEETUP_ICAL_URL = "https://www.meetup.com/awsaimlindia/events/ical/";
+const REFRESH_SECONDS = 86_400; // 24 hours
 
 export type MeetupEvent = {
   id: string;
@@ -114,7 +114,7 @@ let lastGood: MeetupEvent[] | null = null;
  */
 export async function fetchMeetupEvents(): Promise<MeetupEvent[] | null> {
   try {
-    const res = await fetch(MEETUP_ICAL_URL, { next: { revalidate: REFRESH_SECONDS }, headers: { accept: "text/calendar" } } as RequestInit);
+    const res = await fetch(MEETUP_ICAL_URL, { next: { revalidate: REFRESH_SECONDS }, signal: AbortSignal.timeout(6000), headers: { accept: "text/calendar" } } as RequestInit);
     if (!res.ok) throw new Error(`Meetup iCal ${res.status}`);
     const text = await res.text();
     if (!text.includes("BEGIN:VCALENDAR")) throw new Error("Meetup iCal: not a calendar");

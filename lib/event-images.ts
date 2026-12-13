@@ -8,7 +8,7 @@
  * approved by Devanshu 10 Dec 2026) for the home KPI strip; nothing else is taken from the page.
  * Put local images in public/images/events/ and reference them as "/images/events/<file>".
  */
-export const IMAGE_OVERRIDES: Record<string, string> = {
+const IMAGE_OVERRIDES: Record<string, string> = {
   // Past events: local copies of each event's Meetup banner (saved 10 Dec 2026; past banners don't change).
   "316513904": "/images/events/316513904.jpg", // Combining S3 Vectors and S3 Annotations…
   "316381111": "/images/events/316381111.jpg", // Interoperable Voice AI for Healthcare…
@@ -26,7 +26,7 @@ const MEETUP_IMAGE_HOST = "https://secure.meetupstatic.com/";
 
 /** The numeric event ID in a Meetup event link, or undefined for other links (e.g. the Past list). */
 export function meetupEventId(url: string): string | undefined {
-  return /meetup\.com\/[^/]+\/events\/(\d+)/.exec(url)?.[1];
+  return /^https:\/\/www\.meetup\.com\/[^/]+\/events\/(\d+)/.exec(url)?.[1];
 }
 
 /** Pull og:image out of an HTML page, accepting only Meetup's image host. */

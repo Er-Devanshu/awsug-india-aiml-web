@@ -4,7 +4,7 @@ import { LOGO_ART } from "./logo-art";
 const IDS = ["hexgrad", "glow", "hexclip", "cm"];
 
 /**
- * Full logo with the draw-in animation. Animation classes live in globals.css under .logo-anim.
+ * Full logo with the draw-in animation. Animation classes live in app/styles/logo.css under .logo-anim.
  * Each copy gets its own gradient, clip and mask IDs, so a page with several logos (header, hero note,
  * "on dark" copies) never paints one copy with another copy's colours.
  */

@@ -1,41 +1,158 @@
-# lib/ · Site data and helpers
+<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","19 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-> One place for every fact the site shows, plus the number formatting for the KPI strip.
+<div align="center">
 
-[← Back to the project README](../README.md)
+<img src="../assets/brand/readme/banners/lib--readme.svg" alt="Site data and helpers. Every fact the site shows, and how it stays current from Meetup" width="100%">
 
-## Files
+![tests: 19 passing](https://img.shields.io/badge/tests-19%20passing-16A34A?style=for-the-badge)
+![refresh: every 24 h](https://img.shields.io/badge/refresh-every%2024%20h-B05EF8?style=for-the-badge)
+![database: none](https://img.shields.io/badge/database-none-0F1D36?style=for-the-badge)
+
+<sub>[Project README](../README.md) › Site data and helpers</sub>
+
+[**Test fixtures**](fixtures/README.md) · [**Components**](../components/README.md) · [**Events page**](../app/events/README.md)
+
+</div>
+
+<details>
+<summary><b>📑 Table of contents</b></summary>
+
+- [Files](#-files)
+- [How Meetup data reaches the site](#-how-meetup-data-reaches-the-site)
+- [KPI rounding rules](#-kpi-rounding-rules)
+- [Common changes](#-common-changes)
+- [Tests](#-tests)
+- [Rules](#-rules)
+- [Done](#-done)
+- [What's next](#-whats-next)
+
+</details>
+
+---
+
+<!-- /header -->
+
+> One place for the facts the site shows: what we typed in ourselves, and what is read from Meetup once a day. There is no database.
+
+## 📁 Files
 
 | File | What it holds |
 |---|---|
-| [`site.ts`](site.ts) | `site`: name, Meetup URL and members-list URL, header nav, footer socials (Meetup, LinkedIn, Instagram), member initials, `community` (fallback members and rating; live values come from `meetup-page.ts`), `network`. `testimonials` (**sample** quotes), `focus` (the services on the "Our focus" board) |
-| [`theme.ts`](theme.ts) | Theme names, storage key, browser bar colours, and the small inline script that sets the saved theme before first paint |
-| [`meetup.ts`](meetup.ts) | Upcoming events from Meetup's public iCal feed: `parseIcs` (pure, tested in `meetup.test.ts` with `fixtures/meetup.ics`) and `fetchMeetupEvents` (cached 24 hours, never throws, keeps the last good list) |
-| [`events.ts`](events.ts) | One event shape for the site; `splitEvents` (ended feed events move to Past), `topicsFor`, `summarise`. Tested in `events.test.ts` |
-| [`meetup-page.ts`](meetup-page.ts) | Read once a day from the public Meetup pages: `getCommunity` (members and rating from the group page) and `getPastEvents` (every past event from the Past events page, merged with `past-events.ts`). Pure parsers `communityFrom`, `pastEventsFrom`, `mergePast` are tested in `meetup-page.test.ts` with `fixtures/meetup-group.html` and `fixtures/meetup-past.html`. Never throws: falls back to the hand values |
-| [`past-events.ts`](past-events.ts) | Hand-kept fallback for past events, and the place for extras Meetup lacks (recording, slides, a local cover) |
-| [`when.ts`](when.ts) | Date pieces in IST for event cards |
-| [`format.ts`](format.ts) | `formatKpi(n, kind, decimals)`: the value to animate to, the short text and the full text. Members and RSVPs round down to 100 with "+" (3,110 → "3,100+" or "3.1K+"); exact values as is |
-| [`format.test.ts`](format.test.ts) | Unit tests for `formatKpi`, run with `npm test` (Node's built-in test runner, no extra packages) |
+| [`site.ts`](site.ts) | `site`: name, links, site address, contact email, login button, header menu, social accounts and fallback numbers. Also `leaders`, `testimonials` (**samples**) and `focus` (the services on the home page board) |
+| [`meetup.ts`](meetup.ts) | Upcoming events from the public iCal feed. `parseIcs` reads the feed, `fetchMeetupEvents` fetches it |
+| [`meetup-page.ts`](meetup-page.ts) | Reads two public Meetup pages. `getCommunity` gives members and rating, `getPastEvents` gives past events and RSVPs |
+| [`past-events.ts`](past-events.ts) | Hand-kept list of past events. Used as the fallback, and for extras Meetup doesn't have |
+| [`events.ts`](events.ts) | One event shape for the whole site. `splitEvents` sorts into upcoming and past, `eventStats` adds up the KPI figures, `summarise` shortens descriptions, `topicsFor` finds topics |
+| [`event-images.ts`](event-images.ts) | `coverFor` picks an event's cover. `goingFor` reads the RSVPs so far for an upcoming event |
+| [`format.ts`](format.ts) | `formatKpi`: rounds and shortens the KPI figures |
+| [`when.ts`](when.ts) | Day, month, year and time of an event, always in IST |
+| [`theme.ts`](theme.ts) | Theme names, the `theme` storage key, the browser bar colours, and the small script that sets the saved theme before first paint |
 
-## KPI rounding rules
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔄 How Meetup data reaches the site
+
+```mermaid
+flowchart LR
+  A[["iCal feed"]] --> B["meetup.ts<br/>upcoming"]
+  C[["Group page"]] --> D["meetup-page.ts<br/>members, rating"]
+  E[["Past events page"]] --> F["meetup-page.ts<br/>past events"]
+  G["past-events.ts"] --> F
+  H[["Each event page"]] --> I["event-images.ts<br/>cover, RSVPs"]
+  B --> J["Home and /events"]
+  D --> J
+  F --> J
+  I --> J
+```
+
+Every source is read at most once every 24 hours. The live read was approved by the Product Owner on 11 Dec 2026.
+
+| If this fails | The site shows |
+|---|---|
+| iCal feed | The last good list this server has seen. With none, a link to the events on Meetup |
+| Group page | `community` in `site.ts` |
+| Past events page | `past-events.ts` |
+| An event page | A branded cover. If any upcoming RSVP count is missing, the KPI strip counts held events only |
+
+When past events are merged, Meetup wins for title, date, format, venue, RSVPs and status. The hand list adds `recording`, `slides` and `image`, and keeps events Meetup no longer lists.
+
+> [!NOTE]
+> `topicsFor`, `recording` and `slides` are ready in the data, but no page shows them yet.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🎯 KPI rounding rules
 
 | Kind | Rule | Examples |
 |---|---|---|
-| `members` | Round **down** to the nearest 100, with "+"; full and short forms | 3,121 → `3,100+` / `3.1K+` · 999 → `900+` |
-| `rsvps` | Same rule as members | 1,098 → `1,000+` / `1K+` |
-| `exact` | Shown as is, with the given decimals | 9 → `9` · 4.6 → `4.6` |
+| `members`, `rsvps` | Round **down** to the nearest 100 and add "+" | 3,121 → `3,100+` or `3.1K+` · 1,098 → `1,000+` or `1K+` · 999 → `900+` |
+| `exact` | Shown as it is, with the decimals you ask for | 11 → `11` · 4.6 → `4.6` |
 
-## Updating the numbers
+The long form shows on wide tiles and the short form on narrow ones.
 
-Nothing to do: members, rating, past events and RSVPs refresh from Meetup every 24 hours. If Meetup can't be read, the site shows the hand values in `site.ts` (`community`) and `past-events.ts`; refresh those now and then so the fallback stays close. Add a recording, slides or a cover to an event in `past-events.ts` (by its Meetup link).
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-## Rules
+## 🧰 Common changes
+
+| To change | Edit |
+|---|---|
+| Contact email | `contactEmail` in `site.ts`. Empty means the Email button says "soon" |
+| "Log in" button | `login.href` in `site.ts`. Empty means hidden |
+| Header menu | `nav` in `site.ts` |
+| Services on the home page board | The right `services` list in `focus`, in `site.ts` |
+| An event's cover | Put the image in [`public/images/events/`](../public/images/events/README.md) and add it to `IMAGE_OVERRIDES` in `event-images.ts` |
+| Fallback members and rating | `community` in `site.ts`. Refresh it now and then so it stays close |
+| Fallback past events | `past-events.ts`, newest first. Also update the two counts in `events.test.ts`, which checks the list is complete |
+
+The live site address comes from `NEXT_PUBLIC_SITE_URL`, not from a file here.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🧪 Tests
+
+Run `npm test`. It uses Node's built-in test runner, so there is nothing extra to install. The tests never go online: they read saved Meetup pages in [`fixtures/`](fixtures/README.md).
+
+| File | Tests | Checks |
+|---|:-:|---|
+| [`meetup.test.ts`](meetup.test.ts) | 6 | Reading the feed, time zones, ended and cancelled events, broken input |
+| [`events.test.ts`](events.test.ts) | 7 | Topics, summaries, moving to Past, the hand list, covers, KPI sums, RSVP counts |
+| [`meetup-page.test.ts`](meetup-page.test.ts) | 4 | Members and rating, past events, title clean-up, merging |
+| [`format.test.ts`](format.test.ts) | 2 | KPI rounding |
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔐 Rules
 
 - **Never invent numbers.** Every KPI is a real Meetup figure.
-- **Sample data stays labelled.** `testimonials` are samples until members give permission for real quotes; names read "Sample Member". Events are real, from Meetup.
-- **Social links** are the group's official accounts (confirmed 8 Dec 2026). Change them only here.
+- **Samples stay labelled.** `testimonials` keep "Sample Member" names until members agree to real quotes.
+- **Real people only** in `leaders`.
+- **Social links** are the group's official accounts, confirmed on 8 Dec 2026. Change them only in `site.ts`.
 
-## See also
+<p align="right"><a href="#top">↑ back to top</a></p>
 
-- [`components/`](../components/README.md): `StatsBar`, `HomeSections` and the footer render this data
+## ✅ Done
+
+Live upcoming and past events, members, rating and RSVPs, each with a fallback and tests. Saved light or dark theme.
+
+<p align="right"><a href="#top">↑ back to top</a></p>
+
+## 🔜 What's next
+
+- The group contact email.
+- Real member quotes, with permission.
+- Supabase, together with login and member features.
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="../assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../README.md">Project README</a></sub>
+
+</div>

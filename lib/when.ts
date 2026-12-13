@@ -7,10 +7,8 @@ export function when(iso: string) {
     dnum: f({ day: "numeric" }),
     mon: f({ month: "short" }),
     MON: f({ month: "short" }).toUpperCase(),
-    month: f({ month: "long" }),
     year: f({ year: "numeric" }),
     wd: f({ weekday: "short" }),
     time: f({ hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase(),
-    monthKey: f({ year: "numeric", month: "2-digit" }),
   };
 }

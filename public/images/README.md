@@ -1,22 +1,64 @@
-# public/images/ · Site photography
+<!-- doc {"title":"Site photos","tagline":"Every photo on the website, where it appears and how to add one","section":"Images","badges":[["pages","Home, Events, Contact"],["credits","complete","16A34A"],["updated","13 Dec 2026"]],"links":[["Image credits","CREDITS.md"],["Event covers","events/README.md"],["Public files","../README.md"]]} -->
+<!-- header: written by scripts/docs.mjs -->
+<a id="top"></a>
 
-> Every photo on the website, where it's used and who took it. Full credits and licences: [`CREDITS.md`](CREDITS.md).
+<div align="center">
 
-[← Back to public/](../README.md)
+<img src="../../assets/brand/readme/banners/public--images--readme.svg" alt="Site photos. Every photo on the website, where it appears and how to add one" width="100%">
 
-| File | Used in | Size | Source | Licence |
-|---|---|---|---|---|
-| `hero-community-aws.jpg` | Home hero | 932×644 · 172 KB | AWS User Group India AI/ML (cropped from the team's hero design) | Owned by the user group |
-| `community-meetup.jpg` | Home, Community panel | 2400×1600 · 692 KB | [Kunal Thakkar on Unsplash](https://unsplash.com/photos/a-group-of-people-sitting-next-to-each-other-SibmTDx0qRQ) | [Unsplash License](https://unsplash.com/license) |
-| `event-speaker.jpg` | Home, Upcoming Events panel | 2400×1597 · 444 KB | [Wonderlane on Unsplash](https://unsplash.com/photos/woman-holding-microphone-w1s5H_3Zn48) | [Unsplash License](https://unsplash.com/license) |
-| `CREDITS.md` | Credit table | | | |
+![pages: Home, Events, Contact](https://img.shields.io/badge/pages-Home%2C%20Events%2C%20Contact-9050E8?style=for-the-badge)
+![credits: complete](https://img.shields.io/badge/credits-complete-16A34A?style=for-the-badge)
+![updated: 13 Dec 2026](https://img.shields.io/badge/updated-13%20Dec%202026-0F1D36?style=for-the-badge)
 
-## Adding a photo
+<sub>[Project README](../../README.md) › [public](../README.md) › Site photos</sub>
 
-1. **Quality:** at least 2000px wide (the hero is an exception until the full-size original is supplied).
-2. **Size:** compress to under 800 KB (JPEG quality 80–85). Next.js makes the smaller versions.
+[**Image credits**](CREDITS.md) · [**Event covers**](events/README.md) · [**Public files**](../README.md)
+
+</div>
+
+---
+
+<!-- /header -->
+
+> The photos on the website, where each one is used and what it weighs. Photographers, links and licences are in [`CREDITS.md`](CREDITS.md).
+
+## 📁 Photos
+
+| File | Used in | Size | Source |
+|---|---|---|---|
+| `hero-community-aws.jpg` | Home, hero | 932×644 · 170 KB | Supplied by the team |
+| `event-speaker.jpg` | Home, "What's next" panel | 2400×1597 · 443 KB | Unsplash |
+| `events-tech-talks.jpg` | Events, "Tech talks" tile | 1200×800 · 148 KB | Unsplash |
+| `events-hands-on.jpg` | Events, "Hands-on sessions" tile | 1600×1067 · 165 KB | Unsplash |
+| `events-meetups.jpg` | Events, "Community meetups" tile | 1600×1067 · 132 KB | Unsplash |
+| `contact-skyline.webp` | Contact background, light theme | 3340×1884 · 616 KB | Supplied by the team |
+| `contact-skyline-night.webp` | Contact background, dark theme | 3340×1884 · 559 KB | Recolour of the day version |
+| `leader-devanshu.webp` | About, Community Leader card, both themes | 1200×900 · 91 KB | Supplied by the person shown |
+| [`events/`](events/README.md) | Events, past event cards | 600 px wide | The group's Meetup event banners |
+
+> [!IMPORTANT]
+> The hero photo and the Unsplash photos do **not** show our own events. Never write text that says they do.
+
+## ➕ Adding a photo
+
+1. **Quality:** at least 2000 px wide. The hero is an exception until the full-size original is supplied, and the three Events tiles are smaller too.
+2. **Size:** compress to under 800 KB (JPEG quality 80 to 85). Next.js makes the smaller versions.
 3. **People:** gender-balanced where possible. No readable name badges, and no third-party brand logos or product marks.
 4. **AWS logo:** see [`assets/brand/aws-official/`](../../assets/brand/aws-official/README.md) before using any photo that shows it.
-5. **Name:** lowercase and descriptive, e.g. `workshop-bengaluru-2027.jpg`.
-6. **Credit:** add a row to `CREDITS.md` and to the table above (photographer, link, licence) in the same commit.
-7. **Alt text:** describe what's in the photo where it's used; use `alt=""` only if it's purely decorative.
+5. **Name:** lowercase and descriptive, such as `workshop-bengaluru-2027.jpg`.
+6. **Credit:** add a row to `CREDITS.md` and to the table above in the same commit.
+7. **Alt text:** describe what's in the photo where it's used. Use `alt=""` only if it's purely decorative.
+8. **Themes:** check the photo in both the light and the dark theme.
+
+<!-- footer: written by scripts/docs.mjs -->
+---
+
+<div align="center">
+
+<img src="../../assets/brand/readme/footer.svg" alt="" width="100%">
+
+**Made with 💜 by the AWS User Group India AI/ML community**
+
+<sub><a href="#top">↑ back to top</a> · <a href="../../README.md">Project README</a></sub>
+
+</div>

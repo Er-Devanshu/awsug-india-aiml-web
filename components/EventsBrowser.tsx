@@ -98,7 +98,7 @@ function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: num
   return (
     <li className={`evp-card${e.cancelled ? " evp-cancelled" : ""}`} style={{ "--i": i } as React.CSSProperties}>
       <div className="evp-card-media">
-        <EventCover e={e} priority={i < 2} />
+        <EventCover e={e} preload={i < 2} />
         <span className="evp-badge-date" aria-hidden="true"><small>{w.MON}</small><b>{w.day}</b><em>{w.wd}</em></span>
         {e.cancelled ? <span className="evp-status evp-status-cancel">Cancelled</span> : upcoming && <span className="evp-status">Upcoming</span>}
       </div>

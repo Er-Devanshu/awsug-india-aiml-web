@@ -128,8 +128,8 @@
 .evp-badge-date b { margin-top: 3px; font-size: 22px; font-weight: 800; color: var(--color-ink); }
 .evp-badge-date em { margin-top: 3px; font-style: normal; font-size: 11.5px; font-weight: 600; color: #7A6B5E; }
 :where([data-theme="dark"]) .evp-badge-date em { color: #B9C4DC; }
-.evp-status { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: var(--color-orange-600); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
-:where([data-theme="dark"]) .evp-status { background: var(--color-orange-700); box-shadow: 0 6px 14px -6px rgba(3,8,20,.5); }
+.evp-status { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: var(--color-orange-700); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+:where([data-theme="dark"]) .evp-status { box-shadow: 0 6px 14px -6px rgba(3,8,20,.5); }
 .evp-status-cancel { color: #3B322C; background: #ECE3D8; }
 :where([data-theme="dark"]) .evp-status-cancel { color: #B9C4DC; background: #1B2D55; }
 .evp-card-body { display: flex; flex: 1; flex-direction: column; padding: 16px 18px 18px; }
