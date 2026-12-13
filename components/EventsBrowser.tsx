@@ -6,6 +6,7 @@ import { when } from "@/lib/when";
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { EventCover } from "./EventCover";
+import { AddToCalendar } from "./AddToCalendar";
 
 type Tab = "upcoming" | "past" | "all";
 type Format = "all" | "inperson" | "online";
@@ -90,7 +91,7 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
   );
 }
 
-/** One card: banner with date badge, format line, title, date / time / place rows, and "View Details". */
+/** One card: banner with date badge, format line, title, date / time / place rows, "View Details", and "Add to calendar" while upcoming. */
 function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: number }) {
   const w = when(e.startsAt);
   const end = e.endsAt && when(e.endsAt).time;
@@ -112,6 +113,7 @@ function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: num
           {!upcoming && !e.cancelled && e.attendees ? <li><Icon name="users" className="size-4" />{e.attendees} attendees</li> : null}
         </ul>
         <a className="evp-cta" href={e.url} target="_blank" rel="noopener">View Details <Icon name="arrow" className="arrow size-4" /></a>
+        {upcoming && !e.cancelled && <AddToCalendar e={e} />}
       </div>
     </li>
   );

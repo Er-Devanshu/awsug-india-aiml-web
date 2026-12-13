@@ -31,7 +31,7 @@
 :where([data-theme="dark"]) .evp-note-arrow { stroke: #BC6BFC; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .evp-speaker { position: relative; display: grid; padding: 8px 14px 6px; font-family: var(--font-hand), cursive; font-size: 24px; font-weight: 700; line-height: 1; color: #2A1E16; background: #FFFDF8; box-shadow: 0 6px 14px -8px rgba(60,40,20,.5); transform: rotate(3deg); }
 :where([data-theme="dark"]) .evp-speaker { color: #F5F5F7; background: #24396A; box-shadow: 0 6px 14px -8px rgba(3,8,20,.5); }
-.evp-speaker small { font-family: var(--font-inter), sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--color-orange-700); }
+.evp-speaker small { font-family: var(--font-inter), sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--color-orange-700); }
 :where([data-theme="dark"]) .evp-speaker small { color: var(--color-orange-300); }
 .evp-next-title { margin: 6px 0 0; font-size: clamp(30px, 3vw, 46px); line-height: 1.05; font-weight: 900; letter-spacing: -.035em; color: #14110F; }
 :where([data-theme="dark"]) .evp-next-title { color: #F5F5F7; }
@@ -60,7 +60,7 @@
 :where([data-theme="dark"]) .evp-count span::before { background: rgba(220,185,255,.7); }
 .evp-count b { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; color: #14110F; }
 :where([data-theme="dark"]) .evp-count b { color: #F5F5F7; }
-.evp-count small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-orange-700); }
+.evp-count small { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--color-orange-700); }
 :where([data-theme="dark"]) .evp-count small { color: var(--color-orange-300); }
 .evp-count .evp-live { min-width: 0; padding: 10px 16px; color: var(--color-orange-700); font-weight: 800; }
 :where([data-theme="dark"]) .evp-count .evp-live { color: var(--color-orange-300); }
@@ -71,6 +71,10 @@
 :where([data-theme="dark"]) .evp-btn:hover { background: #6832C0; }
 .evp-btn-hand svg { width: 30px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 .evp-next:hover .evp-btn-hand svg { transform: translateX(4px); }
+/* the link covers the whole card; no lift on hover, as a transform would shrink that cover to the button */
+.evp-btn-hand::after { content: ""; position: absolute; inset: 0; }
+.evp-btn-hand:hover { transform: none; }
+.evp-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .evp-btn-ghost { color: var(--color-ink); background: #FFFDF9; border: 1px solid #E0CFBB; box-shadow: none; }
 :where([data-theme="dark"]) .evp-btn-ghost { background: #16264A; border: 1px solid #2C4070; }
 .evp-btn-ghost:hover { background: #fff; }
@@ -109,7 +113,7 @@
 .evp-check input:checked + span::after { content: ""; width: 10px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
 .evp-check input:focus-visible + span { box-shadow: 0 0 0 3px rgba(242,122,26,.3); }
 :where([data-theme="dark"]) .evp-check input:focus-visible + span { box-shadow: 0 0 0 3px rgba(162,90,245,.3); }
-.evp-clear { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding-top: 14px; border: 0; border-top: 1px solid #EFE3D5; background: none; font-size: 14.5px; font-weight: 700; color: #5A4E44; cursor: pointer; }
+.evp-clear { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding-top: 14px; border: 0; border-top: 1px solid #EFE3D5; background: none; font-size: 14.5px; font-weight: 700; color: #5A4E44; cursor: pointer; }
 :where([data-theme="dark"]) .evp-clear { border-top: 1px solid #2C4070; color: #B9C4DC; }
 .evp-clear:hover:not(:disabled) { color: var(--color-orange-700); }
 :where([data-theme="dark"]) .evp-clear:hover:not(:disabled) { color: var(--color-orange-600); }
@@ -146,6 +150,12 @@
 .evp-cta:hover { filter: brightness(1.06); }
 .evp-cta .arrow { transition: transform .2s; }
 .evp-cta:hover .arrow { transform: translateX(3px); }
+/* "Add to calendar" (components/AddToCalendar.tsx): quiet second button, above the stretched link on the Next up card */
+.evp-cal { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 10px; border: 1px solid #E0CFBB; background: #FFFDF9; font-size: 14px; font-weight: 700; color: #5A4E44; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+:where([data-theme="dark"]) .evp-cal { border: 1px solid #4A5F94; background: #16264A; color: #CBD4E8; }
+.evp-cal:hover { border-color: var(--color-orange-500); background: #fff; color: var(--color-orange-700); }
+:where([data-theme="dark"]) .evp-cal:hover { background: #24396A; color: #F5F5F7; }
+.evp-card .evp-cal { margin-top: 10px; }
 .evp-cancelled { background: #F7F1EA; }
 :where([data-theme="dark"]) .evp-cancelled { background: #132140; }
 .evp-cancelled h3 { color: #8A7B6E; text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -154,7 +164,7 @@
 .evp-cancelled .evp-cta { background: #8A7B6E; box-shadow: none; }
 :where([data-theme="dark"]) .evp-cancelled .evp-cta { background: #2C4070; }
 
-/* Event highlights: photo tiles */
+/* What to expect: photo tiles */
 .evp-hl { padding: 0 0 clamp(64px, 7vw, 112px); }
 .evp-hl-title { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 56px); font-weight: 800; letter-spacing: -.02em; color: var(--color-ink); }
 .evp-hl-title::after { content: ""; width: 40px; height: 3px; border-radius: 2px; background: var(--color-orange-500); }

@@ -10,5 +10,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
     { path: "/code-of-conduct", changeFrequency: "monthly", priority: 0.4 },
   ];
-  return pages.map((p) => ({ url: `${site.url}${p.path === "/" ? "" : p.path}`, lastModified: new Date(), changeFrequency: p.changeFrequency, priority: p.priority }));
+  return pages.map((p) => ({ url: `${site.url}${p.path === "/" ? "" : p.path}`, changeFrequency: p.changeFrequency, priority: p.priority }));
 }

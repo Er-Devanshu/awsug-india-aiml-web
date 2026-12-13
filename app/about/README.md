@@ -42,8 +42,8 @@
 | 2 | **Mission, Vision, Goals** | A cream panel: two large statements and five goals in a bento grid. The first goal is featured on dark |
 | 3 | **Why we're different** | A fair comparison with other AWS User Groups in general. The table becomes cards under 768px |
 | 4 | **A growing community across India** | The map ([`IndiaMap`](../../components/IndiaMap.tsx)) with 11 glowing city dots, and four short points beside it |
-| 5 | **The people behind it** | The Community Leaders, with a photo or initials, role and a one-line bio. The photo pops out of its card, and the card tilts under the mouse |
-| 6 | **Global AWS User Group community** | A short note and a link to the network on Meetup |
+| 5 | **The people behind the community** | Title on the left, the team on the right. **Leadership:** the two Community Leaders in slanted frames. **Organising team:** the Assistant Organiser Harsh Khatri (backend operations and overall social media), and the Event Organisers Shyamal Joshi (event games and Instagram) and Hitesh Solanki (LinkedIn marketing and virtual events), in cards. Each has a photo or initials, a title and what they look after. Heads stand out above the frames (3D), and a frame tilts under the mouse. |
+| 6 | **Global AWS User Group community** | A short note and a link to the network on Meetup. The background matches the README banner: a fine grid, soft light, rising dots and a moving line at the bottom. Under reduced motion the dots are hidden and the line stays still |
 
 The page has a dark background in both themes: charcoal in light, deep navy in dark. The panels switch from cream to navy.
 
@@ -56,11 +56,11 @@ The page has a dark background in both themes: charcoal in light, deep navy in d
 | Mission, vision and goals | `MISSION`, `VISION`, `GOALS` in `page.tsx`. Approved by the Product Owner on 9 Dec 2026 |
 | Comparison table | `COMPARE` in `page.tsx` |
 | Points beside the map | `PRESENCE` in `page.tsx` |
-| Names, roles, bios and photos | `leaders` in [`lib/site.ts`](../../lib/site.ts). Real people only |
+| Names, titles, what each person looks after, and photos | `leaders` in [`lib/site.ts`](../../lib/site.ts). Real people only |
 | City dots | `CITIES` in [`IndiaMap.tsx`](../../components/IndiaMap.tsx) |
 
 > [!IMPORTANT]
-> A leader's photo is one file with no background. The colour behind it comes from the CSS and follows the theme. Without a photo the card shows initials. The photo is larger than its frame, so the head stands out above the card (the 3D effect). Use a 1200×900 WebP file with a transparent background, the head centred, and no company logo in the frame.
+> A leader's photo is one file with no background. The colour behind it comes from the CSS and follows the theme. Without a photo the frame shows initials. The photo is larger than its frame, so the head stands out above it (the 3D effect). Use a 1200×900 WebP file with a transparent background, the head centred, and no company logo in the frame.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -89,7 +89,7 @@ All six sections, in both themes.
 
 ## 🔜 What's next
 
-The second Community Leader's photo. Their card shows initials until then.
+Photos of Priyanka Khatri and Harsh Khatri. Their frames show initials until then.
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

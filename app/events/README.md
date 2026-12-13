@@ -39,12 +39,13 @@
 |---|---|---|
 | **Title and Next up card** | [`NextUpCard`](../../components/NextUpCard.tsx), [`Countdown`](../../components/Countdown.tsx) | The next event as a poster-style paper card: handwritten note, date, time, summary, live countdown and RSVP link. Stacks under the title below 1024px |
 | **Events browser** | [`EventsBrowser`](../../components/EventsBrowser.tsx), [`EventCover`](../../components/EventCover.tsx) | Upcoming, Past and All tabs, search, a card grid and a Format filter (All, In-person, Online) |
-| **Event highlights** | [`page.tsx`](page.tsx) | Three photo tiles. Stock photos, not from our events. See [`CREDITS.md`](../../public/images/CREDITS.md) |
+| **What to expect** | [`page.tsx`](page.tsx) | Three photo tiles. Stock photos, not from our events. See [`CREDITS.md`](../../public/images/CREDITS.md) |
 
 - With nothing scheduled, the top card shows the latest held event with a "Latest" note and a "View on Meetup" link.
 - If the event description has a line like `Speaker: Name`, the card shows the speaker.
 - The card grid has 3 columns, then 2 below 1280px, then 1 below 640px.
 - Each event card shows a cover with a date badge, format, title, date, IST time, place and a "View Details" link to Meetup. Past events also show attendees. Cancelled events are marked.
+- Upcoming events, in the top card and the grid, also have an "Add to calendar" button ([`AddToCalendar`](../../components/AddToCalendar.tsx)). It downloads an .ics file that Google, Apple and Outlook calendars can read.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

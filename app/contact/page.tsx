@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
@@ -8,14 +7,13 @@ import { SocialButtons } from "@/components/SocialButtons";
 import { site } from "@/lib/site";
 import skyline from "@/public/images/contact-skyline.webp";
 import skylineNight from "@/public/images/contact-skyline-night.webp";
+import { faqSchema, jsonLd, pageMeta } from "@/lib/seo";
 
 /** The chat card over the image: what people most often write to us about, then our nudge to the buttons. */
 const ASKS = ["Want to give a talk?", "Got a venue for a meetup?", "An idea for the site?"];
 
-export const metadata: Metadata = {
-  title: "Contact · AWS User Group India AI/ML",
-  description: "Reach AWS User Group India AI/ML on Meetup, Instagram, LinkedIn or by email about speaking, hosting a session, partnering or anything on this site.",
-};
+export const metadata = pageMeta("/contact", "Contact · AWS User Group India AI/ML",
+  "Reach AWS User Group India AI/ML on Meetup, Instagram or LinkedIn about speaking, hosting a session, partnering or anything on this site.");
 
 /**
  * Contact. Title, one paragraph and the four contact buttons next to Devanshu's sunset skyline image, which fills the
@@ -25,6 +23,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="cx">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(FAQ))} />
       <section className="cx-hero">
         <div className="wrap cx-hero-grid">
           <div className="cx-intro">
@@ -41,10 +40,10 @@ export default function ContactPage() {
         </div>
         <div className="cx-art">
           <div className="cx-art-frame">
-            {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Served as-is. */}
+            {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Quality 90 (next.config.ts); phones get a smaller copy. */}
             {/* loading="lazy": the copy for the other theme is hidden, so browsers don't download it until the lamp is switched. */}
-            <Image className="cx-sky-day" src={skyline} alt="" unoptimized loading="lazy" fetchPriority="high" fill sizes="72vw" />
-            <Image className="cx-sky-night" src={skylineNight} alt="" unoptimized loading="lazy" fetchPriority="high" fill sizes="72vw" />
+            <Image className="cx-sky-day" src={skyline} alt="" quality={90} loading="lazy" fetchPriority="high" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-night" src={skylineNight} alt="" quality={90} loading="lazy" fetchPriority="high" fill sizes="(max-width: 1023px) 100vw, 72vw" />
             <span className="cx-art-sheen" aria-hidden="true" />
           </div>
           <div className="cx-chat" aria-label="Things people write to us about">

@@ -43,7 +43,11 @@
 | `events/<Meetup event ID>.jpg` | Events, past event cards | Each event's own banner from its Meetup page | AWS User Group India AI/ML on Meetup, saved 10 Dec 2026 | Owned by the user group |
 | `contact-skyline.webp` | Contact page background, light theme (3340×1884, enlarged 2× from a 1670 px original) | "Golden Indian Skyline at Sunset" | Supplied by the Product Owner, 11 Dec 2026 | Supplied by the team |
 | `contact-skyline-night.webp` | Contact page background, dark theme (3340×1884) | Violet dusk recolour of `contact-skyline.webp` | Same source, recoloured 12 Dec 2026 | Supplied by the team |
+| `skyline-mask.svg` | Home, behind the testimonials | Line art of Indian landmarks, the same drawings as the About header | Traced from the photos listed below | Unsplash License (see below) |
+| `share.png` | Link preview when a page is shared (1200×630) | The group's logo, copied from `assets/brand/logo-kit/og-image-1200x630.png` | AWS User Group India AI/ML | Owned by the user group |
 | `leader-devanshu.webp` | About page, Community Leader card (1200×900) | Portrait, cropped to head and shoulders with the white background removed | Supplied by the person shown, 13 Dec 2026 | For this website only |
+| `leader-shyamal.webp` | About page, Event Organiser card (1200×900) | Portrait of Shyamal Joshi, cropped to head and shoulders with the garden background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
+| `leader-hitesh.webp` | About page, Event Organiser card (1200×900) | Portrait of Hitesh Solanki, cropped to head and shoulders with the lounge background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
 
 > [!NOTE]
 > Unsplash License: free for commercial and non-commercial use, no permission or attribution required (credited here anyway). Downloaded 8 Dec 2026 (events tiles 10 Dec 2026).

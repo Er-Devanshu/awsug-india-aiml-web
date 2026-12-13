@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
+import { HEX } from "@/lib/hex";
+import { BrandIcon } from "@/components/BrandIcon";
 import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About · AWS User Group India AI/ML",
-  description: "AWS User Group India AI/ML is a community-run group for AI and machine learning on AWS, open to builders and learners across India.",
-};
+export const metadata = pageMeta("/about", "About · AWS User Group India AI/ML",
+  "AWS User Group India AI/ML is a community-run group for AI and machine learning on AWS, open to builders and learners across India.");
 
 /* Mission, vision and goals: approved by Devanshu on 9 Dec 2026 (9 Dec 2026, 07:57). */
 const MISSION = "To build India's most active AI/ML community on AWS, where builders learn together, share openly and grow through each other.";
@@ -39,6 +39,37 @@ const PRESENCE = [
   { icon: "handshake", title: "Collaborations", text: "Companies and colleges can host or support a session" },
   { icon: "pin", title: "Expanding presence", text: "In-person meetups planned where members gather" },
 ];
+
+/** Rising dots in the last banner: position (%), size (px), duration (s) and start (s, negative so some are already on their way). */
+const DOTS = [[4, 3, 11, -2], [11, 2, 8, -5], [19, 4, 13, -9], [27, 2, 9, -1], [36, 3, 12, -7], [44, 2, 10, -4], [52, 3, 9, -6], [59, 4, 14, -11], [66, 2, 8, -3], [72, 3, 11, -8], [79, 5, 13, -5], [85, 2, 9, -2], [91, 4, 12, -10], [96, 3, 10, -6]];
+
+/** Slanted frame with rounded corners for the two leaders, in a 250 × 230 box. */
+const SLANT = "M66 24.8Q74 0 100 0L224 0Q250 0 242 24.8L184 205.2Q176 230 150 230L26 230Q0 230 8 205.2Z";
+
+/** One person: photo or initials in a frame, name, title and what they look after. Leaders get the slanted frame, organisers the logo's hexagon. */
+function Person({ l, i, lead = false }: { l: (typeof leaders)[number]; i: number; lead?: boolean }) {
+  return (
+    <li style={{ "--i": i } as React.CSSProperties}>
+      <div className="tm-person">
+        <div className={`tm-frame ${lead ? "tm-slant" : "tm-hex"}`}>
+          <svg viewBox={lead ? "0 0 250 230" : "0 0 200 230"} aria-hidden="true"><path d={lead ? SLANT : HEX} /></svg>
+          {l.photo
+            ? <div className="tm-cut"><Image className="tm-photo" src={l.photo} alt={l.name} width={1200} height={900} sizes={lead ? "420px" : "240px"} /></div>
+            : <span aria-hidden="true">{l.initials}</span>}
+        </div>
+        <div className="tm-id">
+          <h4>{l.name}</h4>
+          <p>{l.role}</p>
+        </div>
+        <ul className="tm-focus" aria-label={`${l.name} looks after`}>
+          {l.focus.map((f) => (
+            <li key={f.label}>{f.brand ? <BrandIcon name={f.icon} className="size-[18px]" /> : <Icon name={f.icon} className="size-[22px]" />}{f.label}</li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -147,32 +178,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. The people behind it */}
+      {/* 5. The people behind the community */}
       <section className="av-sec" aria-labelledby="av-team">
         <div className="wrap">
-          <Reveal className="av-panel av-team">
-            <div className="av-team-head">
-              <div>
-                <h2 id="av-team" className="av-h2 av-ink">The people behind it</h2>
-              </div>
-              <p className="av-team-lede">The Community Leaders who run AWS User Group India AI/ML.</p>
+          <Reveal className="av-panel tm">
+            <div className="tm-intro">
+              <h2 id="av-team" className="av-h2 av-ink">The people behind the <em>community</em></h2>
             </div>
-            <ul className="av-people">
-              {leaders.map((l, i) => (
-                <li key={l.name} style={{ "--i": i } as React.CSSProperties}>
-                  <div className="av-portrait">
-                    {l.photo
-                      ? <Image className="av-photo" src={l.photo} alt={l.name} width={1200} height={900} sizes="(max-width: 767px) 118vw, 460px" />
-                      : <span aria-hidden="true">{l.initials}</span>}
-                  </div>
-                  <div className="av-person">
-                    <h3>{l.name}</h3>
-                    <p className="av-role">{l.role}</p>
-                    <p>{l.bio}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="tm-main">
+              {/* Shared by all frames: the colour, and clips that follow each frame at the sides and bottom but are open at the top */}
+              <svg className="tm-defs" width="0" height="0" aria-hidden="true">
+                <linearGradient id="tm-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" /><stop offset="1" /></linearGradient>
+                <clipPath id="tm-clip-hex" clipPathUnits="objectBoundingBox"><path d="M0 -.6H1L1.0000 0.6630Q1.0000 0.7500 0.9133 0.7933L0.5867 0.9567Q0.5000 1.0000 0.4133 0.9567L0.0867 0.7933Q0.0000 0.7500 0.0000 0.6630Z" /></clipPath>
+                <clipPath id="tm-clip-slant" clipPathUnits="objectBoundingBox"><path d="M0 -.6H1V0L0.7359 0.8924Q0.7040 1.0000 0.6000 1.0000L0.1040 1.0000Q0.0000 1.0000 0.0319 0.8924L0.1954 .34H0Z" /></clipPath>
+              </svg>
+              <h3 className="tm-h"><Icon name="crown" className="size-8" />Leadership</h3>
+              <ul className="tm-leads">
+                {leaders.slice(0, 2).map((l, i) => <Person key={l.name} l={l} i={i} lead />)}
+              </ul>
+              <div className="tm-line" aria-hidden="true" />
+              <h3 className="tm-h"><Icon name="users" className="size-8" />Organising team</h3>
+              <ul className="tm-crew">
+                {leaders.slice(2).map((l, i) => <Person key={l.name} l={l} i={i + 2} />)}
+              </ul>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -181,6 +210,9 @@ export default function AboutPage() {
       <section className="av-sec av-sec-last" aria-labelledby="av-network">
         <div className="wrap">
           <Reveal className="av-network">
+            <span className="av-dots" aria-hidden="true">
+              {DOTS.map(([x, s, d, w]) => <i key={x} style={{ "--x": `${x}%`, "--s": `${s}px`, "--d": `${d}s`, "--w": `${w}s` } as React.CSSProperties} />)}
+            </span>
             <AnimatedLogo mark className="logo-loop logo-bold logo-on-dark av-network-logo" />
             <div className="min-w-0">
               <h2 id="av-network" className="av-network-title">Part of the global AWS User Group community</h2>

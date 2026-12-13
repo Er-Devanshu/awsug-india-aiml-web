@@ -43,7 +43,7 @@ export function Hero() {
                 </svg>
               </span>
             </h1>
-            <p className="hero-split-lede">Learners, builders and cloud enthusiasts coming together to explore, build and solve real-world problems with AWS.</p>
+            <p className="hero-split-lede">Online sessions and meetups on AI and machine learning with AWS, run by the community and open to everyone in India.</p>
             <div className="flex flex-wrap gap-3.5">
               <a href={site.meetupUrl} target="_blank" rel="noopener" className="btn btn-hero">
                 Join on Meetup <Icon name="arrow" className="arrow size-[18px]" />

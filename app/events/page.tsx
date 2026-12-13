@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
 import { NextUpCard, speakerFrom } from "@/components/NextUpCard";
 import { getPastEvents } from "@/lib/meetup-page";
 import { coverFor } from "@/lib/event-images";
+import { eventsSchema, jsonLd, pageMeta } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { EventsBrowser } from "@/components/EventsBrowser";
 import talksPhoto from "@/public/images/events-tech-talks.jpg";
 import handsPhoto from "@/public/images/events-hands-on.jpg";
 import meetupsPhoto from "@/public/images/events-meetups.jpg";
 
-export const metadata: Metadata = { title: "Events · AWS User Group India AI/ML" };
+export const metadata = pageMeta("/events", "AWS AI/ML events in India · AWS User Group India AI/ML",
+  "Upcoming and past AWS User Group India AI/ML events: online sessions and in-person meetups on generative AI, agents, machine learning and data on AWS. See dates and RSVP on Meetup.");
 
 // Upcoming events come live from Meetup; rebuild this page at most once every 24 hours (lib/meetup.ts).
 export const revalidate = 86400;
@@ -37,11 +38,12 @@ export default async function EventsPage() {
 
   return (
     <div className="evp">
+      {split.upcoming.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(eventsSchema(split.upcoming))} />}
       <header className="evp-head">
         <div className="wrap evp-head-grid">
           <div className="evp-head-copy">
             <h1 className="evp-h1">Community Events</h1>
-            <p className="evp-lede">Meet. Learn. Build. Together. Online sessions and in-person meetups on AI, ML and data on AWS, across India.</p>
+            <p className="evp-lede">Online sessions and in-person meetups on AI, ML and data on AWS, across India.</p>
           </div>
           {feature && <NextUpCard e={feature} isNext={isNext} speaker={speaker} />}
         </div>
@@ -55,7 +57,7 @@ export default async function EventsPage() {
 
       <section className="evp-hl" aria-labelledby="evp-hl-title">
         <div className="wrap">
-          <h2 id="evp-hl-title" className="evp-hl-title">Event highlights</h2>
+          <h2 id="evp-hl-title" className="evp-hl-title">What to expect</h2>
           <ul className="evp-hl-grid">
             {highlights.map((h) => (
               <li key={h.label} className="evp-hl-tile">

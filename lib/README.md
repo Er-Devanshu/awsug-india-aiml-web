@@ -1,4 +1,4 @@
-<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","19 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
+<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","25 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -6,7 +6,7 @@
 
 <img src="../assets/brand/readme/banners/lib--readme.svg" alt="Site data and helpers. Every fact the site shows, and how it stays current from Meetup" width="100%">
 
-![tests: 19 passing](https://img.shields.io/badge/tests-19%20passing-16A34A?style=for-the-badge)
+![tests: 25 passing](https://img.shields.io/badge/tests-25%20passing-16A34A?style=for-the-badge)
 ![refresh: every 24 h](https://img.shields.io/badge/refresh-every%2024%20h-B05EF8?style=for-the-badge)
 ![database: none](https://img.shields.io/badge/database-none-0F1D36?style=for-the-badge)
 
@@ -45,9 +45,12 @@
 | [`meetup-page.ts`](meetup-page.ts) | Reads two public Meetup pages. `getCommunity` gives members and rating, `getPastEvents` gives past events and RSVPs |
 | [`past-events.ts`](past-events.ts) | Hand-kept list of past events. Used as the fallback, and for extras Meetup doesn't have |
 | [`events.ts`](events.ts) | One event shape for the whole site. `splitEvents` sorts into upcoming and past, `eventStats` adds up the KPI figures, `summarise` shortens descriptions, `topicsFor` finds topics |
+| [`calendar.ts`](calendar.ts) | `icsFor` writes one event as a calendar file (.ics) for "Add to calendar". `icsFileName` names it |
 | [`event-images.ts`](event-images.ts) | `coverFor` picks an event's cover. `goingFor` reads the RSVPs so far for an upcoming event |
+| [`hex.ts`](hex.ts) | The logo's hexagon as a path. Frames the organisers on About and the initials in the testimonials |
 | [`format.ts`](format.ts) | `formatKpi`: rounds and shortens the KPI figures |
 | [`when.ts`](when.ts) | Day, month, year and time of an event, always in IST |
+| [`seo.ts`](seo.ts) | `pageMeta`: title, description, canonical address and link preview of a page. Structured data for the group, upcoming events and the FAQ |
 | [`theme.ts`](theme.ts) | Theme names, the `theme` storage key, the browser bar colours, and the small script that sets the saved theme before first paint |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
@@ -118,6 +121,7 @@ Run `npm test`. It uses Node's built-in test runner, so there is nothing extra t
 |---|:-:|---|
 | [`meetup.test.ts`](meetup.test.ts) | 6 | Reading the feed, time zones, ended and cancelled events, broken input |
 | [`events.test.ts`](events.test.ts) | 7 | Topics, summaries, moving to Past, the hand list, covers, KPI sums, RSVP counts |
+| [`calendar.test.ts`](calendar.test.ts) | 6 | Calendar file: UTC times, missing end time, escaping, line folding, file name |
 | [`meetup-page.test.ts`](meetup-page.test.ts) | 4 | Members and rating, past events, title clean-up, merging |
 | [`format.test.ts`](format.test.ts) | 2 | KPI rounding |
 

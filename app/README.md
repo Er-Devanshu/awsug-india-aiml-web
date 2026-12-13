@@ -44,10 +44,9 @@
 | `/contact` | [`contact/page.tsx`](contact/page.tsx) | "Let's talk.", four contact buttons, skyline image and FAQ. [Details](contact/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Hidden for now: not in the menu, and the address leads to Home. [Details](challenges/README.md) |
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md). [Details](code-of-conduct/README.md) |
+| Any broken link | [`not-found.tsx`](not-found.tsx) | "Page not found", with buttons to Meetup and home |
 | `/robots.txt` | [`robots.ts`](robots.ts) | Allows all crawlers and points to the sitemap |
 | `/sitemap.xml` | [`sitemap.ts`](sitemap.ts) | The five finished pages. Challenges stays out while it is hidden |
-
-Any other URL shows Next.js's built-in "page not found".
 
 All pages are static. `/` and `/events` set `revalidate = 86400`, so they refresh from Meetup at most once a day.
 
@@ -68,7 +67,7 @@ All pages are static. `/` and `/events` set `revalidate = 86400`, so they refres
 
 ## 🎯 Adding a page
 
-1. Create `app/<name>/page.tsx` and export `metadata` with a title.
+1. Create `app/<name>/page.tsx` and export `metadata = pageMeta(path, title, description)` from [`lib/seo.ts`](../lib/seo.ts). It adds the canonical address and the link preview.
 2. For a simple page, start with [`PageIntro`](../components/PageIntro.tsx). Add `soon` while it is a placeholder.
 3. If it belongs in the header, add it to `site.nav` in [`lib/site.ts`](../lib/site.ts).
 4. When it is finished, add it to [`sitemap.ts`](sitemap.ts).
@@ -80,7 +79,7 @@ All pages are static. `/` and `/events` set `revalidate = 86400`, so they refres
 
 - **Colours:** light is cream, charcoal and orange. Dark is the original logo's navy, violet and white. How to write both is in [`styles/`](styles/README.md).
 - **Rhythm on the home page (light theme):** cream hero, dark KPI strip, cream events, dark circuit board, cream testimonials, dark footer.
-- **Motion:** calm, with no spinning or bouncing. The leader photo on About pops out of its card on purpose. Everything stays still under `prefers-reduced-motion`.
+- **Motion:** calm, with no spinning or bouncing. The team photos on About pop out of their frames on purpose. Everything stays still under `prefers-reduced-motion`.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -88,13 +87,13 @@ All pages are static. `/` and `/events` set `revalidate = 86400`, so they refres
 
 - Home, About, Events, Contact and Code of Conduct, in light and dark.
 - A placeholder for Challenges, hidden for now.
-- `robots.txt` and `sitemap.xml`.
+- `robots.txt`, `sitemap.xml`, link previews, structured data and our own "page not found".
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
 ## 🔜 What's next
 
-- Own 404 page, privacy page and a social preview (Open Graph) image.
+- Privacy page.
 - The real Challenges page and event detail pages.
 - Login and the member area.
 

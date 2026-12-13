@@ -18,7 +18,7 @@ a.soc:hover, a.soc:focus-visible { color: #fff; border-color: transparent; trans
 a.soc:hover::before, a.soc:focus-visible::before { opacity: 1; }
 a.soc:hover .soc-ic, a.soc:focus-visible .soc-ic { color: #fff; }
 .soc.is-soon { cursor: default; opacity: .75; }
-.soc.is-soon small { margin-left: 2px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--color-orange-700); background: #FFE7CF; }
+.soc.is-soon small { margin-left: 2px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #8A3208; background: #FFE7CF; }
 :where([data-theme="dark"]) .soc.is-soon small { color: var(--color-orange-300); background: #1B2D55; }
 
 /* Footer (components/SiteFooter.tsx): one row, logo | centred line | Code of Conduct + icons */
@@ -35,7 +35,7 @@ a.soc:hover .soc-ic, a.soc:focus-visible .soc-ic { color: #fff; }
 .ft-line a:hover { color: #fff; }
 .ft-line span { display: block; }
 .ft-end { justify-self: end; display: flex; align-items: center; gap: 20px; }
-.ft-coc { font-size: 14.5px; font-weight: 600; color: #EDE4DA; white-space: nowrap; }
+.ft-coc { padding: 6px 0; font-size: 14.5px; font-weight: 600; color: #EDE4DA; white-space: nowrap; }
 :where([data-theme="dark"]) .ft-coc { color: #CBD4E8; }
 .ft-coc:hover { color: #FFB066; }
 :where([data-theme="dark"]) .ft-coc:hover { color: #CB8CFF; }

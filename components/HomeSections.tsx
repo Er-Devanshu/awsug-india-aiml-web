@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import eventPhoto from "@/public/images/event-speaker.jpg";
-import { testimonials, site, type Testimonial } from "@/lib/site";
+import { testimonials, site } from "@/lib/site";
 import { fetchMeetupEvents, upcoming, type MeetupEvent } from "@/lib/meetup";
 import { when } from "@/lib/when";
 import { DaysUntil } from "./DaysUntil";
 import { Icon } from "./Icon";
-import { MoreStories } from "./MoreStories";
 import { Reveal } from "./Reveal";
+import { Voices } from "./Voices";
 
 function DateTile({ p, big = false }: { p: ReturnType<typeof when>; big?: boolean }) {
   return (
@@ -122,38 +122,15 @@ export async function UpcomingEvents() {
   );
 }
 
-/* Testimonials: cream bento grid. Sample quotes until real ones are collected with consent. */
-const VARIANT = ["t-featured", "t-light", "t-light", "t-light", "t-orange"] as const;
-
-function TestimonialCard({ t, variant }: { t: Testimonial; variant: (typeof VARIANT)[number] }) {
-  return (
-    <figure className={`t-card ${variant}`}>
-      {variant === "t-featured" && <span className="t-mark" aria-hidden="true">“</span>}
-      <blockquote className="t-quote">{t.quote}</blockquote>
-      <figcaption className="t-author">
-        <span className="t-avatar" aria-hidden="true">{t.initials}</span>
-        <span className="min-w-0">
-          <b className="t-name">{t.name}</b>
-          <span className="t-role">{t.role} · {t.city}</span>
-        </span>
-        <span className="t-tag">{t.tag}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
+/* Testimonials: cards that turn by themselves. Sample quotes until real ones are collected with consent. */
 export function Testimonials() {
   return (
     <section aria-labelledby="t-title" className="home-sec t-sec">
       <div className="wrap">
         <SectionHead id="t-title" title="In their words" icon="heart" />
-        <MoreStories>
-          {testimonials.slice(0, 5).map((t, i) => (
-            <Reveal key={t.name} delay={i * 90} className={`t-cell t-cell-${i}`}>
-              <TestimonialCard t={t} variant={VARIANT[i]} />
-            </Reveal>
-          ))}
-        </MoreStories>
+        <Reveal>
+          <Voices items={testimonials} />
+        </Reveal>
       </div>
     </section>
   );

@@ -64,8 +64,8 @@ In the tables below:
 | [`StatsBar.tsx`](StatsBar.tsx) | server | KPI strip with four tiles: Builders, Community rating, Sessions and Seats claimed. Details below |
 | [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes), and `SectionHead`, the shared section heading |
 | [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": the six focus areas as an AI system on a circuit board. Hover, focus or tap lights a chip's traces |
-| [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board. Runs only while on screen |
-| [`MoreStories.tsx`](MoreStories.tsx) | client | The testimonials grid. Phones get a "More stories" button. All cards stay in the HTML |
+| [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board, with nodes that blink like status lights. Runs only while on screen |
+| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen. The front card has a glowing edge with two lights running round it. Behind each quote a low sun rises over Indian landmarks (`skyline-mask.svg`) |
 
 <details>
 <summary><b>KPI strip: where each number comes from</b></summary>
@@ -90,6 +90,7 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | [`NextUpCard.tsx`](NextUpCard.tsx) | server | Poster-style paper card for the next event, or the latest held one. Shows the speaker when the description has a "Speaker:" line |
 | [`Countdown.tsx`](Countdown.tsx) | client | Days, hours, minutes and seconds to the event, then "Happening now" |
 | [`EventsBrowser.tsx`](EventsBrowser.tsx) | client | Upcoming, Past and All tabs, search, Format filter and the card grid |
+| [`AddToCalendar.tsx`](AddToCalendar.tsx) | client | Button on upcoming events. Downloads the event as an .ics file, made in the browser by [`lib/calendar.ts`](../lib/calendar.ts) |
 | [`EventCover.tsx`](EventCover.tsx) | shared | The 16:9 banner, or a branded cover with the logo mark and date |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
@@ -149,7 +150,7 @@ Don't edit these by hand.
 - **Data comes from [`lib/`](../lib/README.md).** Never type numbers, links or people's names into a component.
 - **No invented facts.** The KPIs and events are real. The testimonials are samples and keep their "Sample Member" names until real quotes arrive, with permission.
 - **No small labels above section titles.** The big title carries each section (Product Owner, 9 Dec 2026).
-- **Calm motion.** Fades, slides and count-ups, with no spinning or bouncing. The header lamp swings on its cord and the leader photo on About pops out of its card, both on purpose. Everything respects `prefers-reduced-motion`.
+- **Calm motion.** Fades, slides and count-ups, with no spinning or bouncing. The header lamp swings on its cord and the team photos on About pop out of their frames, both on purpose. Everything respects `prefers-reduced-motion`.
 - **Accessibility.** Decorative SVGs get `aria-hidden`, meaningful photos get real alt text, and buttons that open something use `aria-expanded`.
 - **Icons.** Line icons go in `Icon.tsx`, company logos in `BrandIcon.tsx`.
 

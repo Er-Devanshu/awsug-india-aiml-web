@@ -3,6 +3,7 @@ import type { EventItem } from "@/lib/events";
 import { when } from "@/lib/when";
 import { Icon } from "./Icon";
 import { Countdown } from "./Countdown";
+import { AddToCalendar } from "./AddToCalendar";
 
 /* Handwriting for the paper notes, in the style of the group's event posters. */
 const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-hand" });
@@ -26,12 +27,13 @@ function Title({ text }: { text: string }) {
  * The card beside the page title on /events: a paper panel styled like the group's
  * posters (handwritten note, brush underline, taped countdown cards). Shows the next event, or the latest held
  * one ("Latest" + "View on Meetup") when nothing is scheduled.
+ * The Meetup link is stretched over the whole card (CSS), so "Add to calendar" can be a button of its own on top.
  */
 export function NextUpCard({ e, isNext, speaker }: { e: EventItem; isNext: boolean; speaker?: string }) {
   const w = when(e.startsAt);
   const day = ordinal(Number(w.dnum));
   return (
-    <a className={`evp-next ${hand.variable}`} href={e.url} target="_blank" rel="noopener">
+    <div className={`evp-next ${hand.variable}`}>
       <div className="evp-next-body">
         <div className="evp-next-notes">
           <span className="evp-note">
@@ -48,11 +50,14 @@ export function NextUpCard({ e, isNext, speaker }: { e: EventItem; isNext: boole
         </div>
         {e.summary && <p className="evp-next-text">{e.summary}</p>}
         {isNext && <Countdown iso={e.startsAt} />}
-        <span className="evp-btn evp-btn-hand">
-          {isNext ? "RSVP on Meetup" : "View on Meetup"}
-          <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 11c8-3 18-4 31-1M27 4c3 2 5 4 7 6-3 1-5 3-7 6" /></svg>
-        </span>
+        <div className="evp-next-actions">
+          <a className="evp-btn evp-btn-hand" href={e.url} target="_blank" rel="noopener">
+            <span>{isNext ? "RSVP on Meetup" : "View on Meetup"}<span className="sr-only">: {e.title}</span></span>
+            <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 11c8-3 18-4 31-1M27 4c3 2 5 4 7 6-3 1-5 3-7 6" /></svg>
+          </a>
+          {isNext && !e.cancelled && <AddToCalendar e={e} />}
+        </div>
       </div>
-    </a>
+    </div>
   );
 }

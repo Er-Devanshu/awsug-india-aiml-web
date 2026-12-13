@@ -1,14 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Code of Conduct · AWS User Group India AI/ML",
-  description: "The rules for AWS User Group India AI/ML events, chats and social channels, and how to report a problem.",
-};
+export const metadata = pageMeta("/code-of-conduct", "Code of Conduct · AWS User Group India AI/ML",
+  "The rules for AWS User Group India AI/ML events, chats and social channels, and how to report a problem.");
 
 type Block = { kind: "p"; text: string } | { kind: "ul"; items: string[] };
 type Section = { id: string; title: string; blocks: Block[] };

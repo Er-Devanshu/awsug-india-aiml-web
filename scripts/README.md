@@ -44,6 +44,7 @@ Run them from the project folder.
 | [`india-outline.mjs`](india-outline.mjs) | `node scripts/india-outline.mjs <file>` | [`components/india-outline.ts`](../components/india-outline.ts) | `ne_10m_admin_0_countries_ind.geojson` |
 | [`world-dots.mjs`](world-dots.mjs) | `node scripts/world-dots.mjs <file>` | [`components/world-dots.ts`](../components/world-dots.ts) | `ne_110m_land.geojson` |
 | [`skyline/build.mjs`](skyline/build.mjs) | `node scripts/skyline/build.mjs` | [`components/skyline-data.ts`](../components/skyline-data.ts) | The traces in [`skyline/`](skyline/README.md) |
+| [`skyline/silhouette.mjs`](skyline/silhouette.mjs) | `node scripts/skyline/silhouette.mjs` | [`public/images/skyline-mask.svg`](../public/images/skyline-mask.svg) | `components/skyline-data.ts`, so run it after `build.mjs` |
 
 > [!IMPORTANT]
 > Each script replaces its output file. Don't edit those files by hand.

@@ -43,7 +43,7 @@
 | 1 | [`base.css`](base.css) | Colour tokens for both themes, page basics, focus ring, skip link, base button, header links, page container | `.btn`, `.nav-link`, `.wrap`, `.skip` |
 | 2 | [`hero.css`](hero.css) | Home hero, its two buttons, arrow links, the fade-in on scroll, the site-wide reduced-motion rule | `.hero-*`, `.btn-hero`, `.btn-outline-light`, `.link-arrow`, `.reveal` |
 | 3 | [`logo.css`](logo.css) | Logo animation: draw in once, or a calm loop | `.logo-anim`, `.logo-loop`, `.lg-*` |
-| 4 | [`home.css`](home.css) | KPI strip, section headings, home events, testimonials, small-size logo, simple inner pages | `.kpi-band`, `.kb-*`, `.sec-*`, `.ev-*`, `.dtile`, `.t-*`, `.logo-bold`, `.logo-on-dark`, `.page-*`, `.btn-ghost` |
+| 4 | [`home.css`](home.css) | KPI strip, section headings, home events, testimonials, small-size logo, simple inner pages | `.kpi-band`, `.kb-*`, `.sec-*`, `.ev-*`, `.dtile`, `.t-sec`, `.vo-*`, `.logo-bold`, `.logo-on-dark`, `.page-*`, `.btn-ghost` |
 | 5 | [`about.css`](about.css) | About page, India map, the small looping icon animations | `.av-*`, `.im-*`, `.ic-*` |
 | 6 | [`focus.css`](focus.css) | "What we build with" circuit board | `.fx-*` |
 | 7 | [`events.css`](events.css) | Events page | `.evp-*` |

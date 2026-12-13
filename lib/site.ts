@@ -28,44 +28,60 @@ export const site = {
   community: { members: 3110, rating: 4.6, ratings: 83 },
 } as const;
 
-/* Only real people: the two Community Leaders of AWS User Group India AI/ML (Devanshu, 11 Dec 2026). Other roles are open slots, never made-up names. */
-/* `photo`: cut out on a transparent background (public/images/), so the colour behind it follows the theme. Without one, the card shows the initials. */
-type Leader = { name: string; initials: string; role: string; bio: string; photo?: string };
+/* Only real people: two Community Leaders and three organisers (Devanshu, 13 Dec 2026). Other roles are open slots, never made-up names. */
+/* `photo`: cut out on a transparent background (public/images/), so the colour behind it follows the theme. Without one, the frame shows the initials. */
+/* `focus`: what each person looks after. `icon` is a name from Icon.tsx, or from BrandIcon.tsx when `brand` is set. */
+type Leader = { name: string; initials: string; role: string; photo?: string; focus: { label: string; icon: string; brand?: boolean }[] };
 export const leaders: Leader[] = [
   {
     name: "Devanshu Tayal", initials: "DT", role: "Community Leader",
-    bio: "Leads the technical side of the community.",
+    focus: [{ label: "Technical side", icon: "code" }],
     photo: "/images/leader-devanshu.webp",
   },
   {
     name: "Priyanka Khatri", initials: "PK", role: "Community Leader",
-    bio: "Leads the operations side of the community.",
+    focus: [{ label: "Operations side", icon: "calendar" }],
+  },
+  {
+    name: "Harsh Khatri", initials: "HK", role: "Assistant Organiser",
+    focus: [{ label: "Backend operations", icon: "layers" }, { label: "Social media", icon: "globe" }],
+  },
+  {
+    name: "Shyamal Joshi", initials: "SJ", role: "Event Organiser",
+    focus: [{ label: "Fun games", icon: "game" }, { label: "Instagram", icon: "instagram", brand: true }],
+    photo: "/images/leader-shyamal.webp",
+  },
+  {
+    name: "Hitesh Solanki", initials: "HS", role: "Event Organiser",
+    focus: [{ label: "LinkedIn marketing", icon: "linkedin", brand: true }, { label: "Virtual events", icon: "laptop" }],
+    photo: "/images/leader-hitesh.webp",
   },
 ];
 
-export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string };
+/** `tag` and its `icon` (a name from Icon.tsx) show at the top of the card. */
+export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string; icon: string };
 
 // SAMPLE testimonials. Real quotes are added only with members' permission.
 export const testimonials: Testimonial[] = [
   {
     quote: "I gave my first ever talk here. The questions from the community taught me more than the prep did, and three people messaged me afterwards to pair on the demo.",
-    name: "Sample Member A", initials: "SA", role: "ML engineer", city: "Bengaluru", tag: "First-time speaker",
+    name: "Sample Member A", initials: "SA", role: "ML engineer", city: "Bengaluru", tag: "First-time speaker", icon: "mic",
   },
   {
     quote: "The Bedrock workshop finally made RAG click for me. I shipped a small internal tool the week after.",
-    name: "Sample Member B", initials: "SB", role: "Backend developer", city: "Pune", tag: "Attended 6 sessions",
+    name: "Sample Member B", initials: "SB", role: "Backend developer", city: "Pune", tag: "Attended 6 sessions", icon: "ticket",
   },
   {
     quote: "Friendly, practical and zero gatekeeping. Ask a beginner question and someone walks you through it.",
-    name: "Sample Member C", initials: "SC", role: "Data science student", city: "Kochi", tag: "New member",
+    name: "Sample Member C", initials: "SC", role: "Data science student", city: "Kochi", tag: "New member", icon: "spark",
   },
   {
     quote: "Mentoring at the SageMaker workshop was the most fun I have had teaching. Everyone left with a working endpoint.",
-    name: "Sample Member D", initials: "SD", role: "Solutions architect", city: "Hyderabad", tag: "Workshop mentor",
+    name: "Sample Member D", initials: "SD", role: "Solutions architect", city: "Hyderabad", tag: "Workshop mentor", icon: "handshake",
   },
   {
     quote: "I came for the MLOps talks and stayed for the people. Half my network in Indian AI/ML started at these meetups.",
-    name: "Sample Member E", initials: "SE", role: "MLOps lead", city: "Chennai", tag: "Regular since day one",
+    name: "Sample Member E", initials: "SE", role: "MLOps lead", city: "Chennai", tag: "Regular since day one", icon: "heart",
   },
 ];
 

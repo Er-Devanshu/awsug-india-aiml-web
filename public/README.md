@@ -47,7 +47,7 @@
 | Images | How they load |
 |---|---|
 | Home and Events photos | **Imported** in the code (`import heroPhoto from "@/public/images/…"`). Next.js resizes them and picks a modern format |
-| Contact skylines | Imported too, but served as they are (`unoptimized`) |
+| Contact skylines | Imported too, at quality 90 so the sky stays smooth |
 | Event covers | Linked by path (`/images/events/<file>`) from `lib/event-images.ts`. Next.js resizes them |
 
 > [!NOTE]

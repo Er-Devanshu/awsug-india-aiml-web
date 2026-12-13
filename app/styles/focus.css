@@ -17,15 +17,23 @@
 .fx-bg-pulses path { stroke: #FF9A3D; stroke-width: 2.2; stroke-dasharray: 26 974; stroke-dashoffset: 1000; opacity: .55; filter: drop-shadow(0 0 3px #F27A1A); }
 :where([data-theme="dark"]) .fx-bg-pulses path { stroke: #BC6BFC; stroke-width: 2.2; stroke-dasharray: 26 974; stroke-dashoffset: 1000; filter: drop-shadow(0 0 3px #A25AF5); }
 .fx-live .fx-bg-pulses path { animation: fxPulse var(--s, 5s) linear calc(var(--k) * -1.3s) infinite; }
-.fx-live .fx-glow { animation: fxVia 4.5s ease-in-out calc(var(--k) * -.9s) infinite; }
-:where([data-theme="dark"]) .fx-live .fx-glow { animation-name: fxVia-dark; }
+/* Nodes blink twice, then rest. Only opacity moves, and never faster than about once a second. */
+.fx-leds g { opacity: 0; }
+.fx-leds circle { fill: #FFC188; }
+:where([data-theme="dark"]) .fx-leds circle { fill: #CDB2FF; }
+.fx-leds .fx-halo { opacity: .22; }
+.fx-live .fx-leds g { animation: fxLed var(--s) ease-in-out var(--w) infinite; }
+@keyframes fxLed { 0%, 60%, 100% { opacity: 0; } 14% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: .9; } }
+/* The small squares beside the services blink too, each in its own time */
+.fx-bg.fx-live ~ * .fx-svc li:not(.fx-more)::before { animation: fxBit 3.8s ease-in-out calc(var(--i) * -1.1s - var(--b, 0s)) infinite; }
+.fx-svc li:nth-child(2) { --b: 1.5s; }
+.fx-svc li:nth-child(3) { --b: 2.6s; }
+@keyframes fxBit { 0%, 55%, 100% { opacity: 1; } 75% { opacity: .2; } }
 @keyframes fxPulse { to { stroke-dashoffset: 0; } }
-@keyframes fxVia { 0%, 70%, 100% { fill: #15110E; stroke: rgba(242,122,26,.22); } 82% { fill: rgba(255,154,61,.55); stroke: #FFB066; } }
-@keyframes fxVia-dark { 0%, 70%, 100% { fill: #0A1429; stroke: rgba(162,90,245,.22); } 82% { fill: rgba(188,107,252,.55); stroke: #CB8CFF; } }
 
 /* top and bottom rails: label · text, services right beside them */
-.fx-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: 14px; background: rgba(242,122,26,.07); border: 1px solid rgba(242,122,26,.3); }
-:where([data-theme="dark"]) .fx-rail { background: rgba(162,90,245,.07); border: 1px solid rgba(162,90,245,.3); }
+.fx-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(rgba(242,122,26,.07) 0 0), #15110E; border: 1px solid rgba(242,122,26,.3); }
+:where([data-theme="dark"]) .fx-rail { background: linear-gradient(rgba(162,90,245,.07) 0 0), #0A1429; border: 1px solid rgba(162,90,245,.3); }
 .fx-rail p { margin: 0; font-size: 15px; color: #FFFDF9; }
 :where([data-theme="dark"]) .fx-rail p { color: #F5F5F7; }
 .fx-dot { color: #F2994A; font-weight: 800; }
@@ -54,8 +62,8 @@
 .fx-tags .fx-more { background: none !important; border-style: dashed !important; }
 .fx-link-next .fx-trace { background: repeating-linear-gradient(90deg, rgba(242,122,26,.7) 0 6px, transparent 6px 11px); box-shadow: none; }
 :where([data-theme="dark"]) .fx-link-next .fx-trace { background: repeating-linear-gradient(90deg, rgba(162,90,245,.7) 0 6px, transparent 6px 11px); }
-.fx-next { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 18px; border-radius: 12px; border: 1.5px dashed rgba(242,122,26,.6); background: rgba(242,122,26,.04); }
-:where([data-theme="dark"]) .fx-next { border: 1.5px dashed rgba(162,90,245,.6); background: rgba(162,90,245,.04); }
+.fx-next { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 18px; border-radius: 12px; border: 1.5px dashed rgba(242,122,26,.6); background: linear-gradient(rgba(242,122,26,.04) 0 0), #15110E; }
+:where([data-theme="dark"]) .fx-next { border: 1.5px dashed rgba(162,90,245,.6); background: linear-gradient(rgba(162,90,245,.04) 0 0), #0A1429; }
 .fx-next-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #FFB066; border: 1.5px dashed rgba(242,122,26,.7); }
 :where([data-theme="dark"]) .fx-next-ic { color: #CB8CFF; border: 1.5px dashed rgba(162,90,245,.7); }
 .fx-next-ic .fx-ic-svg { width: 22px; height: 22px; }
@@ -157,7 +165,8 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal .fx-bg, .reveal .fx-guard, .reveal .fx-chip, .reveal .fx-next, .reveal .fx-ops, .reveal .fx-loop { opacity: 1 !important; transform: none !important; animation: none !important; }
   .fx-bg-pulses { display: none; }
-  .fx-live .fx-glow { animation: none; }
+  .fx-live .fx-leds g { opacity: .5; animation: none; }
+  .fx-svc li::before { animation: none !important; }
   .reveal .fx-trace { transform: none !important; animation: none !important; }
   .fx-pk { display: none; }
 }

@@ -136,8 +136,9 @@ flowchart LR
 - [ ] Put the site on Cloudflare Workers and set its public address
 - [ ] Run the type check, tests and build automatically on every change
 - [ ] Add the group's contact email (the Email button shows "soon" until then)
-- [ ] Add a preview image for links shared on LinkedIn, WhatsApp and Instagram
-- [ ] Add our own "page not found" page and a privacy page
+- [x] Add a preview image for links shared on LinkedIn, WhatsApp and Instagram
+- [x] Add our own "page not found" page
+- [ ] Add a privacy page
 - [ ] Add security headers and a Content Security Policy
 - [ ] Check the site in Safari, Firefox and on real phones, and add browser tests
 - [ ] Replace the sample testimonials with real ones, with permission

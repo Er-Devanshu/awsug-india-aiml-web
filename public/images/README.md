@@ -34,6 +34,10 @@
 | `contact-skyline.webp` | Contact background, light theme | 3340×1884 · 616 KB | Supplied by the team |
 | `contact-skyline-night.webp` | Contact background, dark theme | 3340×1884 · 559 KB | Recolour of the day version |
 | `leader-devanshu.webp` | About, Community Leader card, both themes | 1200×900 · 91 KB | Supplied by the person shown |
+| `leader-shyamal.webp` | About, Event Organiser card, both themes | 1200×900 · 63 KB | Supplied by Devanshu |
+| `skyline-mask.svg` | Landmarks behind the testimonials, coloured by the theme ([`Voices.tsx`](../../components/Voices.tsx)) | 1454×200 · 50 KB | Made by [`silhouette.mjs`](../../scripts/skyline/silhouette.mjs) |
+| `share.png` | Preview when a link to the site is shared ([`lib/seo.ts`](../../lib/seo.ts)) | 1200×630 · 108 KB | The group's logo kit |
+| `leader-hitesh.webp` | About, Event Organiser card, both themes | 1200×900 · 44 KB | Supplied by Devanshu |
 | [`events/`](events/README.md) | Events, past event cards | 600 px wide | The group's Meetup event banners |
 
 > [!IMPORTANT]
