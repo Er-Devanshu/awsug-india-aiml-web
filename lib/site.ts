@@ -28,7 +28,7 @@ export const site = {
   community: { members: 3110, rating: 4.6, ratings: 83 },
 } as const;
 
-/* Only real people: two Community Leaders and three organisers (Devanshu, 13 Dec 2026). Other roles are open slots, never made-up names. */
+/* Only real people: two Community Leaders, the Lead Organiser and two Event Organisers (Devanshu, 14 Dec 2026). Other roles are open slots, never made-up names. */
 /* `photo`: cut out on a transparent background (public/images/), so the colour behind it follows the theme. Without one, the frame shows the initials. */
 /* `focus`: what each person looks after. `icon` is a name from Icon.tsx, or from BrandIcon.tsx when `brand` is set. */
 type Leader = { name: string; initials: string; role: string; photo?: string; focus: { label: string; icon: string; brand?: boolean }[] };
@@ -43,8 +43,9 @@ export const leaders: Leader[] = [
     focus: [{ label: "Operations side", icon: "calendar" }],
   },
   {
-    name: "Harsh Khatri", initials: "HK", role: "Assistant Organiser",
-    focus: [{ label: "Backend operations", icon: "layers" }, { label: "Social media", icon: "globe" }],
+    name: "Harsh Khatri", initials: "HK", role: "Lead Organiser",
+    focus: [{ label: "Backend operations", icon: "layers" }, { label: "All social media", icon: "globe" }],
+    photo: "/images/organiser-harsh.webp",
   },
   {
     name: "Shyamal Joshi", initials: "SJ", role: "Event Organiser",
@@ -58,30 +59,30 @@ export const leaders: Leader[] = [
   },
 ];
 
-/** `tag` and its `icon` (a name from Icon.tsx) show at the top of the card. */
-export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string; icon: string };
+/** `tag` shows at the top of the card, with a star. */
+export type Testimonial = { quote: string; name: string; initials: string; role: string; city: string; tag: string };
 
 // SAMPLE testimonials. Real quotes are added only with members' permission.
 export const testimonials: Testimonial[] = [
   {
     quote: "I gave my first ever talk here. The questions from the community taught me more than the prep did, and three people messaged me afterwards to pair on the demo.",
-    name: "Sample Member A", initials: "SA", role: "ML engineer", city: "Bengaluru", tag: "First-time speaker", icon: "mic",
+    name: "Sample Member A", initials: "SA", role: "ML engineer", city: "Bengaluru", tag: "First-time speaker",
   },
   {
     quote: "The Bedrock workshop finally made RAG click for me. I shipped a small internal tool the week after.",
-    name: "Sample Member B", initials: "SB", role: "Backend developer", city: "Pune", tag: "Attended 6 sessions", icon: "ticket",
+    name: "Sample Member B", initials: "SB", role: "Backend developer", city: "Pune", tag: "Attended 6 sessions",
   },
   {
     quote: "Friendly, practical and zero gatekeeping. Ask a beginner question and someone walks you through it.",
-    name: "Sample Member C", initials: "SC", role: "Data science student", city: "Kochi", tag: "New member", icon: "spark",
+    name: "Sample Member C", initials: "SC", role: "Data science student", city: "Kochi", tag: "New member",
   },
   {
     quote: "Mentoring at the SageMaker workshop was the most fun I have had teaching. Everyone left with a working endpoint.",
-    name: "Sample Member D", initials: "SD", role: "Solutions architect", city: "Hyderabad", tag: "Workshop mentor", icon: "handshake",
+    name: "Sample Member D", initials: "SD", role: "Solutions architect", city: "Hyderabad", tag: "Workshop mentor",
   },
   {
     quote: "I came for the MLOps talks and stayed for the people. Half my network in Indian AI/ML started at these meetups.",
-    name: "Sample Member E", initials: "SE", role: "MLOps lead", city: "Chennai", tag: "Regular since day one", icon: "heart",
+    name: "Sample Member E", initials: "SE", role: "MLOps lead", city: "Chennai", tag: "Regular since day one",
   },
 ];
 
@@ -95,11 +96,11 @@ export const focus: { pipeline: FocusArea[]; guard: FocusArea; loop: FocusArea }
   pipeline: [
     { icon: "chart", title: "Data & Analytics", text: "Collect, clean and explore the data ML runs on.", services: ["Amazon S3", "AWS Glue", "Amazon Athena"] },
     { icon: "brain", title: "Machine Learning", text: "Train, tune and evaluate models.", services: ["Amazon SageMaker", "SageMaker JumpStart", "SageMaker Canvas"] },
-    { icon: "spark", title: "AI & GenAI", text: "Foundation models and RAG over your own data.", services: ["Amazon Bedrock", "Bedrock Knowledge Bases", "Amazon Q"] },
+    { icon: "spark", title: "AI & GenAI", text: "Use ready-made AI models and let them answer from your own data (RAG).", services: ["Amazon Bedrock", "Bedrock Knowledge Bases", "Amazon Q"] },
     { icon: "bot", title: "Agents & Automation", text: "Agents that call tools and run workflows.", services: ["Amazon Bedrock Agents", "AWS Step Functions", "AWS Lambda"] },
   ],
   /** The frame around the board. */
   guard: { icon: "shield", title: "Responsible AI", text: "AI that is useful, safe and fair, at every step", services: ["Amazon Bedrock Guardrails", "SageMaker Clarify"] },
   /** The loop under the pipeline. */
-  loop: { icon: "cloud", title: "Cloud & MLOps", text: "Deploy, monitor and retrain, reliably and cost-aware", services: ["SageMaker Pipelines", "SageMaker Model Monitor", "Amazon CloudWatch"] },
+  loop: { icon: "cloud", title: "Cloud & MLOps", text: "Deploy, monitor and retrain models, with costs under control", services: ["SageMaker Pipelines", "SageMaker Model Monitor", "Amazon CloudWatch"] },
 };

@@ -24,7 +24,7 @@ const ORG_ID = `${site.url}/#organization`;
 export const siteSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url, logo: `${site.url}/apple-icon.png`, sameAs: site.socials.map((s) => s.href) },
+    { "@type": "Organization", "@id": ORG_ID, name: site.name, alternateName: "AWS User Group India AI ML", description: "A community-run group for AI and machine learning on AWS, open to builders and learners across India.", areaServed: { "@type": "Country", name: "India" }, url: site.url, logo: `${site.url}/apple-icon.png`, sameAs: site.socials.map((s) => s.href) },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: "en-IN", publisher: { "@id": ORG_ID } },
   ],
 };

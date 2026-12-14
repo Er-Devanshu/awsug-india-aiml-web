@@ -3,14 +3,13 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
-import { HEX } from "@/lib/hex";
 import { BrandIcon } from "@/components/BrandIcon";
 import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/about", "About · AWS User Group India AI/ML",
-  "AWS User Group India AI/ML is a community-run group for AI and machine learning on AWS, open to builders and learners across India.");
+export const metadata = pageMeta("/about", "About AWS User Group India AI/ML: mission, goals and team",
+  "Meet the people behind AWS User Group India AI/ML, a community-run group for AI, ML, GenAI and data on AWS. See our mission, goals and how we differ.");
 
 /* Mission, vision and goals: approved by Devanshu on 9 Dec 2026 (9 Dec 2026, 07:57). */
 const MISSION = "To build India's most active AI/ML community on AWS, where builders learn together, share openly and grow through each other.";
@@ -30,7 +29,7 @@ const COMPARE = [
   { icon: "code", label: "Content format", us: "Hands-on demos and real use cases", them: "Talks across many AWS services" },
   { icon: "users", label: "Community profile", us: "Builders, data scientists, ML engineers and students", them: "AWS developers of every kind" },
   { icon: "layers", label: "Approach", us: "Practitioner-led, with members teaching members", them: "Varies from group to group" },
-  { icon: "laptop", label: "Home on the web", us: "Our own site, with a learning hub and challenges on the way", them: "Usually a Meetup page" },
+  { icon: "laptop", label: "Home on the web", us: "Our own site, with every event in one place", them: "Usually a Meetup page" },
 ];
 
 const PRESENCE = [
@@ -42,6 +41,9 @@ const PRESENCE = [
 
 /** Rising dots in the last banner: position (%), size (px), duration (s) and start (s, negative so some are already on their way). */
 const DOTS = [[4, 3, 11, -2], [11, 2, 8, -5], [19, 4, 13, -9], [27, 2, 9, -1], [36, 3, 12, -7], [44, 2, 10, -4], [52, 3, 9, -6], [59, 4, 14, -11], [66, 2, 8, -3], [72, 3, 11, -8], [79, 5, 13, -5], [85, 2, 9, -2], [91, 4, 12, -10], [96, 3, 10, -6]];
+
+/** The logo's hexagon with rounded corners, in a 200 × 230 box. Frames the organisers. */
+const HEX = "M82.7 10Q100 0 117.3 10L182.7 47.5Q200 57.5 200 77.5L200 152.5Q200 172.5 182.7 182.5L117.3 220Q100 230 82.7 220L17.3 182.5Q0 172.5 0 152.5L0 77.5Q0 57.5 17.3 47.5Z";
 
 /** Slanted frame with rounded corners for the two leaders, in a 250 × 230 box. */
 const SLANT = "M66 24.8Q74 0 100 0L224 0Q250 0 242 24.8L184 205.2Q176 230 150 230L26 230Q0 230 8 205.2Z";
@@ -80,8 +82,8 @@ export default function AboutPage() {
           <Reveal className="av-head-copy">
             <h1 className="av-h1">AWS User Group <span>India – AI/ML</span></h1>
             <p className="av-lede">
-              A community-run group for AI and machine learning on AWS. Builders, learners and practitioners from across
-              India meet here to learn from each other and share what they build.
+              AWS User Group India AI/ML is a free, community-run group for AI and machine learning on AWS. Builders, learners
+              and practitioners from across India meet here, mostly online, to learn from each other and share what they build.
             </p>
           </Reveal>
           <Reveal className="av-head-art" delay={120}><AboutSkyline /></Reveal>
@@ -139,14 +141,14 @@ export default function AboutPage() {
           <Reveal className="av-table" delay={120}>
             <div className="av-row av-row-head" aria-hidden="true">
               <span />
-              <span className="av-us">AWS UG India – AI/ML</span>
+              <span className="av-us">Our group</span>
               <span className="av-them">Other AWS User Groups</span>
             </div>
             <dl className="av-rows">
               {COMPARE.map((r, i) => (
                 <div key={r.label} className="av-row" style={{ "--i": i } as React.CSSProperties}>
                   <dt><Icon name={r.icon} className="av-row-ic" />{r.label}</dt>
-                  <dd className="av-us"><small>AWS UG India – AI/ML: </small>{r.us}</dd>
+                  <dd className="av-us"><small>Our group: </small>{r.us}</dd>
                   <dd className="av-them"><small>Other AWS User Groups: </small>{r.them}</dd>
                 </div>
               ))}
@@ -160,7 +162,7 @@ export default function AboutPage() {
         <div className="wrap av-pres">
           <Reveal className="av-pres-copy">
             <h2 id="av-presence" className="av-h2">A growing community <em>across India</em></h2>
-            <p className="av-body">Members join from all over the country. No single city is home: the community is wherever its builders are.</p>
+            <p className="av-body">Most sessions are online, so you can join from any city in India.</p>
           </Reveal>
           <Reveal className="av-map" delay={100}>
             <IndiaMap />
@@ -216,7 +218,7 @@ export default function AboutPage() {
             <AnimatedLogo mark className="logo-loop logo-bold logo-on-dark av-network-logo" />
             <div className="min-w-0">
               <h2 id="av-network" className="av-network-title">Part of the global AWS User Group community</h2>
-              <p>We&apos;re one of hundreds of community-run AWS User Groups around the world in the {site.network.name} on Meetup.</p>
+              <p>We&apos;re part of the {site.network.name} on Meetup, a network of community-run AWS User Groups around the world.</p>
             </div>
             <a className="btn btn-hero" href={site.network.url} target="_blank" rel="noopener">See the network <Icon name="arrow" className="arrow size-[18px]" /></a>
           </Reveal>

@@ -12,8 +12,8 @@ import { faqSchema, jsonLd, pageMeta } from "@/lib/seo";
 /** The chat card over the image: what people most often write to us about, then our nudge to the buttons. */
 const ASKS = ["Want to give a talk?", "Got a venue for a meetup?", "An idea for the site?"];
 
-export const metadata = pageMeta("/contact", "Contact · AWS User Group India AI/ML",
-  "Reach AWS User Group India AI/ML on Meetup, Instagram or LinkedIn about speaking, hosting a session, partnering or anything on this site.");
+export const metadata = pageMeta("/contact", "Contact and FAQ: join or speak · AWS User Group India AI/ML",
+  "How to join AWS User Group India AI/ML, give a talk, host a session or partner with us, plus answers on cost, online sessions and experience needed.");
 
 /**
  * Contact. Title, one paragraph and the four contact buttons next to Devanshu's sunset skyline image, which fills the
@@ -53,7 +53,7 @@ export default function ContactPage() {
             </div>
             <ul className="cx-chat-msgs">
               {ASKS.map((q, i) => <li key={q} className="cx-msg" style={{ "--d": i } as React.CSSProperties}>{q}</li>)}
-              <li className="cx-msg cx-msg-us" style={{ "--d": ASKS.length } as React.CSSProperties}>Pick a button and write to us.</li>
+              <li className="cx-msg cx-msg-us" style={{ "--d": ASKS.length } as React.CSSProperties}>Message us on Meetup, Instagram or LinkedIn.</li>
             </ul>
             <span className="cx-typing" aria-hidden="true"><i /><i /><i /></span>
           </div>
@@ -69,9 +69,9 @@ export default function ContactPage() {
                 <details key={f.q} open={i === 0}>
                   <summary>{f.q}<span className="cx-faq-ic" aria-hidden="true" /></summary>
                   <p>
-                    {f.q.startsWith("What if") ? (<>Every session follows our <Link href="/code-of-conduct">Code of Conduct</Link>, which also lists who to contact about a safety concern.</>)
-                      : f.q === "How do I join?" ? (<>Join the group on <a href={site.meetupUrl} target="_blank" rel="noopener">Meetup</a>. It&rsquo;s one click, and Meetup emails you whenever we announce a new session.</>)
-                      : f.a}
+                    {f.a.split(/(our Meetup page|Code of Conduct)/).map((s) =>
+                      s === "our Meetup page" ? <a key={s} href={site.meetupUrl} target="_blank" rel="noopener">{s}</a>
+                        : s === "Code of Conduct" ? <Link key={s} href="/code-of-conduct">{s}</Link> : s)}
                   </p>
                 </details>
               ))}

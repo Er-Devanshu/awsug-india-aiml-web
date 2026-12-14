@@ -32,8 +32,8 @@
 
 Change the text in `topics.ts`. The order there is the order on the page.
 
-> [!IMPORTANT]
-> Two answers contain links, so their text is written in [`page.tsx`](../../app/contact/page.tsx) and not taken from here: "How do I join?" and the question that starts with "What if". The page finds them by those words. If you reword either question, update the page too.
+> [!TIP]
+> "our Meetup page" and "Code of Conduct" become links wherever they appear in an answer.
 
 Some answers are facts that can change. They were checked against Meetup on 11 Dec 2026:
 

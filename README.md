@@ -108,7 +108,7 @@ flowchart LR
 | **Motion** | Every animation stops for visitors who ask their device for reduced motion |
 | **Search engines** | Page titles and descriptions, `robots.txt` and `sitemap.xml` |
 | **Ready for login** | The header has a place for a "Log in" button. It stays hidden until the login page exists |
-| **Brand** | Full logo kit in nine colourways, colour tokens for both themes, app icons |
+| **Brand** | Full logo kit in four colourways, colour tokens for both themes, app icons |
 | **Docs** | Every folder has a README on one template, checked by a script |
 
 <details>

@@ -15,14 +15,14 @@ const ISLES = INDIA_ISLANDS.join("");
 
 const CITIES: { name: string; ll: LL; left?: boolean }[] = [
   { name: "Delhi", ll: [28.6, 77.2] }, { name: "Jaipur", ll: [26.9, 75.8], left: true }, { name: "Lucknow", ll: [26.8, 80.9] },
-  { name: "Guwahati", ll: [26.1, 91.7] }, { name: "Kolkata", ll: [22.6, 88.4] }, { name: "Mumbai", ll: [19.1, 72.9], left: true },
+  { name: "Ahmedabad", ll: [23.0, 72.6] }, { name: "Guwahati", ll: [26.1, 91.7] }, { name: "Kolkata", ll: [22.6, 88.4] }, { name: "Mumbai", ll: [19.1, 72.9], left: true },
   { name: "Pune", ll: [18.5, 73.9] }, { name: "Hyderabad", ll: [17.4, 78.5] }, { name: "Bengaluru", ll: [13.0, 77.6], left: true },
   { name: "Chennai", ll: [13.1, 80.3] }, { name: "Kochi", ll: [9.9, 76.3], left: true },
 ];
 
 export function IndiaMap() {
   return (
-    <svg viewBox="0 0 420 470" role="img" aria-label="Map of India with members in Delhi, Jaipur, Lucknow, Guwahati, Kolkata, Mumbai, Pune, Hyderabad, Bengaluru, Chennai, Kochi and beyond">
+    <svg viewBox="0 0 420 470" role="img" aria-label="Map of India with 12 cities marked, from Delhi to Kochi">
       <defs>
         <radialGradient id="im-glow"><stop offset="0" stopColor="var(--art-f27a1a)" stopOpacity=".22" /><stop offset="1" stopColor="var(--art-f27a1a)" stopOpacity="0" /></radialGradient>
         <linearGradient id="im-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--art-2a221c)" /><stop offset="1" stopColor="var(--art-1c1713)" /></linearGradient>

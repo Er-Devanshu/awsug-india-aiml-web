@@ -106,7 +106,7 @@ export default function CodeOfConductPage() {
             <h1 className="cc-title">Code of Conduct</h1>
             <p className="cc-lede">
               We adopt the <a href="https://aws.amazon.com/codeofconduct/" target="_blank" rel="noopener">AWS Code of Conduct</a> and add rules for our own
-              online and in-person meetups. They apply to our events, chats, social channels and this website&rsquo;s repository.
+              online and in-person meetups. They apply to our events, chats, social channels and this website.
             </p>
             {meta.length > 1 && <ul className="cc-meta">{meta.map((m) => <li key={m}>{m}</li>)}</ul>}
           </Reveal>

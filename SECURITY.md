@@ -75,6 +75,7 @@
 | Data from Meetup | Read from the group's public pages only, and shown as plain text, never as HTML |
 | Secrets | The site needs none today; `.env` files are ignored by git |
 | Dependencies | Three runtime packages, pinned by a lockfile |
+| Security headers | No framing by other sites, no content-type guessing, short referrers, no camera, microphone or location ([`next.config.ts`](next.config.ts)) |
 | Links to other sites | Open with `rel="noopener"` |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
@@ -83,7 +84,7 @@
 
 | Control | When |
 |---|---|
-| Security headers, HTTPS only and a strict Content Security Policy | Before launch |
+| HTTPS only and a strict Content Security Policy for scripts | Before launch |
 | Automatic dependency, code and secret scanning | With the first automatic checks |
 | Branch protection and two-factor sign-in for every maintainer | Before launch |
 | Row-level access rules on every table | When login and the database arrive |

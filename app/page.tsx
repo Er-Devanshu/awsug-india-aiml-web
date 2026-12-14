@@ -3,11 +3,11 @@ import { UpcomingEvents, Testimonials } from "@/components/HomeSections";
 import { FocusAreas } from "@/components/FocusAreas";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/", "AWS User Group India AI/ML · Learn, build and share AI/ML on AWS",
-  "The official website of AWS User Group India AI/ML: a free, community-run group of 3,000+ builders learning AI, ML and generative AI on AWS through online and in-person events across India.");
+export const metadata = pageMeta("/", "AWS User Group India AI/ML: free AI/ML meetups on AWS",
+  "A free, community-run group of 3,100+ members learning AI, ML and generative AI on AWS. Join online sessions and in-person meetups across India.");
 
-// Events come live from Meetup; rebuild this page at most once every 24 hours (lib/meetup.ts).
-export const revalidate = 86400;
+// Events come live from Meetup; read once a day (lib/meetup.ts). The page checks hourly, so a failed read is retried soon.
+export const revalidate = 3600;
 
 export default function HomePage() {
   return (

@@ -22,14 +22,14 @@ const IMAGE_OVERRIDES: Record<string, string> = {
   "315544323": "/images/events/315544323.jpg", // AI for Security Beginners…
 };
 
-const MEETUP_IMAGE_HOST = "https://secure.meetupstatic.com/";
+const MEETUP_IMAGE_HOST = "https://secure.meetupstatic.com/photos/";
 
 /** The numeric event ID in a Meetup event link, or undefined for other links (e.g. the Past list). */
 export function meetupEventId(url: string): string | undefined {
   return /^https:\/\/www\.meetup\.com\/[^/]+\/events\/(\d+)/.exec(url)?.[1];
 }
 
-/** Pull og:image out of an HTML page, accepting only Meetup's image host. */
+/** Pull og:image out of an HTML page, accepting only Meetup's photo address (the one next.config.ts allows). */
 export function ogImageFrom(html: string): string | undefined {
   const tag = /<meta[^>]+property=["']og:image["'][^>]*>/i.exec(html)?.[0];
   const src = tag && /content=["']([^"']+)["']/i.exec(tag)?.[1];

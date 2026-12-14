@@ -181,7 +181,7 @@ WCAG AA needs 4.5:1 for normal text and 3:1 for large text (24 px and up, or 18.
 ## 📐 Usage rules
 
 - Check a colour change in **both** themes.
-- Logos, icons and social images: [`logo-kit/`](logo-kit/README.md). Nine colourways: [`logo-kit/colourways/`](logo-kit/colourways/README.md).
+- Logos, icons and social images: [`logo-kit/`](logo-kit/README.md). Four colourways: [`logo-kit/colourways/`](logo-kit/colourways/README.md).
 - Never stretch, rotate, add effects to, or recolour the logo outside these tokens and the kit's colourways.
 - The AWS logo may appear in limited ways, as in the home hero photo (Product Owner, 11 Dec 2026); don't use it as our own logo or mark. See [`aws-official/`](aws-official/README.md).
 - The group name uses "AWS" in plain text. Confirm with the group's AWS community contact that this follows the AWS User Group programme's brand rules (**Assumed**).

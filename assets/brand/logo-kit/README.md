@@ -1,4 +1,4 @@
-<!-- doc {"title":"Logo kit","tagline":"Logos, icons and the social preview image, redrawn as vectors","section":"Brand","badges":[["status","proposed","B45309"],["colourways","9"],["made","7 Dec 2026"]],"links":[["Colourways","colourways/README.md"],["Brand tokens","../brand-tokens.md"],["Brand kit","../README.md"]]} -->
+<!-- doc {"title":"Logo kit","tagline":"Logos, icons and the social preview image, redrawn as vectors","section":"Brand","badges":[["status","proposed","B45309"],["colourways","4"],["made","7 Dec 2026"]],"links":[["Colourways","colourways/README.md"],["Brand tokens","../brand-tokens.md"],["Brand kit","../README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -7,7 +7,7 @@
 <img src="../readme/banners/assets--brand--logo-kit--readme.svg" alt="Logo kit. Logos, icons and the social preview image, redrawn as vectors" width="100%">
 
 ![status: proposed](https://img.shields.io/badge/status-proposed-B45309?style=for-the-badge)
-![colourways: 9](https://img.shields.io/badge/colourways-9-B05EF8?style=for-the-badge)
+![colourways: 4](https://img.shields.io/badge/colourways-4-B05EF8?style=for-the-badge)
 ![made: 7 Dec 2026](https://img.shields.io/badge/made-7%20Dec%202026-0F1D36?style=for-the-badge)
 
 <sub>[Project README](../../../README.md) › [assets](../../README.md) › [brand](../README.md) › Logo kit</sub>
@@ -49,7 +49,7 @@
 | File | Size | Use |
 |---|---|---|
 | [`colourways/purple-original/`](colourways/purple-original/README.md) | SVG, 1024 px PNG | **Default full logo**: on navy, transparent for dark, and for light backgrounds |
-| [`colourways/`](colourways/README.md) | SVG, 1024 px PNG | The same logo in eight other colourways |
+| [`colourways/`](colourways/README.md) | SVG, 1024 px PNG | The same logo in three other colourways |
 | [`logo-themeable.svg`](colourways/logo-themeable.svg) | SVG | Full logo that takes its colours from CSS variables |
 | [`logo-mark-transparent-for-dark.svg`](logo-mark-transparent-for-dark.svg) | SVG | Hexagon and bulb only, for dark backgrounds |
 | [`logo-mark-transparent-512.png`](logo-mark-transparent-512.png) | 512×575 | The same mark as a PNG |

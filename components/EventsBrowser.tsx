@@ -52,8 +52,9 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
           </label>
         </div>
 
-        <div id="evp-panel" role="tabpanel" aria-live="polite" key={`${tab}${format}${q}`}>
-          {shown.length === 0 ? (
+        <p role="status" className="sr-only">{shown.length} {shown.length === 1 ? "event" : "events"} shown</p>
+        <div id="evp-panel" role="tabpanel" key={`${tab}${format}`}>
+          {shown.length === 0 && (
             <div className="evp-empty">
               <span className="evp-empty-ic"><Icon name="calendar" className="size-7" /></span>
               <div>
@@ -66,11 +67,11 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
                 <a className="evp-btn" href={site.meetupUrl} target="_blank" rel="noopener">See all events on Meetup <Icon name="arrow" className="arrow size-4" /></a>
               )}
             </div>
-          ) : (
-            <ul className="evp-grid">
-              {shown.map((e, i) => <EventCard key={e.id} e={e} upcoming={upcomingIds.has(e.id)} i={i} />)}
-            </ul>
           )}
+          {/* Every event is in the page, so search engines also find the past ones; those outside the tab or filter are hidden. */}
+          <ul className="evp-grid" hidden={shown.length === 0}>
+            {lists.all.map((e) => <EventCard key={e.id} e={e} upcoming={upcomingIds.has(e.id)} i={shown.indexOf(e)} />)}
+          </ul>
         </div>
       </div>
 
@@ -91,15 +92,15 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
   );
 }
 
-/** One card: banner with date badge, format line, title, date / time / place rows, "View Details", and "Add to calendar" while upcoming. */
+/** One card: banner with date badge, format line, title, date / time / place rows, "View on Meetup", and "Add to calendar" while upcoming. `i` is its place among the shown cards, -1 when hidden. */
 function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: number }) {
   const w = when(e.startsAt);
   const end = e.endsAt && when(e.endsAt).time;
   const place = e.online ? "Online" : e.location.split(",").slice(0, 2).join(",");
   return (
-    <li className={`evp-card${e.cancelled ? " evp-cancelled" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+    <li hidden={i < 0} className={`evp-card${e.cancelled ? " evp-cancelled" : ""}`} style={{ "--i": i } as React.CSSProperties}>
       <div className="evp-card-media">
-        <EventCover e={e} preload={i < 2} />
+        <EventCover e={e} preload={i >= 0 && i < 2} />
         <span className="evp-badge-date" aria-hidden="true"><small>{w.MON}</small><b>{w.day}</b><em>{w.wd}</em></span>
         {e.cancelled ? <span className="evp-status evp-status-cancel">Cancelled</span> : upcoming && <span className="evp-status">Upcoming</span>}
       </div>
@@ -110,9 +111,9 @@ function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: num
           <li><Icon name="calendar" className="size-4" />{w.wd}, {w.dnum} {w.mon} {w.year}</li>
           <li><Icon name="clock" className="size-4" />{w.time}{end ? ` – ${end}` : ""} IST</li>
           <li><Icon name={e.online ? "laptop" : "pin"} className="size-4" />{place}</li>
-          {!upcoming && !e.cancelled && e.attendees ? <li><Icon name="users" className="size-4" />{e.attendees} attendees</li> : null}
+          {!upcoming && !e.cancelled && e.attendees ? <li><Icon name="users" className="size-4" />{e.attendees} RSVPs</li> : null}
         </ul>
-        <a className="evp-cta" href={e.url} target="_blank" rel="noopener">View Details <Icon name="arrow" className="arrow size-4" /></a>
+        <a className="evp-cta" href={e.url} target="_blank" rel="noopener">View on Meetup<span className="sr-only">: {e.title}</span> <Icon name="arrow" className="arrow size-4" /></a>
         {upcoming && !e.cancelled && <AddToCalendar e={e} />}
       </div>
     </li>

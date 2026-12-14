@@ -38,7 +38,7 @@
 |---|---|
 | **Intro** | Title, one paragraph and [`SocialButtons`](../../components/SocialButtons.tsx) with `email`. Each button fills with its network's own colour on hover |
 | **Skyline** | `contact-skyline.webp` by day, `contact-skyline-night.webp` in the dark theme. It fades into the page, with a soft light moving over the water |
-| **Chat card** | Three things people write to us about, arriving one by one, then "Pick a button and write to us." A picture of a chat, not a real one. The lines are in `ASKS` in [`page.tsx`](page.tsx) |
+| **Chat card** | Three things people write to us about, arriving one by one, then "Message us on Meetup, Instagram or LinkedIn." A picture of a chat, not a real one. The lines are in `ASKS` in [`page.tsx`](page.tsx) |
 | **FAQ** | Seven questions from [`topics.ts`](../../components/contact/topics.ts). The first one is open |
 
 Below 1024px the image and chat card sit under the text. The footer leaves out its social icons on this page. Styles are in [`contact.css`](../styles/contact.css).

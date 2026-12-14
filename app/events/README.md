@@ -44,7 +44,7 @@
 - With nothing scheduled, the top card shows the latest held event with a "Latest" note and a "View on Meetup" link.
 - If the event description has a line like `Speaker: Name`, the card shows the speaker.
 - The card grid has 3 columns, then 2 below 1280px, then 1 below 640px.
-- Each event card shows a cover with a date badge, format, title, date, IST time, place and a "View Details" link to Meetup. Past events also show attendees. Cancelled events are marked.
+- Each event card shows a cover with a date badge, format, title, date, IST time, place and a "View on Meetup" link. Past events also show the number of RSVPs. Cancelled events are marked.
 - Upcoming events, in the top card and the grid, also have an "Add to calendar" button ([`AddToCalendar`](../../components/AddToCalendar.tsx)). It downloads an .ics file that Google, Apple and Outlook calendars can read.
 
 <p align="right"><a href="#top">↑ back to top</a></p>

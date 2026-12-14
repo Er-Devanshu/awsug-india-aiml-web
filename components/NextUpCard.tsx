@@ -46,10 +46,10 @@ export function NextUpCard({ e, isNext, speaker }: { e: EventItem; isNext: boole
         <div className="evp-poster-meta">
           <span><Icon name="calendar" className="size-5" /><b>{day} {w.mon}. {w.year}</b></span>
           <i aria-hidden="true" />
-          <span><Icon name="clock" className="size-5" /><b>{w.time} IST</b><small>{e.online ? "Online / Virtual" : e.location.split(",")[0]}</small></span>
+          <span><Icon name="clock" className="size-5" /><b>{w.time} IST</b><small>{e.online ? "Online" : e.location.split(",")[0]}</small></span>
         </div>
         {e.summary && <p className="evp-next-text">{e.summary}</p>}
-        {isNext && <Countdown iso={e.startsAt} />}
+        {isNext && <Countdown startsAt={e.startsAt} endsAt={e.endsAt} />}
         <div className="evp-next-actions">
           <a className="evp-btn evp-btn-hand" href={e.url} target="_blank" rel="noopener">
             <span>{isNext ? "RSVP on Meetup" : "View on Meetup"}<span className="sr-only">: {e.title}</span></span>

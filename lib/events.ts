@@ -5,6 +5,8 @@
  */
 import type { MeetupEvent } from "./meetup.ts";
 import type { PastEvent } from "./past-events.ts";
+import { meetupEventId } from "./event-images.ts";
+import { hasEnded } from "./when.ts";
 
 export type EventItem = {
   id: string;
@@ -54,13 +56,16 @@ export function fromPast(e: PastEvent): EventItem {
   return { id: `past-${e.startsAt}`, title: e.title, startsAt: e.startsAt, online: e.online, location: e.location, url: e.url, summary: "", topics: topicsFor(e.title), attendees: e.attendees, cancelled: e.cancelled, recording: e.recording, slides: e.slides, image: e.image };
 }
 
-const ended = (e: EventItem, now: number) => new Date(e.endsAt ?? e.startsAt).getTime() + (e.endsAt ? 0 : 2 * 3600_000) <= now;
-const sameDay = (a: EventItem, b: EventItem) => a.startsAt.slice(0, 10) === b.startsAt.slice(0, 10) && a.title.slice(0, 24).toLowerCase() === b.title.slice(0, 24).toLowerCase();
+/** The same event in both lists: the same Meetup ID, or the same day and title start when a link has none. */
+const same = (a: EventItem, b: EventItem) => {
+  const [x, y] = [meetupEventId(a.url), meetupEventId(b.url)];
+  return x && y ? x === y : a.startsAt.slice(0, 10) === b.startsAt.slice(0, 10) && a.title.slice(0, 24).toLowerCase() === b.title.slice(0, 24).toLowerCase();
+};
 
 /** Split into upcoming (soonest first) and past (newest first). Ended feed events join Past unless already listed. */
 export function splitEvents(feed: EventItem[], past: EventItem[], now = Date.now()) {
-  const upcoming = feed.filter((e) => !ended(e, now)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  const moved = feed.filter((e) => ended(e, now) && !past.some((p) => sameDay(p, e)));
+  const upcoming = feed.filter((e) => !hasEnded(e, now)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const moved = feed.filter((e) => hasEnded(e, now) && !past.some((p) => same(p, e)));
   const allPast = [...past, ...moved].sort((a, b) => b.startsAt.localeCompare(a.startsAt));
   return { upcoming, past: allPast };
 }

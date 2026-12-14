@@ -48,7 +48,7 @@
 | `/robots.txt` | [`robots.ts`](robots.ts) | Allows all crawlers and points to the sitemap |
 | `/sitemap.xml` | [`sitemap.ts`](sitemap.ts) | The five finished pages. Challenges stays out while it is hidden |
 
-All pages are static. `/` and `/events` set `revalidate = 86400`, so they refresh from Meetup at most once a day.
+All pages are static. `/` and `/events` set `revalidate = 3600`. Meetup itself is read at most once a day; the hourly check only retries a read that failed.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

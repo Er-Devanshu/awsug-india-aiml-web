@@ -35,10 +35,10 @@
 
 | Folder | What's in it |
 |---|---|
-| [`brand/`](brand/README.md) | Official logo, brand tokens, logo kit with nine colourways, AWS logo status, README banners |
+| [`brand/`](brand/README.md) | Official logo, brand tokens, logo kit with four colourways, AWS logo status, README banners |
 
 > [!NOTE]
-> An organiser's machine may also have `assets/reference/`, a private folder for design references. It is in `.gitignore`, so it never reaches GitHub.
+> Design references don't belong here. `assets/reference/` is in `.gitignore`, so a private copy never reaches GitHub.
 
 ## ✅ Done
 

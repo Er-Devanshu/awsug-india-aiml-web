@@ -52,7 +52,7 @@ In the tables below:
 | [`ThemeLamp.tsx`](ThemeLamp.tsx) | client | The light switch: the logo's bulb on a cord. Lit is light, out is dark. Click, pull, or press Enter or Space. The new theme opens from the bulb, or closes back into it. The choice is saved and shared with other open tabs |
 | [`SiteFooter.tsx`](SiteFooter.tsx) | client | Logo, copyright and network line, Code of Conduct link, round social icons. The icons are left out on `/contact` |
 | [`SocialButtons.tsx`](SocialButtons.tsx) | shared | Meetup, Instagram and LinkedIn as buttons, or round icons with `iconOnly`. `email` adds an Email button, marked "soon" until `site.contactEmail` is set |
-| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for simple pages: title, text, optional "Full page coming soon" label, and Join and Back to home buttons. Used by Challenges |
+| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for simple pages: title, text, optional "Full page coming soon" label, and Join and Back to home buttons. Used by Challenges and the "page not found" page |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -65,7 +65,7 @@ In the tables below:
 | [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes), and `SectionHead`, the shared section heading |
 | [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": the six focus areas as an AI system on a circuit board. Hover, focus or tap lights a chip's traces |
 | [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board, with nodes that blink like status lights. Runs only while on screen |
-| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen. The front card has a glowing edge with two lights running round it. Behind each quote a low sun rises over Indian landmarks (`skyline-mask.svg`) |
+| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
 
 <details>
 <summary><b>KPI strip: where each number comes from</b></summary>
@@ -100,7 +100,7 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | File | Type | What it does |
 |---|---|---|
 | [`AboutSkyline.tsx`](AboutSkyline.tsx) | server | The landmark line art in the About header |
-| [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 11 glowing city dots |
+| [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 12 glowing city dots |
 | [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text and "Copy email" button |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
@@ -122,8 +122,8 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | Group | Names |
 |---|---|
 | Actions | `arrow`, `check`, `close`, `filter`, `menu`, `plus`, `reset`, `search` |
-| Events | `calendar`, `clock`, `laptop`, `mic`, `pin`, `ticket` |
-| People and community | `handshake`, `heart`, `mail`, `star`, `users` |
+| Events | `calendar`, `clock`, `game`, `laptop`, `mic`, `pin`, `ticket` |
+| People and community | `crown`, `handshake`, `heart`, `mail`, `star`, `users` |
 | Topics | `book`, `bot`, `brain`, `chart`, `cloud`, `code`, `flag`, `globe`, `layers`, `shield`, `spark`, `target` |
 
 Icons with an `anim` loop: `book`, `flag`, `layers`, `mic`, `star`, `target`, `users`.

@@ -12,3 +12,7 @@ export function when(iso: string) {
     time: f({ hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase(),
   };
 }
+
+/** Has the event ended? Without an end time, it counts as two hours long. */
+export const hasEnded = (e: { startsAt: string; endsAt?: string }, now: number) =>
+  (e.endsAt ? Date.parse(e.endsAt) : Date.parse(e.startsAt) + 2 * 3_600_000) <= now;

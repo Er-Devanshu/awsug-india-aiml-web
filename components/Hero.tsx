@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Caveat } from "next/font/google";
 import { site } from "@/lib/site";
 import { AnimatedLogo } from "./AnimatedLogo";
@@ -48,7 +49,7 @@ export function Hero() {
               <a href={site.meetupUrl} target="_blank" rel="noopener" className="btn btn-hero">
                 Join on Meetup <Icon name="arrow" className="arrow size-[18px]" />
               </a>
-              <a href="/about" className="btn btn-outline-light">Know more about us</a>
+              <Link href="/about" className="btn btn-outline-light">About the group</Link>
             </div>
           </div>
         </div>

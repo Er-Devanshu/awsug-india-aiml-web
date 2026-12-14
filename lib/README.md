@@ -1,4 +1,4 @@
-<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","25 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
+<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","26 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -6,7 +6,7 @@
 
 <img src="../assets/brand/readme/banners/lib--readme.svg" alt="Site data and helpers. Every fact the site shows, and how it stays current from Meetup" width="100%">
 
-![tests: 25 passing](https://img.shields.io/badge/tests-25%20passing-16A34A?style=for-the-badge)
+![tests: 26 passing](https://img.shields.io/badge/tests-26%20passing-16A34A?style=for-the-badge)
 ![refresh: every 24 h](https://img.shields.io/badge/refresh-every%2024%20h-B05EF8?style=for-the-badge)
 ![database: none](https://img.shields.io/badge/database-none-0F1D36?style=for-the-badge)
 
@@ -47,7 +47,6 @@
 | [`events.ts`](events.ts) | One event shape for the whole site. `splitEvents` sorts into upcoming and past, `eventStats` adds up the KPI figures, `summarise` shortens descriptions, `topicsFor` finds topics |
 | [`calendar.ts`](calendar.ts) | `icsFor` writes one event as a calendar file (.ics) for "Add to calendar". `icsFileName` names it |
 | [`event-images.ts`](event-images.ts) | `coverFor` picks an event's cover. `goingFor` reads the RSVPs so far for an upcoming event |
-| [`hex.ts`](hex.ts) | The logo's hexagon as a path. Frames the organisers on About and the initials in the testimonials |
 | [`format.ts`](format.ts) | `formatKpi`: rounds and shortens the KPI figures |
 | [`when.ts`](when.ts) | Day, month, year and time of an event, always in IST |
 | [`seo.ts`](seo.ts) | `pageMeta`: title, description, canonical address and link preview of a page. Structured data for the group, upcoming events and the FAQ |

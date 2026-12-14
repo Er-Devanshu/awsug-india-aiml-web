@@ -22,7 +22,6 @@
 - [What's inside](#-whats-inside)
 - [How the code uses them](#-how-the-code-uses-them)
 - [Done](#-done)
-- [What's next](#-whats-next)
 
 </details>
 
@@ -36,11 +35,9 @@
 
 | Path | What's in it |
 |---|---|
-| [`images/`](images/README.md) | Photos for the Home, Events and Contact pages |
+| [`images/`](images/README.md) | Photos for the Home, Events, About and Contact pages, and the link preview |
 | [`images/events/`](images/events/README.md) | Cover images for past events |
 | [`images/CREDITS.md`](images/CREDITS.md) | Source and licence of every photo, traced drawing and map |
-
-<p align="right"><a href="#top">↑ back to top</a></p>
 
 ## 🧱 How the code uses them
 
@@ -53,17 +50,9 @@
 > [!NOTE]
 > The site icons are not here. Next.js reads them from `app/icon.svg` and `app/apple-icon.png`.
 
-<p align="right"><a href="#top">↑ back to top</a></p>
-
 ## ✅ Done
 
-- Photos for the three pages that use them, a day and a night skyline, and covers for past events.
-
-<p align="right"><a href="#top">↑ back to top</a></p>
-
-## 🔜 What's next
-
-- A social preview (Open Graph) image. A first version is in the [logo kit](../assets/brand/logo-kit/README.md).
+- Photos for the pages that use them, a day and a night skyline, covers for past events and the link preview image.
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

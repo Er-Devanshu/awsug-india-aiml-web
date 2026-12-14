@@ -39,7 +39,6 @@
 
 /* Home sections */
 .home-sec { padding: 96px 0; }
-.h2 { margin: 0; font-size: clamp(32px, 3.2vw, 56px); line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--color-orange-700); }
 :where([data-theme="dark"]) .link-arrow { color: var(--color-orange-600); }
 .link-arrow .arrow { transition: transform .2s var(--ease-brand); }
@@ -67,7 +66,6 @@
   .hero-note-tape { width: 60px; height: 18px; top: -9px; }
   .hero-note-logo { right: 8px; top: 12px; width: 38px; height: 43px; }
   .hero-split-edge { display: none; }
-  .kpi-band { margin-top: 0; }
 }
 @media (max-width: 767px) {
   .hero-split-h1 { font-size: 40px; }

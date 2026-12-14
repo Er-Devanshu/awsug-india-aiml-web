@@ -68,3 +68,8 @@ test("goingFrom reads the going count from a Meetup event page", () => {
   assert.equal(goingFrom('x"goingCount":{"__typename":"RsvpConnection","totalCount":29},"w"'), 29);
   assert.equal(goingFrom("<html></html>"), undefined);
 });
+
+test("an ended feed event already in the past list is matched by its Meetup ID, whatever its title", () => {
+  const again = { ...past[0], id: "feed", title: `\u{1F680} ${past[0].title}` };
+  assert.equal(splitEvents([again], past, Date.parse("2027-01-01T00:00:00+05:30")).past.length, past.length);
+});

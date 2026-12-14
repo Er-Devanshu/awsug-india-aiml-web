@@ -5,6 +5,8 @@
  * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` asks Next.js to cache the
  * feed for 24 hours (ISR), so the site refreshes itself once a day with no cron job or database.
  */
+import { hasEnded } from "./when.ts";
+
 const MEETUP_ICAL_URL = "https://www.meetup.com/awsaimlindia/events/ical/";
 const REFRESH_SECONDS = 86_400; // 24 hours
 
@@ -102,7 +104,7 @@ export function parseIcs(text: string): MeetupEvent[] {
 
 /** Only events that have not ended yet. */
 export function upcoming(events: MeetupEvent[], now = new Date()): MeetupEvent[] {
-  return events.filter((e) => new Date(e.endsAt ?? e.startsAt).getTime() > now.getTime());
+  return events.filter((e) => !hasEnded(e, now.getTime()));
 }
 
 let lastGood: MeetupEvent[] | null = null;

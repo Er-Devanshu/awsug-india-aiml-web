@@ -120,6 +120,7 @@
 .evp-clear:disabled { opacity: .5; cursor: default; }
 
 .evp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 22px); margin: 0; padding: 0; list-style: none; }
+:is(.evp-grid, .evp-card)[hidden] { display: none !important; }
 .evp-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #FFFDF9; border: 1px solid #EADCCB; box-shadow: 0 16px 30px -28px rgba(20,17,15,.5); transition: transform .3s var(--ease-brand), box-shadow .3s, border-color .3s; }
 :where([data-theme="dark"]) .evp-card { background: #16264A; border: 1px solid #2C4070; box-shadow: 0 16px 30px -28px rgba(3,8,20,.5); }
 .evp-card:hover { transform: translateY(-4px); border-color: rgba(242,122,26,.5); box-shadow: 0 24px 40px -26px rgba(194,65,12,.55); }

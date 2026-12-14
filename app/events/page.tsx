@@ -11,11 +11,11 @@ import talksPhoto from "@/public/images/events-tech-talks.jpg";
 import handsPhoto from "@/public/images/events-hands-on.jpg";
 import meetupsPhoto from "@/public/images/events-meetups.jpg";
 
-export const metadata = pageMeta("/events", "AWS AI/ML events in India · AWS User Group India AI/ML",
-  "Upcoming and past AWS User Group India AI/ML events: online sessions and in-person meetups on generative AI, agents, machine learning and data on AWS. See dates and RSVP on Meetup.");
+export const metadata = pageMeta("/events", "AWS AI/ML events and meetups in India, online and in person",
+  "Upcoming and past AWS User Group India AI/ML events: online sessions and meetups on generative AI, agents, ML and data on AWS. See dates and RSVP.");
 
-// Upcoming events come live from Meetup; rebuild this page at most once every 24 hours (lib/meetup.ts).
-export const revalidate = 86400;
+// Upcoming events come live from Meetup; read once a day (lib/meetup.ts). The page checks hourly, so a failed read is retried soon.
+export const revalidate = 3600;
 
 /** Photo tiles under the grid. Stock photos used only here (see public/images/CREDITS.md), not from our own events. */
 const highlights = [

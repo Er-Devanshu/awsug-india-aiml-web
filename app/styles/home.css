@@ -70,8 +70,6 @@
 .kb-arc circle { fill: #FFB066; opacity: 0; transition: opacity .4s calc(1.8s + var(--d) * .2s); }
 :where([data-theme="dark"]) .kb-arc circle { fill: #CB8CFF; }
 .kpi-band.in .kb-arc circle, .kpi-band:not(.reveal) .kb-arc circle { opacity: 1; }
-.kb-value small { display: block; white-space: normal; margin-top: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: #A99C8C; }
-:where([data-theme="dark"]) .kb-value small { color: #9AA8C6; }
 /* Community rating: "4.6 / 5" and five stars filling to it */
 .kb-of { margin-left: 6px; font-size: .45em; font-weight: 700; letter-spacing: 0; color: #E9DCCD; }
 :where([data-theme="dark"]) .kb-of { color: #CBD4E8; }
@@ -195,55 +193,66 @@
 .t-sec { padding-bottom: 72px; background: linear-gradient(180deg, #F1E8DC 0, var(--color-cream) 160px); }
 :where([data-theme="dark"]) .t-sec { background: linear-gradient(180deg, #0A1429 0, var(--color-cream) 160px); }
 
-/* Testimonials (components/Voices.tsx): one card in front, one tilted on each side; the next comes forward every --turn */
+/* Testimonials (components/Voices.tsx), after the reference design from Devanshu (14 Dec 2026): a large front card with an
+   edge that blends two colours, and a narrower card tilted on each side. The next card comes forward every --turn.
+   Dark theme: orange in front, violet at the sides. Light theme: the other way round.
+   --a: accent of the front card, --b: accent of the side cards. */
 .t-sec { overflow-x: clip; }
-.vo { --turn: 6s; }
-.vo-stage { --w: 44%; --shift: 82.5%; --tilt: 28deg; --small: .67; display: grid; justify-items: center; perspective: 1500px; padding: 12px 0; touch-action: pan-y; }
-.vo-card { grid-area: 1 / 1; --r: 28px; --glow: rgba(124, 77, 226, .3); --beam: #A67CFF; --core: #6D35E0; --edge: linear-gradient(120deg, #B79CF5, #7C4DE2); --face: linear-gradient(150deg, #FFFDF9 35%, #FFE6CB); position: relative; isolation: isolate; display: flex; flex-direction: column; width: var(--w); margin: 0; padding: clamp(24px, 2.6vw, 44px); border-radius: var(--r); border: 2px solid transparent; color: var(--color-ink);
-  background: linear-gradient(150deg, #FFFDF9 35%, #FFE6CB) padding-box, linear-gradient(120deg, #F3C79C, #F27A1A) border-box;
-  transition: transform .9s cubic-bezier(.3,.8,.3,1), opacity .9s, visibility .9s; }
-:where([data-theme="dark"]) .vo-card { --glow: rgba(255, 138, 40, .36); --beam: #FF8A24; --core: #FFE9CC; --edge: linear-gradient(120deg, #C96A1C, #FFA64D); --face: linear-gradient(150deg, #1A2A55 35%, #32296B); background: linear-gradient(150deg, #1A2A55 35%, #32296B) padding-box, linear-gradient(120deg, #7D6BD0, #A98DF2) border-box; }
-.vo-card[data-place="0"] { z-index: 3; transition-duration: .9s, .15s, 0s; }
-.vo-card[data-place="-1"], .vo-card[data-place="1"] { z-index: 2; cursor: pointer; }
-/* Side cards are dimmed with a veil in the page colour. They stay solid, so cards never show through each other while they move. */
-.vo-card::after { content: ""; position: absolute; inset: -2px; border-radius: var(--r); background: var(--color-cream); opacity: .42; pointer-events: none; transition: opacity .9s; }
-.vo-card[data-place="0"]::after { opacity: 0; }
-.vo-card[data-place="-1"] { transform: translateX(calc(var(--shift) * -1)) rotateY(var(--tilt)) scale(var(--small)); }
-.vo-card[data-place="1"] { transform: translateX(var(--shift)) rotateY(calc(var(--tilt) * -1)) scale(var(--small)); }
+.vo { --turn: 6s; --a: #6D45D0; --b: #F27A1A; --on-a: #FFF; --on-b: #17130E; --beam: #9C72F5; --core: #6D35E0; --line: #7C4DE2; --soft: #5B5249; --glow-a: rgba(124, 77, 226, .34); --glow-b: rgba(242, 122, 26, .26);
+  --face: radial-gradient(90% 120% at 100% 72%, rgba(124, 77, 226, .26), transparent 62%), radial-gradient(70% 70% at 0 0, rgba(242, 122, 26, .13), transparent 70%), linear-gradient(#FFFDFA, #FFFDFA);
+  --edge: linear-gradient(100deg, #F79A48 8%, #E9823A 42%, #8E62EA 78%, #7C4DE2); --side: linear-gradient(180deg, #FFEBD6, #FFFAF3 62%); --side-edge: linear-gradient(120deg, #F27A1A, #F7BE8A); container-type: inline-size; }
+:where([data-theme="dark"]) .vo { --a: #F7941D; --b: #9B6CF0; --on-a: #17130E; --on-b: #FFF; --beam: #FF9A3C; --core: #FFE9CC; --line: #F7941D; --soft: #C3CCE2; --glow-a: rgba(255, 146, 48, .38); --glow-b: rgba(140, 92, 240, .4);
+  --face: radial-gradient(90% 120% at 100% 72%, rgba(247, 148, 29, .34), transparent 62%), radial-gradient(80% 80% at 0 0, rgba(122, 82, 220, .34), transparent 70%), linear-gradient(#16163A, #16163A);
+  --edge: linear-gradient(100deg, #9B62F5 8%, #8A5BE6 42%, #F08A3A 74%, #FFB257); --side: linear-gradient(180deg, #2C2366, #151A3D 62%); --side-edge: linear-gradient(120deg, #8F63EA, #4F3F94); }
+.vo-stage { --w: 49cqw; --sw: 25cqw; --shift: 35.8cqw; --tilt: 28deg; --r: 28px; display: grid; align-items: center; justify-items: center; perspective: 100cqw; padding: 12px 0; touch-action: pan-y; }
+/* Invisible copy of the longest quote: it sets the height, so the page never jumps when a card turns */
+.vo-size { visibility: hidden; }
+.vo-size::before { content: attr(data-quote); }
+.vo-size, .vo-card { grid-area: 1 / 1; box-sizing: border-box; width: var(--w); padding: clamp(24px, 2.8vw, 48px); border: 2px solid transparent; }
+.vo-size, .vo-card blockquote { font-size: clamp(20px, 2.04cqw, 38px); line-height: 1.4; font-weight: 700; letter-spacing: -.015em; text-wrap: pretty; }
+.vo-size { padding-block: calc(clamp(24px, 2.8vw, 48px) + 62px) calc(clamp(24px, 2.8vw, 48px) + 96px); }
+.vo-card { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 0; min-height: 100%; margin: 0; border-radius: var(--r); color: var(--color-ink);
+  transition: transform .9s cubic-bezier(.3,.8,.3,1), width .9s cubic-bezier(.3,.8,.3,1), min-height .9s cubic-bezier(.3,.8,.3,1), opacity .9s, visibility .9s; }
+.vo-card[data-place="0"] { z-index: 3; background: var(--face) padding-box, var(--edge) border-box; box-shadow: -10px 0 44px -8px var(--glow-b), 12px 4px 52px -6px var(--glow-a), inset 0 0 40px -18px var(--glow-a); }
+.vo-card:not([data-place="0"]) { width: var(--sw); min-height: 86%; padding: clamp(20px, 2.3cqw, 54px); background: var(--side) padding-box, var(--side-edge) border-box; }
+.vo-card[data-place="-1"], .vo-card[data-place="1"] { z-index: 2; cursor: pointer; box-shadow: 0 0 34px -10px var(--glow-b); }
+.vo-card[data-place="-1"] { transform: translateX(calc(var(--shift) * -1)) rotateY(var(--tilt)); }
+.vo-card[data-place="1"] { transform: translateX(var(--shift)) rotateY(calc(var(--tilt) * -1)); }
 .vo-card[data-place="-2"], .vo-card[data-place="2"] { z-index: 1; opacity: 0; visibility: hidden; }
-.vo-card[data-place="-2"] { transform: translateX(-120%) rotateY(50deg) scale(.5); }
-.vo-card[data-place="2"] { transform: translateX(120%) rotateY(-50deg) scale(.5); }
-.vo-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.vo-mark { width: 46px; height: 35px; fill: var(--color-orange-500); }
-:where([data-theme="dark"]) .vo-mark { fill: #A993E6; }
-.vo-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; color: var(--color-orange-700); background: #FFF6EC; border: 1px solid #F3C79C; }
-:where([data-theme="dark"]) .vo-tag { color: #DCD2F7; background: #22305F; border: 1px solid #5866A3; }
-.vo-card blockquote { margin: 24px 0 32px; font-size: clamp(20px, 1.8vw, 30px); line-height: 1.42; font-weight: 700; letter-spacing: -.015em; text-wrap: pretty; }
-.vo-card figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+.vo-card[data-place="-2"] { transform: translateX(-48cqw) rotateY(50deg) scale(.7); }
+.vo-card[data-place="2"] { transform: translateX(48cqw) rotateY(-50deg) scale(.7); }
+/* The text is laid out anew for its place, so it fades in once the card has moved */
+.vo-card > :is(.vo-top, blockquote, figcaption) { animation: vo-front .5s .35s backwards; }
+.vo-card:not([data-place="0"]) > :is(.vo-top, blockquote, figcaption) { animation-name: vo-side; }
+@keyframes vo-front { from { opacity: 0; } }
+@keyframes vo-side { from { opacity: 0; } }
+.vo-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; }
+.vo-mark { flex: none; width: 48px; height: 36px; fill: var(--a); }
+.vo-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 99px; font-size: 14px; font-weight: 700; color: var(--color-ink); border: 1.5px solid var(--line); }
+.vo-tag svg { color: var(--a); fill: currentColor; }
+.vo-card blockquote { margin: 24px 0; }
+.vo-card figcaption { display: flex; align-items: center; gap: 16px; margin-top: auto; }
 .vo-card figcaption b { display: block; font-size: 17px; }
-.vo-card figcaption small { display: block; font-size: 14.5px; color: #5B5249; }
-:where([data-theme="dark"]) .vo-card figcaption small { color: #C3CCE2; }
-.vo-avatar { position: relative; flex: none; display: grid; place-items: center; width: 56px; aspect-ratio: 200 / 230; font-size: 16px; font-weight: 800; color: var(--color-charcoal-950); }
-:where([data-theme="dark"]) .vo-avatar { color: #F5F5F7; }
-.vo-avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #F9A55A; }
-:where([data-theme="dark"]) .vo-avatar svg { fill: #5A4BA6; }
-.vo-avatar span { position: relative; }
-/* Sunset behind the quote: a low sun and landmarks in two depths, coloured through a mask and faded out towards the name */
-.vo-scene { --sky: url("/images/skyline-mask.svg"); --k: .84; position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: calc(var(--r) - 2px); pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent 52%, #000 76%); mask: linear-gradient(90deg, transparent 52%, #000 76%); }
-.vo-scene i { position: absolute; right: 11%; bottom: -70px; width: 190px; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#FFB45F, #FFDDB4 72%); box-shadow: 0 0 70px 24px rgba(255, 178, 92, .34); transition: transform 1.4s .15s var(--ease-brand); }
-:where([data-theme="dark"]) .vo-scene i { background: linear-gradient(#8F7BD6, #4A3F8C 72%); box-shadow: 0 0 70px 24px rgba(128, 108, 206, .26); }
-.vo-scene b, .vo-scene::before { content: ""; position: absolute; right: 0; bottom: 0; width: 100%; height: calc(200px * var(--k)); background: #B4500F; -webkit-mask: var(--sky) no-repeat; mask: var(--sky) no-repeat; -webkit-mask-size: auto 100%; mask-size: auto 100%; --ww: calc(1454px * var(--k)); -webkit-mask-position: right calc(var(--x) * var(--k) * 1px - var(--ww)) bottom 0; mask-position: right calc(var(--x) * var(--k) * 1px - var(--ww)) bottom 0; transition: transform 1.4s .1s var(--ease-brand); }
-:where([data-theme="dark"]) .vo-scene b { background: #CFC2F7; }
-.vo-scene::before { --k: 1.3; opacity: .13; }
-:where([data-theme="dark"]) .vo-scene::before { background: #A996E8; }
-.vo-card:not([data-place="0"]) .vo-scene i { transform: translateY(90px); }
-.vo-card:not([data-place="0"]) .vo-scene b { transform: translateX(36px); }
-/* Dots: the active one is a bar that fills while its quote is in front. The fill is the timer. */
-/* The glow swaps the theme colours on purpose (Devanshu, 13 Dec 2026): violet on the light theme, orange on the dark one. */
+.vo-card figcaption small { display: block; font-size: 14.5px; color: var(--soft); }
+.vo-avatar { flex: none; display: grid; place-items: center; width: 56px; aspect-ratio: 1; border-radius: 50%; font-size: 16px; font-weight: 800; color: var(--on-a); background: var(--a); }
+/* Side cards: lighter text, no tag and no landmarks */
+.vo-card:not([data-place="0"]) .vo-mark { width: 38px; height: 29px; fill: var(--b); }
+.vo-card:not([data-place="0"]) .vo-tag { display: none; }
+.vo-card:not([data-place="0"]) blockquote { margin: 12px 0 16px; font-size: clamp(16px, 1.42cqw, 26px); font-weight: 500; letter-spacing: -.01em; }
+.vo-card:not([data-place="0"]) figcaption { gap: 12px; }
+.vo-card:not([data-place="0"]) figcaption b { font-size: 15.5px; }
+.vo-card:not([data-place="0"]) figcaption small { font-size: 14px; }
+.vo-card:not([data-place="0"]) .vo-avatar { width: 46px; font-size: 15px; color: var(--on-b); background: var(--b); }
+:where([data-theme="dark"]) .vo-card:not([data-place="0"]) .vo-avatar { background: #5B3FA8; }
+
+/* Landmarks in line art at the bottom right of the front card, coloured through a mask and faded out towards the name */
+.vo-scene { --sky: url("/images/skyline-mask.svg"); --k: .62; position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: calc(var(--r) - 2px); pointer-events: none; opacity: 0; -webkit-mask: linear-gradient(90deg, transparent 50%, #000 74%); mask: linear-gradient(90deg, transparent 50%, #000 74%); transition: opacity .3s; }
+.vo-card[data-place="0"] .vo-scene { opacity: 1; transition: opacity .9s .4s; }
+.vo-scene i { position: absolute; right: 0; bottom: 26px; width: 100%; height: calc(200px * var(--k)); background: var(--a); -webkit-mask: var(--sky) no-repeat; mask: var(--sky) no-repeat; -webkit-mask-size: auto 100%; mask-size: auto 100%; --ww: calc(1454px * var(--k)); -webkit-mask-position: right calc(var(--x) * var(--k) * 1px - var(--ww)) bottom 0; mask-position: right calc(var(--x) * var(--k) * 1px - var(--ww)) bottom 0; }
+.vo-scene::after { content: ""; position: absolute; right: 0; bottom: 25px; width: 52%; height: 1.5px; background: linear-gradient(90deg, transparent, var(--a) 45%); box-shadow: 0 0 12px 1px var(--a); }
+
 /* Glowing edge of the front card: a soft halo all round, and two lights that run round the edge once per turn.
    .vo-edge is the sharp line, .vo-halo its blurred glow outside, .vo-inner a faint light travelling inside the card. */
-.vo-card { box-shadow: 0 0 0 0 transparent; }
-.vo-card[data-place="0"] { background: var(--face) padding-box, var(--edge) border-box; box-shadow: 0 0 34px 2px var(--glow), inset 0 0 44px -14px var(--glow); }
 .vo-light { position: absolute; inset: -2px; z-index: -1; border-radius: var(--r); pointer-events: none; opacity: 0; transition: opacity .5s; }
 .vo-card[data-place="0"] .vo-light { opacity: 1; transition: opacity .8s .5s; }
 .vo-light span { position: absolute; inset: 0; border-radius: inherit; }
@@ -259,6 +268,7 @@
 .vo-inner { overflow: hidden; opacity: .2; }
 .vo-inner i { width: 560px; height: 560px; background: radial-gradient(circle, var(--beam), transparent 66%); }
 
+/* Dots: the active one is a bar that fills while its quote is in front. The fill is the timer. */
 .vo-dots { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 28px; }
 .vo-dot { display: grid; place-items: center; min-width: 28px; height: 32px; padding: 0 6px; background: none; border: 0; cursor: pointer; }
 .vo-dot i { display: block; overflow: hidden; width: 10px; height: 10px; border-radius: 99px; background: #DCC7AF; transition: width .4s var(--ease-brand), background-color .2s; }
@@ -266,30 +276,29 @@
 .vo-dot:hover i { background: #C9A67F; }
 :where([data-theme="dark"]) .vo-dot:hover i { background: #5A6CA8; }
 .vo-dot[aria-current="true"] i { width: 46px; }
-.vo-dot b { display: block; height: 100%; border-radius: inherit; background: var(--color-orange-500); transform-origin: 0 50%; animation: vo-turn var(--turn) linear forwards; }
-:where([data-theme="dark"]) .vo-dot b { background: #A993E6; }
+.vo-dot b { display: block; height: 100%; border-radius: inherit; background: var(--a); transform-origin: 0 50%; animation: vo-turn var(--turn) linear forwards; }
 @keyframes vo-turn { from { transform: translateX(-100%); } }
 .vo:not(.vo-seen) .vo-light i { animation-play-state: paused !important; }
+.vo-held .vo-dot b { animation: none; }
 .vo-paused .vo-dot b, .vo:has(:focus-visible) .vo-dot b { animation-play-state: paused; }
-@media (hover: hover) { .vo-stage:hover + .vo-dots .vo-dot b { animation-play-state: paused; } .vo-card:is([data-place="-1"], [data-place="1"]):hover::after { opacity: .15; transition-duration: .25s; } }
-@media (max-width: 1023px) { .vo-stage { --w: 76%; --shift: 89%; --tilt: 24deg; --small: .84; } }
+@media (hover: hover) { .vo-stage:hover + .vo-dots .vo-dot b { animation-play-state: paused; } .vo-card:is([data-place="-1"], [data-place="1"]):hover { box-shadow: 0 0 44px -4px var(--glow-b); } }
+@media (max-width: 1279px) { .vo-card:not([data-place="0"]) .vo-avatar { display: none; } .vo-scene { --k: .5; -webkit-mask-image: linear-gradient(90deg, transparent 58%, #000 80%); mask-image: linear-gradient(90deg, transparent 58%, #000 80%); } }
+@media (max-width: 1023px) { .vo-stage { --w: 74cqw; --sw: 46cqw; --shift: 58cqw; --tilt: 24deg; } }
 @media (max-width: 767px) {
-  .vo-stage { --w: 88%; }
-  .vo-card { --r: 22px; }
-  .vo-mark { width: 34px; height: 26px; }
-  .vo-tag { padding: 6px 11px; font-size: 13px; }
-  .vo-card { padding-bottom: 128px; }
-  .vo-scene { --k: .6; -webkit-mask: none; mask: none; }
-  .vo-scene::before { --k: .9; }
-  .vo-scene i { bottom: -50px; width: 130px; }
+  .vo-stage { --w: 90cqw; --sw: 60cqw; --shift: 74cqw; --r: 22px; }
+  .vo-mark { width: 36px; height: 27px; }
+  .vo-tag { padding: 6px 12px; font-size: 13px; }
+  .vo-size { padding-block: 86px 206px; }
+  .vo-card[data-place="0"] { padding-bottom: 130px; }
+  .vo-scene { -webkit-mask: none; mask: none; }
+  .vo-scene::after { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .vo-card, .vo-card::after, .vo-dot i, .vo-scene i, .vo-scene b { transition: none; } .vo-dot b { animation: none; } .vo-light i { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .vo-card, .vo-dot i, .vo-scene { transition: none !important; } .vo-card > * { animation: none !important; } .vo-dot b { animation: none; } .vo-light i { animation: none !important; } }
 
 @media (max-width: 1023px) {
   .ev-card-lg { width: 72%; }
 }
 @media (max-width: 767px) {
-  .kpi-band { margin-top: 0; padding: 18px 0; }
   .kb { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
   .kb-tile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "value" "viz"; grid-template-rows: auto auto auto; }
   .kb-bars { height: 80px; max-height: none; }
@@ -329,6 +338,8 @@
 .page-title { margin: 0; font-size: clamp(44px, 6vw, 88px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--color-ink); }
 .page-lede { max-width: 620px; margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #2A231D; }
 :where([data-theme="dark"]) .page-lede { color: #F5F5F7; }
+.page-lede a { color: var(--color-orange-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+:where([data-theme="dark"]) .page-lede a { color: var(--color-orange-300); }
 .page-soon { display: inline-block; margin-top: 22px; padding: 6px 12px; border-radius: 999px; background: #FFF1E3; border: 1px solid #FFD3A8; color: var(--color-orange-700); font-size: 13px; font-weight: 700; }
 :where([data-theme="dark"]) .page-soon { background: #1B2D55; border: 1px solid #2C4070; color: var(--color-orange-300); }
 .page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }

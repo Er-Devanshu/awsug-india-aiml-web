@@ -46,6 +46,7 @@
 | `skyline-mask.svg` | Home, behind the testimonials | Line art of Indian landmarks, the same drawings as the About header | Traced from the photos listed below | Unsplash License (see below) |
 | `share.png` | Link preview when a page is shared (1200×630) | The group's logo, copied from `assets/brand/logo-kit/og-image-1200x630.png` | AWS User Group India AI/ML | Owned by the user group |
 | `leader-devanshu.webp` | About page, Community Leader card (1200×900) | Portrait, cropped to head and shoulders with the white background removed | Supplied by the person shown, 13 Dec 2026 | For this website only |
+| `organiser-harsh.webp` | About page, Lead Organiser card (1200×900) | Portrait of Harsh Khatri, cropped to head and shoulders with the riverside background removed | Supplied by Devanshu, 14 Dec 2026 | For this website only |
 | `leader-shyamal.webp` | About page, Event Organiser card (1200×900) | Portrait of Shyamal Joshi, cropped to head and shoulders with the garden background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
 | `leader-hitesh.webp` | About page, Event Organiser card (1200×900) | Portrait of Hitesh Solanki, cropped to head and shoulders with the lounge background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
 

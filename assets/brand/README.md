@@ -1,4 +1,4 @@
-<!-- doc {"title":"Brand kit","tagline":"The official logo, colour tokens, logo kit and README artwork","section":"Brand","badges":[["logo colourways","9"],["website themes","light and dark"],["updated","13 Dec 2026"]],"links":[["Brand tokens","brand-tokens.md"],["Logo kit","logo-kit/README.md"],["Colourways","logo-kit/colourways/README.md"],["AWS logo status","aws-official/README.md"]]} -->
+<!-- doc {"title":"Brand kit","tagline":"The official logo, colour tokens, logo kit and README artwork","section":"Brand","badges":[["logo colourways","4"],["website themes","light and dark"],["updated","13 Dec 2026"]],"links":[["Brand tokens","brand-tokens.md"],["Logo kit","logo-kit/README.md"],["Colourways","logo-kit/colourways/README.md"],["AWS logo status","aws-official/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -6,7 +6,7 @@
 
 <img src="readme/banners/assets--brand--readme.svg" alt="Brand kit. The official logo, colour tokens, logo kit and README artwork" width="100%">
 
-![logo colourways: 9](https://img.shields.io/badge/logo%20colourways-9-9050E8?style=for-the-badge)
+![logo colourways: 4](https://img.shields.io/badge/logo%20colourways-4-9050E8?style=for-the-badge)
 ![website themes: light and dark](https://img.shields.io/badge/website%20themes-light%20and%20dark-B05EF8?style=for-the-badge)
 ![updated: 13 Dec 2026](https://img.shields.io/badge/updated-13%20Dec%202026-0F1D36?style=for-the-badge)
 
@@ -31,7 +31,7 @@
 
 <!-- /header -->
 
-> Everything that makes the group look like itself: the official logo, the colour tokens, a logo kit in nine colourways, and the status of the AWS logo.
+> Everything that makes the group look like itself: the official logo, the colour tokens, a logo kit in four colourways, and the status of the AWS logo.
 
 ## 📁 Contents
 
@@ -39,7 +39,7 @@
 |---|---|
 | [`logo-official.png`](logo-official.png) | The group's official logo (1254×1254). Master reference for every redraw |
 | [`brand-tokens.md`](brand-tokens.md) | Website colours for both themes, contrast ratios, typography and usage rules |
-| [`logo-kit/`](logo-kit/README.md) | Vector logo, logo mark, favicon, app icons, social preview image and [nine colourways](logo-kit/colourways/README.md) |
+| [`logo-kit/`](logo-kit/README.md) | Vector logo, logo mark, favicon, app icons, social preview image and [four colourways](logo-kit/colourways/README.md) |
 | [`aws-official/`](aws-official/README.md) | Status of the official AWS logo: **blocked** until AWS gives written permission |
 | [`readme/`](readme/README.md) | Banners, footer and avatars used in this repository's Markdown files |
 
@@ -68,7 +68,7 @@ The site's logo is one drawing that takes its colours from `--logo-primary`, `--
 
 ## ✅ Done
 
-- Nine logo colourways, icons and a social preview image, made 7 Dec 2026.
+- Four logo colourways, icons and a social preview image, made 7 Dec 2026.
 - Tokens for the light and dark themes, checked against the site's CSS on 13 Dec 2026.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
