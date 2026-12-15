@@ -32,7 +32,7 @@
 :root[data-lamp="off"]::view-transition-new(root) { z-index: 1; }
 
 /* Log in button, shown once site.login.href is set (lib/site.ts). On phones it sits in the menu instead. */
-.login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 700; white-space: nowrap; color: #fff; background: var(--color-orange-700); transition: background .2s, transform .2s var(--ease-brand); }
+.login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-size: .9375rem; font-weight: 700; white-space: nowrap; color: #fff; background: var(--color-orange-700); transition: background .2s, transform .2s var(--ease-brand); }
 .login-btn:hover { background: #A93A0B; transform: translateY(-1px); }
 :where([data-theme="dark"]) .login-btn:hover { background: #6429C0; }
 @media (max-width: 767px) { .login-bar { display: none; } }

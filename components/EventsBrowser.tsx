@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { EventItem } from "@/lib/events";
 import { splitEvents } from "@/lib/events";
 import { when } from "@/lib/when";
@@ -32,15 +32,17 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
     (!q.trim() || `${e.title} ${e.summary} ${e.location}`.toLowerCase().includes(q.trim().toLowerCase())),
   );
   const filtered = format !== "all" || !!q.trim();
-  const clear = () => { setFormat("all"); setQ(""); };
+  const allFormats = useRef<HTMLInputElement>(null);
+  // The button that was pressed goes away or turns off, so the focus moves to "All formats"
+  const clear = () => { setFormat("all"); setQ(""); allFormats.current?.focus({ preventScroll: true }); };
 
   return (
     <div className="evp-layout">
       <div className="evp-col">
         <div className="evp-controls">
-          <div className="evp-pills" role="tablist" aria-label="Events">
+          <div className="evp-pills" role="group" aria-label="Which events to show">
             {([["upcoming", "Upcoming Events"], ["past", "Past Events"], ["all", "All Events"]] as const).map(([t, l]) => (
-              <button key={t} role="tab" data-tab={t} aria-selected={tab === t} aria-controls="evp-panel" className="evp-pill" onClick={() => setTab(t)}>
+              <button key={t} data-tab={t} aria-pressed={tab === t} className="evp-pill" onClick={() => setTab(t)}>
                 {l}{t !== "all" && ` (${lists[t].length})`}
               </button>
             ))}
@@ -53,7 +55,7 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
         </div>
 
         <p role="status" className="sr-only">{shown.length} {shown.length === 1 ? "event" : "events"} shown</p>
-        <div id="evp-panel" role="tabpanel" key={`${tab}${format}`}>
+        <div key={`${tab}${format}`}>
           {shown.length === 0 && (
             <div className="evp-empty">
               <span className="evp-empty-ic"><Icon name="calendar" className="size-7" /></span>
@@ -81,7 +83,7 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
           <legend>Format</legend>
           {([["all", "All formats"], ["inperson", "In-person"], ["online", "Online"]] as const).map(([v, l]) => (
             <label key={v} className="evp-check">
-              <input type="checkbox" checked={format === v} onChange={() => setFormat(format === v && v !== "all" ? "all" : v)} />
+              <input ref={v === "all" ? allFormats : undefined} type="checkbox" checked={format === v} onChange={() => setFormat(format === v && v !== "all" ? "all" : v)} />
               <span aria-hidden="true" />{l}
             </label>
           ))}

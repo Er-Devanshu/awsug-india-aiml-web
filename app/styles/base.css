@@ -4,6 +4,7 @@
    In every file here, a rule whose colours change at night is followed directly by its :where([data-theme="dark"]) twin.
    :where() adds no specificity, so the two always win or lose together. Change a colour in one, check the other. */
 @theme {
+  --spacing: 4px; /* icons and boxes keep their size when someone sets a larger text size in their browser; text uses rem */
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-cream: #FBF6EF;
   --color-ink: #17130F;
@@ -49,11 +50,11 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 .skip:focus { left: 8px; }
 
 /* Buttons */
-.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; transition: transform .2s var(--ease-brand), background .2s, border-color .2s; }
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; transition: transform .2s var(--ease-brand), background .2s, border-color .2s; }
 .btn .arrow { transition: transform .2s var(--ease-brand); }
 .btn:hover .arrow { transform: translateX(4px); }
 
-.nav-link { position: relative; padding: 10px 14px; font-size: 15px; font-weight: 500; color: var(--color-stone-600); border-radius: 10px; transition: color .2s; }
+.nav-link { position: relative; padding: 10px 14px; font-size: .9375rem; font-weight: 500; color: var(--color-stone-600); border-radius: 10px; transition: color .2s; }
 .nav-link:hover { color: var(--color-ink); }
 .nav-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-brand); }
 .nav-link:hover::after { transform: scaleX(1); }

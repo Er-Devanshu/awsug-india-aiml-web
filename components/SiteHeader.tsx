@@ -9,6 +9,7 @@ import { ThemeLamp } from "./ThemeLamp";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const on = () => { setScrolled(window.scrollY > 24); };
@@ -16,23 +17,30 @@ export function SiteHeader() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  // Escape closes the mobile menu and puts the focus back on its button
+  // The mobile menu closes on Escape (focus goes back to its button), on a tap outside, and when the focus leaves the header
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } };
+    const onLeave = (e: Event) => { if (!header.current?.contains(e.target as Node)) setOpen(false); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onLeave);
+    document.addEventListener("focusin", onLeave);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onLeave);
+      document.removeEventListener("focusin", onLeave);
+    };
   }, [open]);
 
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${scrolled || open ? "border-sand bg-cream/90 backdrop-blur-md" : "border-transparent bg-cream"}`}>
+    <header ref={header} className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${scrolled || open ? "border-sand bg-cream/90 backdrop-blur-md" : "border-transparent bg-cream"}`}>
       <div className={`wrap grid grid-cols-[1fr_auto] items-center gap-4 transition-[height] lg:gap-7 duration-200 md:grid-cols-[1fr_auto_1fr] ${scrolled ? "h-16" : "h-[76px]"}`}>
         <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-3 justify-self-start" aria-label={`${site.name}, home`}>
           <AnimatedLogo mark className="logo-bold h-[52px] w-[46px]" />
           <i className="h-8 w-px bg-sand" aria-hidden="true" />
           <span className="whitespace-nowrap leading-tight">
-            <b className="block text-[15px] font-bold text-ink">AWS User Group</b>
-            <span className="block text-[13px] font-semibold text-orange-700 [[data-theme=dark]_&]:text-orange-600">India · AI/ML</span>
+            <b className="block text-[min(.9375rem,4.6vw)] font-bold text-ink">AWS User Group</b>
+            <span className="block text-[min(.8125rem,4vw)] font-semibold text-orange-700 [[data-theme=dark]_&]:text-orange-600">India · AI/ML</span>
           </span>
         </Link>
 
@@ -54,7 +62,7 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-sand bg-cream px-4 pb-5 pt-2 md:hidden">
           {site.nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3.5 text-[17px] font-medium text-ink">{n.label}</Link>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
           ))}
           {site.login.href && <Link href={site.login.href} onClick={() => setOpen(false)} className="login-btn mt-3 w-full">{site.login.label}</Link>}
         </nav>

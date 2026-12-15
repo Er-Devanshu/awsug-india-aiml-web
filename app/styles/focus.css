@@ -1,7 +1,7 @@
 /* ============ Focus areas (components/FocusAreas.tsx): an AI system on a circuit board, home page ============ */
 .fx { padding: 96px 0; color: var(--color-cream); background: linear-gradient(180deg, #241D18 0%, #1C1814 140px, #1C1814 calc(100% - 140px), #211A15 100%); }
 :where([data-theme="dark"]) .fx { color: var(--color-ink); background: linear-gradient(180deg, #182950 0%, #142345 140px, #142345 calc(100% - 140px), #162648 100%); }
-.fx-lede { margin: -20px 0 0; max-width: 78ch; font-size: 17px; color: #CDB9A5; }
+.fx-lede { margin: -20px 0 0; max-width: 78ch; font-size: 1.0625rem; color: #CDB9A5; }
 :where([data-theme="dark"]) .fx-lede { color: #CBD4E8; }
 .fx-board { --gap: 60px; --gap2: 44px; --next: 150px; position: relative; margin-top: 32px; padding: clamp(20px, 2.4vw, 32px); border-radius: 28px; color: #FFFDF9; background: #15110E; border: 1.5px solid rgba(242,122,26,.6); box-shadow: 0 0 0 6px rgba(242,122,26,.08), 0 40px 80px -40px rgba(20,17,15,.7); overflow: hidden; isolation: isolate; }
 :where([data-theme="dark"]) .fx-board { color: #F5F5F7; background: #0A1429; border: 1.5px solid rgba(162,90,245,.6); box-shadow: 0 0 0 6px rgba(162,90,245,.08), 0 40px 80px -40px rgba(3,8,20,.7); }
@@ -34,7 +34,7 @@
 /* top and bottom rails: label · text, services right beside them */
 .fx-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(rgba(242,122,26,.07) 0 0), #15110E; border: 1px solid rgba(242,122,26,.3); }
 :where([data-theme="dark"]) .fx-rail { background: linear-gradient(rgba(162,90,245,.07) 0 0), #0A1429; border: 1px solid rgba(162,90,245,.3); }
-.fx-rail p { margin: 0; font-size: 15px; color: #FFFDF9; }
+.fx-rail p { margin: 0; font-size: .9375rem; color: #FFFDF9; }
 :where([data-theme="dark"]) .fx-rail p { color: #F5F5F7; }
 .fx-dot { color: #F2994A; font-weight: 800; }
 :where([data-theme="dark"]) .fx-dot { color: #BC6BFC; }
@@ -43,7 +43,7 @@
 .fx-guard { margin-bottom: 28px; }
 .fx-ops { margin-top: 0; }
 .fx-tags, .fx-svc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.fx-tags li { padding: 5px 11px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #FFE2C2; background: rgba(242,122,26,.16); border: 1px solid rgba(242,122,26,.45); }
+.fx-tags li { padding: 5px 11px; border-radius: 999px; font-size: .875rem; font-weight: 700; color: #FFE2C2; background: rgba(242,122,26,.16); border: 1px solid rgba(242,122,26,.45); }
 :where([data-theme="dark"]) .fx-tags li { color: #E6CCFF; background: rgba(162,90,245,.16); border: 1px solid rgba(162,90,245,.45); }
 
 /* the pipeline: chips and traces */
@@ -67,9 +67,9 @@
 .fx-next-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #FFB066; border: 1.5px dashed rgba(242,122,26,.7); }
 :where([data-theme="dark"]) .fx-next-ic { color: #CB8CFF; border: 1.5px dashed rgba(162,90,245,.7); }
 .fx-next-ic .fx-ic-svg { width: 22px; height: 22px; }
-.fx-next h3 { margin: 4px 0 0; font-size: 17px; font-weight: 800; color: #FFFDF9; }
+.fx-next h3 { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 800; color: #FFFDF9; }
 :where([data-theme="dark"]) .fx-next h3 { color: #F5F5F7; }
-.fx-next p { margin: 0; font-size: 14px; line-height: 1.45; color: #E6D9CB; }
+.fx-next p { margin: 0; font-size: .875rem; line-height: 1.45; color: #E6D9CB; }
 :where([data-theme="dark"]) .fx-next p { color: #CBD4E8; }
 .fx-chip-head { display: flex; align-items: center; gap: 14px; }
 .fx-ic { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 14px; color: #FFB066; background: radial-gradient(circle at 50% 40%, rgba(242,122,26,.35), rgba(242,122,26,.08) 70%); box-shadow: 0 0 0 1px rgba(242,122,26,.45), 0 0 26px -6px rgba(242,122,26,.75); }
@@ -78,13 +78,13 @@
 .fx-ic-svg { width: 30px; height: 30px; filter: drop-shadow(0 0 6px rgba(242,122,26,.8)); }
 :where([data-theme="dark"]) .fx-ic-svg { filter: drop-shadow(0 0 6px rgba(162,90,245,.8)); }
 .fx-ic-sm .fx-ic-svg { width: 21px; height: 21px; }
-.fx-chip h3 { margin: 0; font-size: 19px; line-height: 1.2; font-weight: 800; letter-spacing: -.015em; color: #FFFDF9; }
+.fx-chip h3 { margin: 0; font-size: 1.1875rem; line-height: 1.2; font-weight: 800; letter-spacing: -.015em; color: #FFFDF9; }
 :where([data-theme="dark"]) .fx-chip h3 { color: #F5F5F7; }
-.fx-chip p { margin: 0; font-size: 15px; line-height: 1.5; color: #E6D9CB; }
+.fx-chip p { margin: 0; font-size: .9375rem; line-height: 1.5; color: #E6D9CB; }
 :where([data-theme="dark"]) .fx-chip p { color: #CBD4E8; }
 .fx-svc { flex-direction: column; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(242,122,26,.22); }
 :where([data-theme="dark"]) .fx-svc { border-top: 1px solid rgba(162,90,245,.22); }
-.fx-svc li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #FFE2C2; }
+.fx-svc li { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 600; color: #FFE2C2; }
 :where([data-theme="dark"]) .fx-svc li { color: #E6CCFF; }
 .fx-svc li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 1px; background: #F27A1A; box-shadow: 0 0 6px #F27A1A; }
 :where([data-theme="dark"]) .fx-svc li::before { background: #A25AF5; box-shadow: 0 0 6px #A25AF5; }
