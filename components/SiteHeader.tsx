@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { AnimatedLogo } from "./AnimatedLogo";
 import { ThemeLamp } from "./ThemeLamp";
 
 export function SiteHeader() {
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -46,7 +48,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden gap-1 justify-self-center md:flex">
           {site.nav.map((n) => (
-            <Link key={n.href} href={n.href} className="nav-link">{n.label}</Link>
+            <Link key={n.href} href={n.href} className="nav-link" aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
           ))}
         </nav>
         <div className="flex h-full items-center justify-self-end gap-3">
@@ -62,7 +64,7 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-sand bg-cream px-4 pb-5 pt-2 md:hidden">
           {site.nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={path === n.href ? "page" : undefined} className="block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
           ))}
           {site.login.href && <Link href={site.login.href} onClick={() => setOpen(false)} className="login-btn mt-3 w-full">{site.login.label}</Link>}
         </nav>

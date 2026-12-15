@@ -9,6 +9,7 @@ import { UntilEnded } from "./UntilEnded";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { Voices } from "./Voices";
+import { NewTab } from "@/components/NewTab";
 
 function DateTile({ p, big = false }: { p: ReturnType<typeof when>; big?: boolean }) {
   return (
@@ -71,7 +72,7 @@ export async function UpcomingEvents() {
         {!first ? (
           <p className="ev-empty">
             {events ? "New sessions are on the way. Follow the group on Meetup to hear first." : "We couldn't load the events just now."}{" "}
-            <a href={site.meetupUrl} target="_blank" rel="noopener" className="link-arrow">See all events on Meetup <Icon name="arrow" className="arrow size-4" /></a>
+            <a href={site.meetupUrl} target="_blank" rel="noopener" className="link-arrow">See all events on Meetup <Icon name="arrow" className="arrow size-4" /><NewTab /></a>
           </p>
         ) : (
           <>
@@ -96,7 +97,7 @@ export async function UpcomingEvents() {
                       </span>
                       <span className="ev-rsvp">RSVP on Meetup <Icon name="arrow" className="arrow size-4" /></span>
                     </div>
-                  </a>
+                  <NewTab /></a>
                 );
               })()}
             </div>
@@ -111,10 +112,10 @@ export async function UpcomingEvents() {
                     <DateTile p={p} />
                     <div className="min-w-0 flex-1">
                       <h3 className="ev-title-sm">{e.title}</h3>
-                      <span className="ev-meta"><span><Icon name="pin" className="size-4" />{where(e)} · {p.time} IST</span></span>
+                      <span className="ev-meta"><span><Icon name="pin" className="size-4" /><span className="sr-only">{p.wd}, {p.mon} {p.dnum}, </span>{where(e)} · {p.time} IST</span></span>
                     </div>
                     <EventArt online={e.online} />
-                  </a>
+                  <NewTab /></a>
                 );
               })}
             </div>

@@ -378,3 +378,7 @@ li:hover > .av-watermark { opacity: .13; transform: translate(-6px, -6px); }
   .tm-frame, .tm-photo { transition: none !important; animation: none !important; transform: none !important; }
   .tm-leads > li, .tm-crew > li { opacity: 1 !important; translate: none !important; transition: none !important; }
 }
+/* The About title block is visible from the first paint (it is what the page is judged by), and only rises a little */
+.av-rise { animation: avRiseIn .6s var(--ease-brand) both; }
+@keyframes avRiseIn { from { transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .av-rise { animation: none; } }

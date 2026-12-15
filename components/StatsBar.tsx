@@ -126,7 +126,7 @@ export async function StatsBar() {
 
           <dl className="kb-tile" style={css({ "--i": 1 })}>
               <Head icon="star" label="Community rating" />
-              <dd className="kb-value"><CountUp to={c.rating} text={c.rating.toFixed(1)} decimals={1} /><span className="kb-of">/ 5</span><span className="sr-only"> out of 5</span></dd>
+              <dd className="kb-value"><CountUp to={c.rating} text={c.rating.toFixed(1)} decimals={1} /><span className="kb-of" aria-hidden="true">/ 5</span><span className="sr-only"> out of 5</span></dd>
             <dd className="kb-viz" aria-hidden="true"><Stars value={c.rating} /></dd>
             <Icon name="star" className="kb-mark" />
           </dl>
@@ -141,7 +141,7 @@ export async function StatsBar() {
           <dl className="kb-tile" style={css({ "--i": 3 })}>
               <Head icon="ticket" label="Seats claimed" />
               <Value f={rsvps} />
-            <dd className="kb-viz" role="img" aria-label={`RSVPs per session, oldest first${stats.series.some((s) => s.upcoming) ? ", the last ones still open" : ""}`}><Bars series={stats.series} /></dd>
+            <dd className="kb-viz" aria-hidden="true"><Bars series={stats.series} /></dd>
             <Icon name="ticket" className="kb-mark" />
           </dl>
         </div>

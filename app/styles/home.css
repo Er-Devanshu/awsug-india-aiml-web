@@ -271,6 +271,11 @@
 
 /* Dots: the active one is a bar that fills while its quote is in front. The fill is the timer. */
 .vo-dots { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 28px; }
+.vo-pause { display: grid; place-items: center; width: 32px; height: 32px; margin-right: 6px; padding: 0; border: 1px solid #DCC7AF; border-radius: 99px; background: none; color: #5C5148; cursor: pointer; }
+.vo-pause svg { width: 12px; height: 12px; fill: currentColor; }
+.vo-pause:hover { border-color: var(--color-orange-600); color: var(--color-orange-600); }
+:where([data-theme="dark"]) .vo-pause { border-color: #3A4C85; color: #B9C4DC; }
+:where([data-theme="dark"]) .vo-pause:hover { border-color: #B57BFF; color: #E3C7FF; }
 .vo-dot { display: grid; place-items: center; min-width: 28px; height: 32px; padding: 0 6px; background: none; border: 0; cursor: pointer; }
 .vo-dot i { display: block; overflow: hidden; width: 10px; height: 10px; border-radius: 99px; background: #DCC7AF; transition: width .4s var(--ease-brand), background-color .2s; }
 :where([data-theme="dark"]) .vo-dot i { background: #3A4C85; }
@@ -281,7 +286,7 @@
 @keyframes vo-turn { from { transform: translateX(-100%); } }
 .vo:not(.vo-seen) .vo-light i { animation-play-state: paused !important; }
 .vo-held .vo-dot b { animation: none; }
-.vo-paused .vo-dot b, .vo:has(:focus-visible) .vo-dot b { animation-play-state: paused; }
+.vo-paused .vo-dot b, .vo:focus-within .vo-dot b { animation-play-state: paused; }
 @media (hover: hover) { .vo-stage:hover + .vo-dots .vo-dot b { animation-play-state: paused; } .vo-card:is([data-place="-1"], [data-place="1"]):hover { box-shadow: 0 0 44px -4px var(--glow-b); } }
 @media (max-width: 1279px) { .vo-card:not([data-place="0"]) .vo-avatar { display: none; } .vo-scene { --k: .5; -webkit-mask-image: linear-gradient(90deg, transparent 58%, #000 80%); mask-image: linear-gradient(90deg, transparent 58%, #000 80%); } }
 @media (max-width: 1023px) { .vo-stage { --w: 74cqw; --sw: 46cqw; --shift: 58cqw; --tilt: 24deg; } }
@@ -361,3 +366,5 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   .kb-tile { opacity: 1; transform: none; }
 }
 @media (max-width: 379px) { .ev-meta i { display: none; } }
+/* Browsers without shape motion paths (older Safari) would leave the two lights parked in a corner: hide them; the glowing edge stays */
+@supports not (offset-path: inset(0 round 1px)) { .vo-light i { display: none; } }

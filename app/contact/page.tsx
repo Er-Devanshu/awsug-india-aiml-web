@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import skyline from "@/public/images/contact-skyline.webp";
 import skylineNight from "@/public/images/contact-skyline-night.webp";
 import { faqSchema, jsonLd, pageMeta } from "@/lib/seo";
+import { NewTab } from "@/components/NewTab";
 
 /** The chat card over the image: what people most often write to us about, then our nudge to the buttons. */
 const ASKS = ["Want to give a talk?", "Got a venue for a meetup?", "An idea for the site?"];
@@ -40,13 +41,13 @@ export default function ContactPage() {
         </div>
         <div className="cx-art">
           <div className="cx-art-frame">
-            {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Quality 90 (next.config.ts); phones get a smaller copy. */}
+            {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Default quality 75: half the size of 90 with no visible banding in the sky (checked 15 Dec 2026); phones get a smaller copy. */}
             {/* loading="lazy": the copy for the other theme is hidden, so browsers don't download it until the lamp is switched. */}
-            <Image className="cx-sky-day" src={skyline} alt="" quality={90} loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
-            <Image className="cx-sky-night" src={skylineNight} alt="" quality={90} loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-day" src={skyline} alt="" loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-night" src={skylineNight} alt="" loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
             <span className="cx-art-sheen" aria-hidden="true" />
           </div>
-          <div className="cx-chat" aria-label="Things people write to us about">
+          <div className="cx-chat" role="group" aria-label="Examples of what people write to us about">
             <div className="cx-chat-head">
               <AnimatedLogo className="logo-bold logo-on-dark cx-chat-logo" />
               <span><b>AWS User Group India AI/ML</b><span>Community inbox</span></span>
@@ -70,7 +71,7 @@ export default function ContactPage() {
                   <summary>{f.q}<span className="cx-faq-ic" aria-hidden="true" /></summary>
                   <p>
                     {f.a.split(/(our Meetup page|Code of Conduct)/).map((s) =>
-                      s === "our Meetup page" ? <a key={s} href={site.meetupUrl} target="_blank" rel="noopener">{s}</a>
+                      s === "our Meetup page" ? <a key={s} href={site.meetupUrl} target="_blank" rel="noopener">{s}<NewTab /></a>
                         : s === "Code of Conduct" ? <Link key={s} href="/code-of-conduct">{s}</Link> : s)}
                   </p>
                 </details>

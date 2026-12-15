@@ -7,6 +7,7 @@ import { BrandIcon } from "@/components/BrandIcon";
 import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
 import { pageMeta } from "@/lib/seo";
+import { NewTab } from "@/components/NewTab";
 
 export const metadata = pageMeta("/about", "About AWS User Group India AI/ML: mission, goals and team",
   "Meet the people behind AWS User Group India AI/ML, a community-run group for AI, ML, GenAI and data on AWS. See our mission, goals and how we differ.");
@@ -56,7 +57,7 @@ function Person({ l, i, lead = false }: { l: (typeof leaders)[number]; i: number
         <div className={`tm-frame ${lead ? "tm-slant" : "tm-hex"}`}>
           <svg viewBox={lead ? "0 0 250 230" : "0 0 200 230"} aria-hidden="true"><path d={lead ? SLANT : HEX} /></svg>
           {l.photo
-            ? <div className="tm-cut"><Image className="tm-photo" src={l.photo} alt={l.name} width={1200} height={900} sizes={lead ? "420px" : "240px"} /></div>
+            ? <div className="tm-cut"><Image className="tm-photo" src={l.photo} alt="" width={1200} height={900} sizes={lead ? "420px" : "240px"} /></div>
             : <span aria-hidden="true">{l.initials}</span>}
         </div>
         <div className="tm-id">
@@ -79,13 +80,13 @@ export default function AboutPage() {
       {/* 1. Header */}
       <header className="av-head">
         <div className="wrap av-head-grid">
-          <Reveal className="av-head-copy">
+          <div className="av-head-copy av-rise">
             <h1 className="av-h1">AWS User Group <span>India – AI/ML</span></h1>
             <p className="av-lede">
               AWS User Group India AI/ML is a free, community-run group for AI and machine learning on AWS. Builders, learners
               and practitioners from across India meet here, mostly online, to learn from each other and share what they build.
             </p>
-          </Reveal>
+          </div>
           <Reveal className="av-head-art" delay={120}><AboutSkyline /></Reveal>
         </div>
       </header>
@@ -220,7 +221,7 @@ export default function AboutPage() {
               <h2 id="av-network" className="av-network-title">Part of the global AWS User Group community</h2>
               <p>We&apos;re part of the {site.network.name} on Meetup, a network of community-run AWS User Groups around the world.</p>
             </div>
-            <a className="btn btn-hero" href={site.network.url} target="_blank" rel="noopener">See the network <Icon name="arrow" className="arrow size-[18px]" /></a>
+            <a className="btn btn-hero" href={site.network.url} target="_blank" rel="noopener">See the network <Icon name="arrow" className="arrow size-[18px]" /><NewTab /></a>
           </Reveal>
         </div>
       </section>

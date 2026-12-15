@@ -22,7 +22,7 @@ const CITIES: { name: string; ll: LL; left?: boolean }[] = [
 
 export function IndiaMap() {
   return (
-    <svg viewBox="0 0 420 470" role="img" aria-label="Map of India with 12 cities marked, from Delhi to Kochi">
+    <svg viewBox="0 0 420 470" role="img" aria-label={`Map of India with ${CITIES.length} cities marked: ${CITIES.map((c) => c.name).join(", ")}`}>
       <defs>
         <radialGradient id="im-glow"><stop offset="0" stopColor="var(--art-f27a1a)" stopOpacity=".22" /><stop offset="1" stopColor="var(--art-f27a1a)" stopOpacity="0" /></radialGradient>
         <linearGradient id="im-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--art-2a221c)" /><stop offset="1" stopColor="var(--art-1c1713)" /></linearGradient>

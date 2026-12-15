@@ -65,7 +65,7 @@ In the tables below:
 | [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes), and `SectionHead`, the shared section heading |
 | [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": the six focus areas as an AI system on a circuit board. Hover, focus or tap lights a chip's traces |
 | [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board, with nodes that blink like status lights. Runs only while on screen |
-| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
+| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen or with the pause button before the dots. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
 
 <details>
 <summary><b>KPI strip: where each number comes from</b></summary>
@@ -112,9 +112,11 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | [`Reveal.tsx`](Reveal.tsx) | client | Fades and lifts its children in once. `pauseOffscreen` also marks them while out of view, so loops can pause |
 | [`CountUp.tsx`](CountUp.tsx) | client | Counts up once, then shows the formatted text. The server and reduced motion show the text straight away |
 | [`DaysUntil.tsx`](DaysUntil.tsx) | client | "today", "tomorrow" or "in N days", worked out in the browser so it is never out of date |
+| [`UntilEnded.tsx`](UntilEnded.tsx) | client | Hides its children once the event has ended, checked every minute, so a "Next up" card never shows a session that is over |
 | [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | shared | The logo's hexagon mark as SVG. It always draws in once. Add `logo-loop`, `logo-bold` or `logo-on-dark` to change it |
 | [`Icon.tsx`](Icon.tsx) | shared | Line icons, 24×24. `anim` adds a small loop to some of them |
 | [`BrandIcon.tsx`](BrandIcon.tsx) | shared | Meetup, Instagram and LinkedIn logos from [Simple Icons](https://simpleicons.org) (CC0) |
+| [`NewTab.tsx`](NewTab.tsx) | shared | Hidden words "(opens in a new tab)" for screen readers. Put it inside every link with `target="_blank"` |
 
 <details>
 <summary><b>Icon names</b></summary>

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { AnimatedLogo } from "./AnimatedLogo";
 import { SocialButtons } from "./SocialButtons";
+import { NewTab } from "@/components/NewTab";
 
 /** Compact footer, one row: logo; centred copyright, network and "developed and maintained by our team" line; Code of Conduct and social icons (icons left out on /contact, which shows them big). */
 export function SiteFooter() {
@@ -18,7 +19,7 @@ export function SiteFooter() {
           </Link>
           <p className="ft-line" suppressHydrationWarning>
             © {new Date().getFullYear()} AWS User Group India AI/ML · Part of the{" "}
-            <a href={site.network.url} target="_blank" rel="noopener">{site.network.name}</a>
+            <a href={site.network.url} target="_blank" rel="noopener">{site.network.name}<NewTab /></a>
             <span>Developed and maintained by our team.</span>
           </p>
           <div className="ft-end">

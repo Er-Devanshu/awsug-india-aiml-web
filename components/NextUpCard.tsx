@@ -4,6 +4,7 @@ import { when } from "@/lib/when";
 import { Icon } from "./Icon";
 import { Countdown } from "./Countdown";
 import { AddToCalendar } from "./AddToCalendar";
+import { NewTab } from "@/components/NewTab";
 
 /* Handwriting for the paper notes, in the style of the group's event posters. */
 const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-hand" });
@@ -54,7 +55,7 @@ export function NextUpCard({ e, isNext, speaker }: { e: EventItem; isNext: boole
           <a className="evp-btn evp-btn-hand" href={e.url} target="_blank" rel="noopener">
             <span>{isNext ? "RSVP on Meetup" : "View on Meetup"}<span className="sr-only">: {e.title}</span></span>
             <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 11c8-3 18-4 31-1M27 4c3 2 5 4 7 6-3 1-5 3-7 6" /></svg>
-          </a>
+          <NewTab /></a>
           {isNext && !e.cancelled && <AddToCalendar e={e} />}
         </div>
       </div>

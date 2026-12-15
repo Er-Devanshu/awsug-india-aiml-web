@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { EventCover } from "./EventCover";
 import { AddToCalendar } from "./AddToCalendar";
+import { NewTab } from "@/components/NewTab";
 
 type Tab = "upcoming" | "past" | "all";
 type Format = "all" | "inperson" | "online";
@@ -80,7 +81,7 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
               {filtered ? (
                 <button className="evp-btn evp-btn-ghost" onClick={clear}>Clear filters</button>
               ) : (
-                <a className="evp-btn" href={site.meetupUrl} target="_blank" rel="noopener">See all events on Meetup <Icon name="arrow" className="arrow size-4" /></a>
+                <a className="evp-btn" href={site.meetupUrl} target="_blank" rel="noopener">See all events on Meetup <Icon name="arrow" className="arrow size-4" /><NewTab /></a>
               )}
             </div>
           )}
@@ -116,7 +117,7 @@ function EventCard({ e, upcoming, i }: { e: EventItem; upcoming: boolean; i: num
           <li><Icon name={e.online ? "laptop" : "pin"} className="size-4" />{place}</li>
           {!upcoming && !e.cancelled && e.attendees ? <li><Icon name="users" className="size-4" />{e.attendees} RSVPs</li> : null}
         </ul>
-        <a className="evp-cta" href={e.url} target="_blank" rel="noopener">View on Meetup<span className="sr-only">: {e.title}</span> <Icon name="arrow" className="arrow size-4" /></a>
+        <a className="evp-cta" href={e.url} target="_blank" rel="noopener">View on Meetup<span className="sr-only">: {e.title}</span> <Icon name="arrow" className="arrow size-4" /><NewTab /></a>
         {upcoming && !e.cancelled && <AddToCalendar e={e} />}
       </div>
     </li>

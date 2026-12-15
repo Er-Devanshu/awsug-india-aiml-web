@@ -102,13 +102,11 @@
 .fx-pk-loop { left: auto; top: auto; margin: 0; }
 
 /* chip highlight: hover, keyboard focus or tap lights its traces */
-.fx-chip:hover, .fx-chip:focus { border-color: #FFB066; box-shadow: 0 0 0 4px rgba(242,122,26,.14), 0 0 46px -10px rgba(242,122,26,.9); }
-:where([data-theme="dark"]) .fx-chip:hover, :where([data-theme="dark"]) .fx-chip:focus { border-color: #CB8CFF; box-shadow: 0 0 0 4px rgba(162,90,245,.14), 0 0 46px -10px rgba(162,90,245,.9); }
-.fx-chip:focus-visible { outline: 2px solid #FFB066; outline-offset: 4px; }
-:where([data-theme="dark"]) .fx-chip:focus-visible { outline: 2px solid #CB8CFF; outline-offset: 4px; }
-.fx-flow:has(.fx-chip:hover, .fx-chip:focus) .fx-trace { opacity: .35; }
-.fx-flow .fx-chip:is(:hover, :focus) + .fx-link .fx-trace, .fx-flow .fx-link:has(+ .fx-chip:is(:hover, :focus)) .fx-trace { opacity: 1; box-shadow: 0 0 18px 2px #F27A1A; }
-:where([data-theme="dark"]) .fx-flow .fx-chip:is(:hover, :focus) + .fx-link .fx-trace, :where([data-theme="dark"]) .fx-flow .fx-link:has(+ .fx-chip:is(:hover, :focus)) .fx-trace { box-shadow: 0 0 18px 2px #A25AF5; }
+.fx-chip:hover { border-color: #FFB066; box-shadow: 0 0 0 4px rgba(242,122,26,.14), 0 0 46px -10px rgba(242,122,26,.9); }
+:where([data-theme="dark"]) .fx-chip:hover { border-color: #CB8CFF; box-shadow: 0 0 0 4px rgba(162,90,245,.14), 0 0 46px -10px rgba(162,90,245,.9); }
+.fx-flow:has(.fx-chip:hover) .fx-trace { opacity: .35; }
+.fx-flow .fx-chip:hover + .fx-link .fx-trace, .fx-flow .fx-link:has(+ .fx-chip:hover) .fx-trace { opacity: 1; box-shadow: 0 0 18px 2px #F27A1A; }
+:where([data-theme="dark"]) .fx-flow .fx-chip:hover + .fx-link .fx-trace, :where([data-theme="dark"]) .fx-flow .fx-link:has(+ .fx-chip:hover) .fx-trace { box-shadow: 0 0 18px 2px #A25AF5; }
 
 /* Assembly, once, when scrolled into view */
 .reveal .fx-bg, .reveal .fx-guard, .reveal .fx-chip, .reveal .fx-next, .reveal .fx-ops, .reveal .fx-loop { opacity: 0; }

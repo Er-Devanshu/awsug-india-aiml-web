@@ -10,7 +10,8 @@ const VIEWS = [1215, 286, 640, 1056, 1454];
  * Testimonials as a turning row of cards: one in front, one tilted on each side. The next card comes forward by itself.
  * The timer is the CSS animation that fills the active dot (length: --turn in app/styles/home.css), so pausing that
  * animation pauses the turn: under the mouse, with keyboard focus, or off screen. On a touch
- * screen, a tap or swipe on the cards stops the turning, so a reader can take their time. The front card's edge glows, with two
+ * screen, a tap or swipe on the cards stops the turning, so a reader can take their time. The pause button before the dots
+ * stops and restarts it for everyone, including screen reader users, whose reading does not move focus. The front card's edge glows, with two
  * lights running round it once per turn.
  * Behind the front quote: Indian landmarks in line art.
  * Under reduced motion nothing moves by itself; the dots still work.
@@ -72,6 +73,9 @@ export function Voices({ items }: { items: Testimonial[] }) {
         })}
       </div>
       {n > 1 && <div className="vo-dots">
+        <button type="button" className="vo-pause" aria-label={held ? "Play the quotes" : "Pause the quotes"} onClick={() => setHeld(!held)}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">{held ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />}</svg>
+        </button>
         {items.map((t, i) => (
           <button key={t.name} type="button" className="vo-dot" aria-label={`Show quote ${i + 1} of ${n}`} aria-current={i === active} onClick={() => go(i)}>
             <i>{i === active && <b key={active} onAnimationEnd={() => go(active + 1)} />}</i>

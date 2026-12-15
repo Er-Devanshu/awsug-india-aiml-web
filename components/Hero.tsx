@@ -6,6 +6,7 @@ import { AnimatedLogo } from "./AnimatedLogo";
 import { Icon } from "./Icon";
 import { StatsBar } from "./StatsBar";
 import heroPhoto from "@/public/images/hero-community-aws.jpg";
+import { NewTab } from "@/components/NewTab";
 
 const hand = Caveat({ subsets: ["latin"], weight: ["700"], display: "swap" });
 
@@ -17,10 +18,10 @@ export function Hero() {
           <div className="hero-split-photo">
             <Image src={heroPhoto} alt="Smiling people in AWS User Group lanyards listening at a meetup" preload placeholder="blur" sizes="(min-width:1024px) 58vw, 100vw" className="size-full object-cover object-[0%_40%]" />
           </div>
-          <div className={`hero-note ${hand.className}`}>
+          <div className={`hero-note ${hand.className}`} aria-hidden="true">
             <span className="hero-note-tape" aria-hidden="true" />
             <AnimatedLogo className="logo-loop logo-bold hero-note-logo" />
-            <p className="m-0" aria-label="Builders, learners, innovators from India.">
+            <p className="m-0">
               <span>Builders</span>
               <span>Learners</span>
               <span>Innovators</span>
@@ -48,7 +49,7 @@ export function Hero() {
             <div className="flex flex-wrap gap-3.5">
               <a href={site.meetupUrl} target="_blank" rel="noopener" className="btn btn-hero">
                 Join on Meetup <Icon name="arrow" className="arrow size-[18px]" />
-              </a>
+              <NewTab /></a>
               <Link href="/about" className="btn btn-outline-light">About the group</Link>
             </div>
           </div>

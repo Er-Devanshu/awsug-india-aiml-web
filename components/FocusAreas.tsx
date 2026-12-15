@@ -22,7 +22,7 @@ function Rail({ r, className }: { r: FocusArea; className: string }) {
     <div className={`fx-rail ${className}`}>
       <span className="fx-ic fx-ic-sm" aria-hidden="true"><Icon name={r.icon} className="fx-ic-svg" /></span>
       <p><b>{r.title}</b><span className="fx-dot" aria-hidden="true"> · </span><span className="fx-sub">{r.text}</span></p>
-      <ul className="fx-tags" aria-label={`${r.title} services`}>{r.services.map((s) => <li key={s}>{s}</li>)}<li className="fx-more">+ more</li></ul>
+      <ul className="fx-tags" aria-label={`${r.title} services`}>{r.services.map((s) => <li key={s}>{s}</li>)}<li className="fx-more"><span aria-hidden="true">+ </span>more</li></ul>
     </div>
   );
 }
@@ -47,13 +47,13 @@ export function FocusAreas() {
                       <span className="fx-trace" /><span className="fx-pk" /><span className="fx-pk fx-pk2" />
                     </li>
                   )}
-                  <li className="fx-chip" tabIndex={0} style={{ "--i": i } as React.CSSProperties}>
+                  <li className="fx-chip" style={{ "--i": i } as React.CSSProperties}>
                     <div className="fx-chip-head">
                       <span className="fx-ic" aria-hidden="true"><Icon name={c.icon} className="fx-ic-svg" /></span>
                       <h3>{c.title}</h3>
                     </div>
                     <p>{c.text}</p>
-                    <ul className="fx-svc" aria-label={`${c.title} services`}>{c.services.map((s) => <li key={s}>{s}</li>)}<li className="fx-more">+ more</li></ul>
+                    <ul className="fx-svc" aria-label={`${c.title} services`}>{c.services.map((s) => <li key={s}>{s}</li>)}<li className="fx-more"><span aria-hidden="true">+ </span>more</li></ul>
                   </li>
                 </Fragment>
               ))}
@@ -61,7 +61,7 @@ export function FocusAreas() {
               <li className="fx-link fx-link-next" aria-hidden="true"><span className="fx-trace" /></li>
               <li className="fx-next">
                 <span className="fx-next-ic" aria-hidden="true"><Icon name="plus" className="fx-ic-svg" /></span>
-                <h3>What&apos;s next</h3>
+                <h3>More services coming</h3>
                 <p>New AWS services join the board as they ship.</p>
               </li>
             </ol>

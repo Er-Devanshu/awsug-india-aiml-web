@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { NewTab } from "@/components/NewTab";
 
 export const metadata = pageMeta("/code-of-conduct", "Code of Conduct · AWS User Group India AI/ML",
   "The rules for AWS User Group India AI/ML events, chats and social channels, and how to report a problem.");
@@ -41,7 +42,7 @@ function Inline({ text }: { text: string }) {
       {parts.map((p, i) => {
         if (p.startsWith("**")) return <b key={i}>{p.slice(2, -2)}</b>;
         const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener">{link[1]}</a>;
+        if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener">{link[1]}<NewTab /></a>;
         if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(p)) return <a key={i} href={`mailto:${p}`}>{p}</a>;
         return p;
       })}
@@ -105,7 +106,7 @@ export default function CodeOfConductPage() {
           <Reveal>
             <h1 className="cc-title">Code of Conduct</h1>
             <p className="cc-lede">
-              We adopt the <a href="https://aws.amazon.com/codeofconduct/" target="_blank" rel="noopener">AWS Code of Conduct</a> and add rules for our own
+              We adopt the <a href="https://aws.amazon.com/codeofconduct/" target="_blank" rel="noopener">AWS Code of Conduct<NewTab /></a> and add rules for our own
               online and in-person meetups. They apply to our events, chats, social channels and this website.
             </p>
             {meta.length > 1 && <ul className="cc-meta">{meta.map((m) => <li key={m}>{m}</li>)}</ul>}
@@ -114,7 +115,7 @@ export default function CodeOfConductPage() {
             <h2>Something wrong right now?</h2>
             <p>At an in-person event, call <b>112</b> first in an emergency. For anything else, message the organisers on Meetup or find one at the venue.</p>
             <div className="cc-help-actions">
-              <a href={site.meetupUrl} target="_blank" rel="noopener" className="cc-help-btn">Message on Meetup <Icon name="arrow" className="size-5" /></a>
+              <a href={site.meetupUrl} target="_blank" rel="noopener" className="cc-help-btn">Message on Meetup <Icon name="arrow" className="size-5" /><NewTab /></a>
               <a href="#reporting-a-problem" className="cc-help-link">All ways to report</a>
             </div>
           </Reveal>
@@ -123,7 +124,7 @@ export default function CodeOfConductPage() {
 
       <div className="wrap cc-layout">
         <nav className="cc-toc" aria-label="On this page">
-          <ol>{sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span>{String(i + 1).padStart(2, "0")}</span>{s.title}</a></li>)}</ol>
+          <ol>{sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{s.title}</a></li>)}</ol>
         </nav>
         <div className="cc-body">
           {sections.map((s, i) => (
