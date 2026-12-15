@@ -45,7 +45,7 @@ export function icsFor(e: CalendarEvent, now = Date.now()): string {
     `UID:${escapeText(e.id)}`, // Meetup's own id, so adding the event twice doesn't make two
     `DTSTAMP:${utc(now)}`,
     `DTSTART:${utc(start)}`,
-    `DTEND:${utc(end > start ? end : start + HOUR)}`,
+    `DTEND:${utc(end > start ? end : start + 2 * HOUR)}`, // two hours when Meetup gives no end, as on the site (lib/when.ts)
     `SUMMARY:${escapeText(e.title)}`,
     `LOCATION:${escapeText(e.location)}`,
     `DESCRIPTION:${escapeText(description)}`,

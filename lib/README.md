@@ -1,4 +1,4 @@
-<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","26 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
+<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","27 passing","16A34A"],["refresh","every 24 h"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -6,7 +6,7 @@
 
 <img src="../assets/brand/readme/banners/lib--readme.svg" alt="Site data and helpers. Every fact the site shows, and how it stays current from Meetup" width="100%">
 
-![tests: 26 passing](https://img.shields.io/badge/tests-26%20passing-16A34A?style=for-the-badge)
+![tests: 27 passing](https://img.shields.io/badge/tests-27%20passing-16A34A?style=for-the-badge)
 ![refresh: every 24 h](https://img.shields.io/badge/refresh-every%2024%20h-B05EF8?style=for-the-badge)
 ![database: none](https://img.shields.io/badge/database-none-0F1D36?style=for-the-badge)
 
@@ -43,7 +43,7 @@
 | [`site.ts`](site.ts) | `site`: name, links, site address, contact email, login button, header menu, social accounts and fallback numbers. Also `leaders`, `testimonials` (**samples**) and `focus` (the services on the home page board) |
 | [`meetup.ts`](meetup.ts) | Upcoming events from the public iCal feed. `parseIcs` reads the feed, `fetchMeetupEvents` fetches it |
 | [`meetup-page.ts`](meetup-page.ts) | Reads two public Meetup pages. `getCommunity` gives members and rating, `getPastEvents` gives past events and RSVPs |
-| [`past-events.ts`](past-events.ts) | Hand-kept list of past events. Used as the fallback, and for extras Meetup doesn't have |
+| [`past-events.ts`](past-events.ts) | Hand-kept list of past events: the full archive (Meetup's Past page shows only the 10 newest), the fallback, and extras Meetup doesn't have. Add each event after it ends |
 | [`events.ts`](events.ts) | One event shape for the whole site. `splitEvents` sorts into upcoming and past, `eventStats` adds up the KPI figures, `summarise` shortens descriptions, `topicsFor` finds topics |
 | [`calendar.ts`](calendar.ts) | `icsFor` writes one event as a calendar file (.ics) for "Add to calendar". `icsFileName` names it |
 | [`event-images.ts`](event-images.ts) | `coverFor` picks an event's cover. `goingFor` reads the RSVPs so far for an upcoming event |
@@ -89,7 +89,7 @@ When past events are merged, Meetup wins for title, date, format, venue, RSVPs a
 
 | Kind | Rule | Examples |
 |---|---|---|
-| `members`, `rsvps` | Round **down** to the nearest 100 and add "+" | 3,121 → `3,100+` or `3.1K+` · 1,098 → `1,000+` or `1K+` · 999 → `900+` |
+| `members`, `rsvps` | Round **down** to the nearest 100 and add "+", or **up** when within 5 of the next hundred | 3,121 → `3,100+` or `3.1K+` · 3,195 → `3,200+` · 994 → `900+` · 999 → `1,000+` |
 | `exact` | Shown as it is, with the decimals you ask for | 11 → `11` · 4.6 → `4.6` |
 
 The long form shows on wide tiles and the short form on narrow ones.
@@ -119,9 +119,9 @@ Run `npm test`. It uses Node's built-in test runner, so there is nothing extra t
 | File | Tests | Checks |
 |---|:-:|---|
 | [`meetup.test.ts`](meetup.test.ts) | 6 | Reading the feed, time zones, ended and cancelled events, broken input |
-| [`events.test.ts`](events.test.ts) | 7 | Topics, summaries, moving to Past, the hand list, covers, KPI sums, RSVP counts |
-| [`calendar.test.ts`](calendar.test.ts) | 6 | Calendar file: UTC times, missing end time, escaping, line folding, file name |
-| [`meetup-page.test.ts`](meetup-page.test.ts) | 4 | Members and rating, past events, title clean-up, merging |
+| [`events.test.ts`](events.test.ts) | 8 | Topics, summaries, moving to Past, the hand list, covers, KPI sums, RSVP counts |
+| [`calendar.test.ts`](calendar.test.ts) | 7 | Calendar file: UTC times, missing end time, escaping, line folding, file name |
+| [`meetup-page.test.ts`](meetup-page.test.ts) | 5 | Members and rating (in any key order), past events, title clean-up, merging |
 | [`format.test.ts`](format.test.ts) | 2 | KPI rounding |
 
 <p align="right"><a href="#top">↑ back to top</a></p>

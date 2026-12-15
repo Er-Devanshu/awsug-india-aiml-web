@@ -13,11 +13,11 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="ft-row">
           <Link href="/" className="ft-logo" aria-label={`${site.name}, home`}>
-            <AnimatedLogo mark className="logo-bold logo-on-dark h-[40px] w-[36px]" />
+            <AnimatedLogo className="logo-bold logo-on-dark h-[40px] w-[36px]" />
             <span><b>AWS User Group</b> <span>India · AI/ML</span></span>
           </Link>
-          <p className="ft-line">
-            © 2026 AWS User Group India AI/ML · Part of the{" "}
+          <p className="ft-line" suppressHydrationWarning>
+            © {new Date().getFullYear()} AWS User Group India AI/ML · Part of the{" "}
             <a href={site.network.url} target="_blank" rel="noopener">{site.network.name}</a>
             <span>Developed and maintained by our team.</span>
           </p>

@@ -39,7 +39,7 @@ a.soc:hover .soc-ic, a.soc:focus-visible .soc-ic { color: #fff; }
 :where([data-theme="dark"]) .ft-coc { color: #CBD4E8; }
 .ft-coc:hover { color: #FFB066; }
 :where([data-theme="dark"]) .ft-coc:hover { color: #CB8CFF; }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .ft-row { display: flex; flex-wrap: wrap; justify-content: space-between; }
   .ft-line { order: 1; flex-basis: 100%; }
   .ft-end { flex-wrap: wrap; }

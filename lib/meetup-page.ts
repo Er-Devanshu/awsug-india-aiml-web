@@ -2,7 +2,7 @@
  * Figures read from the group's public Meetup pages, once a day (approved by Devanshu, 11 Dec 2026):
  *  - the group page (meetup.com/awsaimlindia/): member count and the average event rating;
  *  - the Past events page (…/events/?type=past): every past event, with its RSVP ("going") count, format,
- *    venue and status. Meetup's iCal feed lists upcoming events only, so this replaces typing past events by hand.
+ *    venue and status (Meetup lists only the 10 newest there, so lib/past-events.ts keeps the full archive). Meetup's iCal feed lists upcoming events only, so this replaces typing past events by hand.
  * Both are read from the JSON Meetup embeds in the page (__NEXT_DATA__ / the stats object). One request per page
  * per day (cached 24 h), a short timeout, a plain User-Agent. If a page can't be read or its shape changes,
  * the site falls back to the hand-entered values (lib/site.ts community, lib/past-events.ts) and never breaks.
@@ -17,10 +17,13 @@ export type Community = { members: number; rating: number; ratings: number };
 
 /** Member count and average rating from the group page's embedded stats, or undefined if they aren't there. */
 export function communityFrom(html: string): Community | undefined {
-  const members = /"memberCounts":\{"__typename":"GroupMemberCounts","all":(\d+)/.exec(html)?.[1];
-  const r = /"eventRatings":\{"__typename":"GroupStatsEventRatings","average":([\d.]+),"total":(\d+)\}/.exec(html);
-  if (!members || !r) return undefined;
-  const out = { members: Number(members), rating: Math.round(Number(r[1]) * 10) / 10, ratings: Number(r[2]) };
+  // Each value is found inside its own object, whatever order Meetup writes the keys in
+  const members = /"memberCounts":\{[^}]*?"all":(\d+)/.exec(html)?.[1];
+  const ratings = /"eventRatings":\{[^}]*\}/.exec(html)?.[0];
+  const average = ratings && /"average":([\d.]+)/.exec(ratings)?.[1];
+  const total = ratings && /"total":(\d+)/.exec(ratings)?.[1];
+  if (!members || !average || !total) return undefined;
+  const out = { members: Number(members), rating: Math.round(Number(average) * 10) / 10, ratings: Number(total) };
   return out.members > 0 && out.rating > 0 && out.rating <= 5 ? out : undefined;
 }
 
@@ -80,7 +83,8 @@ export function mergePast(live: PastEvent[] | undefined, hand: PastEvent[] = han
   const byId = new Map(hand.map((e) => [idOf(e.url), e]));
   const merged = live.map((e) => {
     const h = byId.get(idOf(e.url));
-    return h ? { ...e, recording: h.recording, slides: h.slides, image: h.image } : e;
+    // The hand list's venue wins: it is spelled as we want it on the site
+    return h ? { ...e, location: h.location, recording: h.recording, slides: h.slides, image: h.image } : e;
   });
   const seen = new Set(live.map((e) => idOf(e.url)));
   for (const h of hand) if (!seen.has(idOf(h.url))) merged.push(h);
@@ -101,13 +105,26 @@ async function fetchHtml(url: string): Promise<string | undefined> {
 }
 
 /** Members and rating from Meetup, or the hand-entered values in lib/site.ts. Never throws. */
+let lastCommunity: Community | undefined;
+let lastPast: PastEvent[] | undefined;
+
+/** Members and rating from Meetup; else the last good values this server read, else lib/site.ts. Never throws. */
 export async function getCommunity(): Promise<Community> {
   const html = await fetchHtml(GROUP_URL);
-  return (html && communityFrom(html)) || site.community;
+  const live = html ? communityFrom(html) : undefined;
+  if (live) return (lastCommunity = live);
+  console.warn(`[meetup] group page ${html ? "changed shape" : "unreachable"}: using ${lastCommunity ? "the last good" : "the hand-kept"} members and rating`);
+  return lastCommunity ?? site.community;
 }
 
 /** All past events from Meetup merged with lib/past-events.ts, or the hand list alone. Never throws. */
 export async function getPastEvents(): Promise<PastEvent[]> {
   const html = await fetchHtml(PAST_URL);
-  return mergePast(html ? pastEventsFrom(html) : undefined);
+  const live = html ? pastEventsFrom(html) : undefined;
+  if (live) {
+    lastPast = live;
+    // Meetup's page lists only the 10 newest; older ones stay on the site only if they are in lib/past-events.ts
+    if (live.length >= 10) console.warn("[meetup] the Past page shows its 10-event limit: add ended events to lib/past-events.ts");
+  } else console.warn(`[meetup] Past page ${html ? "changed shape" : "unreachable"}: using ${lastPast ? "the last good list" : "lib/past-events.ts"}`);
+  return mergePast(live ?? lastPast);
 }

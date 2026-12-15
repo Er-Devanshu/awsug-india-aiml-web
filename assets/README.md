@@ -46,7 +46,7 @@
 
 ## 🔜 What's next
 
-- Connect the social preview image from the [logo kit](brand/logo-kit/README.md) to the website.
+- Nothing planned. The social preview image from the [logo kit](brand/logo-kit/README.md) is already on the website.
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

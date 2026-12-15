@@ -34,7 +34,7 @@
 | `contact-skyline.webp` | Contact background, light theme | 3340×1884 · 616 KB | Supplied by the team |
 | `contact-skyline-night.webp` | Contact background, dark theme | 3340×1884 · 559 KB | Recolour of the day version |
 | `leader-devanshu.webp` | About, Community Leader card, both themes | 1200×900 · 91 KB | Supplied by the person shown |
-| `organiser-harsh.webp` | About, Lead Organiser card, both themes | 1200×900 · 104 KB | Supplied by Devanshu |
+| `organiser-harsh.webp` | About, Lead Organiser card, both themes | 1200×900 · 109 KB | Supplied by Devanshu |
 | `leader-shyamal.webp` | About, Event Organiser card, both themes | 1200×900 · 63 KB | Supplied by Devanshu |
 | `skyline-mask.svg` | Landmarks behind the testimonials, coloured by the theme ([`Voices.tsx`](../../components/Voices.tsx)) | 1454×200 · 50 KB | Made by [`silhouette.mjs`](../../scripts/skyline/silhouette.mjs) |
 | `share.png` | Preview when a link to the site is shared ([`lib/seo.ts`](../../lib/seo.ts)) | 1200×630 · 108 KB | The group's logo kit |

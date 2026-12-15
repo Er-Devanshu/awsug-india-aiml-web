@@ -21,6 +21,12 @@
 .hero-note-logo { position: absolute; right: 14px; top: 18px; width: 56px; height: 63px; }
 .hero-split-edge { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(42% - 1.2%); width: calc(58% * .2 + 1.2%); height: 100%; overflow: visible; pointer-events: none; }
 .hero-split-text { max-width: clamp(540px, 38vw, 820px); padding-top: 70px; }
+/* Laptop widths: keep the text clear of the photo's slanted edge */
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .hero-split-text { max-width: calc(44vw - 56px); }
+  .hero-split-h1 { font-size: 4.2vw; }
+  .hero-split-lede { max-width: none; font-size: 1.0625rem; }
+}
 .hero-split-h1 { margin: 0; font-size: clamp(3.75rem, 4.4vw, 5.5rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; color: var(--color-ink); }
 .hero-india { position: relative; display: inline-block; font-style: italic; color: #E0620D; padding-right: .06em; }
 :where([data-theme="dark"]) .hero-india { color: #A25AF5; }

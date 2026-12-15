@@ -36,7 +36,7 @@ export function SiteHeader() {
     <header ref={header} className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${scrolled || open ? "border-sand bg-cream/90 backdrop-blur-md" : "border-transparent bg-cream"}`}>
       <div className={`wrap grid grid-cols-[1fr_auto] items-center gap-4 transition-[height] lg:gap-7 duration-200 md:grid-cols-[1fr_auto_1fr] ${scrolled ? "h-16" : "h-[76px]"}`}>
         <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-3 justify-self-start" aria-label={`${site.name}, home`}>
-          <AnimatedLogo mark className="logo-bold h-[52px] w-[46px]" />
+          <AnimatedLogo className="logo-bold h-[52px] w-[46px]" />
           <i className="h-8 w-px bg-sand" aria-hidden="true" />
           <span className="whitespace-nowrap leading-tight">
             <b className="block text-[min(.9375rem,4.6vw)] font-bold text-ink">AWS User Group</b>

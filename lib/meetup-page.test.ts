@@ -44,3 +44,8 @@ test("merge: Meetup wins, hand-only extras and events are kept, no live data fal
   assert.equal(merged.at(-1)!.title, "Old one");
   assert.deepEqual(mergePast(undefined, hand), hand);
 });
+
+test("members and rating are found whatever order Meetup writes the keys in", () => {
+  const html = '"memberCounts":{"all":3199,"__typename":"GroupMemberCounts"} "eventRatings":{"total":83,"average":4.57}';
+  assert.deepEqual(communityFrom(html), { members: 3199, rating: 4.6, ratings: 83 });
+});

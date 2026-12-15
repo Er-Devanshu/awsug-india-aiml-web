@@ -116,7 +116,7 @@ let lastGood: MeetupEvent[] | null = null;
  */
 export async function fetchMeetupEvents(): Promise<MeetupEvent[] | null> {
   try {
-    const res = await fetch(MEETUP_ICAL_URL, { next: { revalidate: REFRESH_SECONDS }, signal: AbortSignal.timeout(6000), headers: { accept: "text/calendar" } } as RequestInit);
+    const res = await fetch(MEETUP_ICAL_URL, { next: { revalidate: REFRESH_SECONDS }, signal: AbortSignal.timeout(6000), headers: { "user-agent": "AWSUGIndiaAIML-website/1.0", accept: "text/calendar" } } as RequestInit);
     if (!res.ok) throw new Error(`Meetup iCal ${res.status}`);
     const text = await res.text();
     if (!text.includes("BEGIN:VCALENDAR")) throw new Error("Meetup iCal: not a calendar");

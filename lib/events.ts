@@ -53,7 +53,7 @@ export function fromMeetup(e: MeetupEvent): EventItem {
 }
 
 export function fromPast(e: PastEvent): EventItem {
-  return { id: `past-${e.startsAt}`, title: e.title, startsAt: e.startsAt, online: e.online, location: e.location, url: e.url, summary: "", topics: topicsFor(e.title), attendees: e.attendees, cancelled: e.cancelled, recording: e.recording, slides: e.slides, image: e.image };
+  return { id: `past-${meetupEventId(e.url) ?? e.startsAt}`, title: e.title, startsAt: e.startsAt, online: e.online, location: e.location, url: e.url, summary: "", topics: topicsFor(e.title), attendees: e.attendees, cancelled: e.cancelled, recording: e.recording, slides: e.slides, image: e.image };
 }
 
 /** The same event in both lists: the same Meetup ID, or the same day and title start when a link has none. */
@@ -87,7 +87,6 @@ export function eventStats(feed: EventItem[], past: EventItem[], now = Date.now(
     hosted: held.length,
     total: split.upcoming.length + held.length,
     rsvps: series.reduce((a, s) => a + s.n, 0),
-    rsvpSessions: series.length,
     series,
   };
 }

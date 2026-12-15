@@ -13,7 +13,8 @@ type Format = "all" | "inperson" | "online";
 
 /**
  * The /events browser: pill tabs (Upcoming / Past / All) and search above a 3-column card grid,
- * with a sticky "Filter Events" panel (format only) on the right.
+ * with a sticky "Filter Events" panel (format only) on the right. The panel comes first in the page, so on phones,
+ * where it sits above the list, the keyboard reaches it in the order it is seen.
  * Events re-split in the browser, so one that has just ended moves to Past without waiting for a rebuild.
  */
 export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventItem[]; past: EventItem[]; renderedAt: number; failed: boolean }) {
@@ -38,6 +39,19 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
 
   return (
     <div className="evp-layout">
+      <aside className="evp-filter" aria-label="Filter events">
+        <h2 className="evp-filter-title"><Icon name="filter" className="size-5" />Filter Events</h2>
+        <fieldset>
+          <legend>Format</legend>
+          {([["all", "All formats"], ["inperson", "In-person"], ["online", "Online"]] as const).map(([v, l]) => (
+            <label key={v} className="evp-check">
+              <input ref={v === "all" ? allFormats : undefined} type="checkbox" checked={format === v} onChange={() => setFormat(format === v && v !== "all" ? "all" : v)} />
+              <span aria-hidden="true" />{l}
+            </label>
+          ))}
+        </fieldset>
+        <button className="evp-clear" onClick={clear} disabled={!filtered}><Icon name="reset" className="size-4" />Clear filters</button>
+      </aside>
       <div className="evp-col">
         <div className="evp-controls">
           <div className="evp-pills" role="group" aria-label="Which events to show">
@@ -77,19 +91,6 @@ export function EventsBrowser({ feed, past, renderedAt, failed }: { feed: EventI
         </div>
       </div>
 
-      <aside className="evp-filter" aria-label="Filter events">
-        <h2 className="evp-filter-title"><Icon name="filter" className="size-5" />Filter Events</h2>
-        <fieldset>
-          <legend>Format</legend>
-          {([["all", "All formats"], ["inperson", "In-person"], ["online", "Online"]] as const).map(([v, l]) => (
-            <label key={v} className="evp-check">
-              <input ref={v === "all" ? allFormats : undefined} type="checkbox" checked={format === v} onChange={() => setFormat(format === v && v !== "all" ? "all" : v)} />
-              <span aria-hidden="true" />{l}
-            </label>
-          ))}
-        </fieldset>
-        <button className="evp-clear" onClick={clear} disabled={!filtered}><Icon name="reset" className="size-4" />Clear filters</button>
-      </aside>
     </div>
   );
 }

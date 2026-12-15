@@ -21,9 +21,9 @@ test("times are in UTC, and the id stays the same each time", () => {
   assert.ok(icsFor(event, now + 5000).includes("UID:event_123@meetup.com\r\n"));
 });
 
-test("without a usable end time the event lasts one hour", () => {
-  assert.ok(icsFor({ ...event, endsAt: undefined }, now).includes("DTEND:20261218T143000Z\r\n"));
-  assert.ok(icsFor({ ...event, endsAt: event.startsAt }, now).includes("DTEND:20261218T143000Z\r\n"));
+test("without a usable end time the event lasts two hours", () => {
+  assert.ok(icsFor({ ...event, endsAt: undefined }, now).includes("DTEND:20261218T153000Z\r\n"));
+  assert.ok(icsFor({ ...event, endsAt: event.startsAt }, now).includes("DTEND:20261218T153000Z\r\n"));
 });
 
 test("text is escaped", () => {

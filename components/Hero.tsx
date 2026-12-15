@@ -19,7 +19,7 @@ export function Hero() {
           </div>
           <div className={`hero-note ${hand.className}`}>
             <span className="hero-note-tape" aria-hidden="true" />
-            <AnimatedLogo mark className="logo-loop logo-bold hero-note-logo" />
+            <AnimatedLogo className="logo-loop logo-bold hero-note-logo" />
             <p className="m-0" aria-label="Builders, learners, innovators from India.">
               <span>Builders</span>
               <span>Learners</span>

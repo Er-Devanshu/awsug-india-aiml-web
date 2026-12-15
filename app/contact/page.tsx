@@ -42,13 +42,13 @@ export default function ContactPage() {
           <div className="cx-art-frame">
             {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Quality 90 (next.config.ts); phones get a smaller copy. */}
             {/* loading="lazy": the copy for the other theme is hidden, so browsers don't download it until the lamp is switched. */}
-            <Image className="cx-sky-day" src={skyline} alt="" quality={90} loading="lazy" fetchPriority="high" fill sizes="(max-width: 1023px) 100vw, 72vw" />
-            <Image className="cx-sky-night" src={skylineNight} alt="" quality={90} loading="lazy" fetchPriority="high" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-day" src={skyline} alt="" quality={90} loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-night" src={skylineNight} alt="" quality={90} loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
             <span className="cx-art-sheen" aria-hidden="true" />
           </div>
           <div className="cx-chat" aria-label="Things people write to us about">
             <div className="cx-chat-head">
-              <AnimatedLogo mark className="logo-bold logo-on-dark cx-chat-logo" />
+              <AnimatedLogo className="logo-bold logo-on-dark cx-chat-logo" />
               <span><b>AWS User Group India AI/ML</b><span>Community inbox</span></span>
             </div>
             <ul className="cx-chat-msgs">

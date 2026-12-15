@@ -91,10 +91,10 @@ function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
  */
 export async function StatsBar() {
   const [raw, pastList, c] = await Promise.all([fetchMeetupEvents(), getPastEvents(), getCommunity()]);
-  const feed = (raw ?? []).map(fromMeetup);
   const past = pastList.map(fromPast);
-  const upcomingNow = splitEvents(feed, past).upcoming;
-  const going = await Promise.all(upcomingNow.map((e) => goingFor(e)));
+  // RSVPs of every event in the feed, so one that has just ended keeps its count while it moves to Past
+  const feed = await Promise.all((raw ?? []).map(fromMeetup).map(async (e) => ({ ...e, attendees: await goingFor(e) })));
+  const going = splitEvents(feed, past).upcoming.map((e) => e.attendees);
   const stats = eventStats(feed, past, Date.now(), going);
   const members = formatKpi(c.members, "members");
   const rsvps = formatKpi(stats.rsvps, "rsvps");

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
 import { NextUpCard, speakerFrom } from "@/components/NextUpCard";
+import { UntilEnded } from "@/components/UntilEnded";
 import { getPastEvents } from "@/lib/meetup-page";
 import { coverFor } from "@/lib/event-images";
 import { eventsSchema, jsonLd, pageMeta } from "@/lib/seo";
@@ -45,7 +46,7 @@ export default async function EventsPage() {
             <h1 className="evp-h1">Community Events</h1>
             <p className="evp-lede">Online sessions and in-person meetups on AI, ML and data on AWS, across India.</p>
           </div>
-          {feature && <NextUpCard e={feature} isNext={isNext} speaker={speaker} />}
+          {feature && (isNext ? <UntilEnded e={feature}><NextUpCard e={feature} isNext speaker={speaker} /></UntilEnded> : <NextUpCard e={feature} isNext={false} speaker={speaker} />)}
         </div>
       </header>
 

@@ -36,7 +36,7 @@ const PRESENCE = [
   { icon: "calendar", title: "Events across India", text: "Online sessions that anyone in India can join" },
   { icon: "users", title: "Diverse community", text: "Students, career changers, researchers and engineers" },
   { icon: "handshake", title: "Collaborations", text: "Companies and colleges can host or support a session" },
-  { icon: "pin", title: "Expanding presence", text: "In-person meetups planned where members gather" },
+  { icon: "pin", title: "Expanding presence", text: "More in-person meetups where members gather" },
 ];
 
 /** Rising dots in the last banner: position (%), size (px), duration (s) and start (s, negative so some are already on their way). */
@@ -215,7 +215,7 @@ export default function AboutPage() {
             <span className="av-dots" aria-hidden="true">
               {DOTS.map(([x, s, d, w]) => <i key={x} style={{ "--x": `${x}%`, "--s": `${s}px`, "--d": `${d}s`, "--w": `${w}s` } as React.CSSProperties} />)}
             </span>
-            <AnimatedLogo mark className="logo-loop logo-bold logo-on-dark av-network-logo" />
+            <AnimatedLogo className="logo-loop logo-bold logo-on-dark av-network-logo" />
             <div className="min-w-0">
               <h2 id="av-network" className="av-network-title">Part of the global AWS User Group community</h2>
               <p>We&apos;re part of the {site.network.name} on Meetup, a network of community-run AWS User Groups around the world.</p>

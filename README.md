@@ -68,7 +68,7 @@ This repository is the group's official website: who we are, what's coming up an
 
 ## 🚦 Project status
 
-Updated 13 December 2026.
+Updated 15 December 2026.
 
 ```mermaid
 flowchart LR
@@ -139,7 +139,8 @@ flowchart LR
 - [x] Add a preview image for links shared on LinkedIn, WhatsApp and Instagram
 - [x] Add our own "page not found" page
 - [ ] Add a privacy page
-- [ ] Add security headers and a Content Security Policy
+- [x] Add security headers
+- [ ] Add a full Content Security Policy for scripts
 - [ ] Check the site in Safari, Firefox and on real phones, and add browser tests
 - [ ] Replace the sample testimonials with real ones, with permission
 
@@ -158,7 +159,7 @@ A database arrives with login and member features. The order of the second list 
 
 ## 🧱 Architecture
 
-Every page is built ahead of time as static HTML. Home and Events rebuild themselves once a day with fresh data. There is no database and no server code to look after.
+Every page is built ahead of time as static HTML. Home and Events check for fresh Meetup data every hour; Meetup itself is read at most once a day. There is no database and no server code to look after.
 
 ```mermaid
 flowchart LR
@@ -205,7 +206,7 @@ flowchart LR
 | Area | Target | Today |
 |---|---|---|
 | **Accessibility** | WCAG 2.2 AA | Keyboard use, skip link, reduced motion and contrast looked after in both themes; full audit to come |
-| **Layout** | Works from 390 px to 2560 px | ✅ 6 pages, 7 widths, 2 themes |
+| **Layout** | Works from 390 px to 2560 px | ✅ 5 pages and the "page not found" page, 7 widths, 2 themes |
 | **Performance** | Lighthouse 90 or more on mobile | To be measured once the site is online |
 | **Freshness** | New Meetup events show within a day | ✅ |
 | **Resilience** | Stays up when Meetup is down | ✅ |

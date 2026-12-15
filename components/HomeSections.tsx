@@ -5,6 +5,7 @@ import { testimonials, site } from "@/lib/site";
 import { fetchMeetupEvents, upcoming, type MeetupEvent } from "@/lib/meetup";
 import { when } from "@/lib/when";
 import { DaysUntil } from "./DaysUntil";
+import { UntilEnded } from "./UntilEnded";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { Voices } from "./Voices";
@@ -74,6 +75,7 @@ export async function UpcomingEvents() {
           </p>
         ) : (
           <>
+          <UntilEnded e={first}>
           <Reveal className="ev-panel">
             <div className="ev-top">
               <div className="ev-photo">
@@ -99,6 +101,7 @@ export async function UpcomingEvents() {
               })()}
             </div>
           </Reveal>
+          </UntilEnded>
 
             <div className="ev-row">
               {rest.map((e) => {

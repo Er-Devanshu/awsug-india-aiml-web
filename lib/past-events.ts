@@ -24,8 +24,8 @@ export type PastEvent = {
 const ev = (id: string) => `https://www.meetup.com/awsaimlindia/events/${id}/`;
 
 export const pastEvents: PastEvent[] = [
-  { title: "Combining S3 Vectors and S3 Annotations to Build an Intelligent Audit System", startsAt: "2026-12-01T18:30:00+05:30", online: true, location: "Online", attendees: 46, url: ev("316513904") },
-  { title: "Interoperable Voice AI for Healthcare: From Speech to Clinical Intelligence", startsAt: "2026-11-29T17:00:00+05:30", online: true, location: "Online", attendees: 33, url: ev("316381111") },
+  { title: "Combining S3 Vectors and S3 Annotations to Build an Intelligent Audit System", startsAt: "2026-12-01T18:30:00+05:30", online: true, location: "Online", attendees: 44, url: ev("316513904") },
+  { title: "Interoperable Voice AI for Healthcare: From Speech to Clinical Intelligence", startsAt: "2026-11-29T17:00:00+05:30", online: true, location: "Online", attendees: 32, url: ev("316381111") },
   { title: "AI in Motion: Streaming Intelligence with Agentic AI on AWS", startsAt: "2026-11-15T19:00:00+05:30", online: true, location: "Online", attendees: 66, url: ev("316381250") },
   { title: "AWS Community Carnival", startsAt: "2026-10-25T15:00:00+05:30", online: false, location: "Four Points by Sheraton, Ahmedabad", attendees: 95, url: ev("316894184") },
   { title: "What Is My Agent Actually Doing?", startsAt: "2026-10-24T10:00:00+05:30", online: true, location: "Online", attendees: 62, url: ev("316429773"), cancelled: true },

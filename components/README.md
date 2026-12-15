@@ -112,7 +112,7 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | [`Reveal.tsx`](Reveal.tsx) | client | Fades and lifts its children in once. `pauseOffscreen` also marks them while out of view, so loops can pause |
 | [`CountUp.tsx`](CountUp.tsx) | client | Counts up once, then shows the formatted text. The server and reduced motion show the text straight away |
 | [`DaysUntil.tsx`](DaysUntil.tsx) | client | "today", "tomorrow" or "in N days", worked out in the browser so it is never out of date |
-| [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | shared | The logo as SVG, in full or as the hexagon only (`mark`). It always draws in once. Add `logo-loop`, `logo-bold` or `logo-on-dark` to change it |
+| [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | shared | The logo's hexagon mark as SVG. It always draws in once. Add `logo-loop`, `logo-bold` or `logo-on-dark` to change it |
 | [`Icon.tsx`](Icon.tsx) | shared | Line icons, 24×24. `anim` adds a small loop to some of them |
 | [`BrandIcon.tsx`](BrandIcon.tsx) | shared | Meetup, Instagram and LinkedIn logos from [Simple Icons](https://simpleicons.org) (CC0) |
 

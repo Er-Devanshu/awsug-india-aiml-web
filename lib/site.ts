@@ -24,8 +24,8 @@ export const site = {
   ],
   /* Home KPI strip fallback: members and rating are read daily from the Meetup group page (lib/meetup-page.ts);
      these hand-entered values (checked 2026-12-10) show only if that page can't be read.
-     lib/format.ts rounds members for display (3,121 -> 3,100+ / 3.1K+). */
-  community: { members: 3110, rating: 4.6, ratings: 83 },
+     lib/format.ts rounds members for display (3,121 -> 3,100+ / 3.1K+; 3,195 -> 3,200+). */
+  community: { members: 3199, rating: 4.6, ratings: 83 },
 } as const;
 
 /* Only real people: two Community Leaders, the Lead Organiser and two Event Organisers (Devanshu, 14 Dec 2026). Other roles are open slots, never made-up names. */

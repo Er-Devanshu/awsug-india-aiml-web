@@ -83,7 +83,7 @@ function Body({ s }: { s: Section }) {
             const urgent = /emergency/i.test(t);
             return (
               <li key={t} className={urgent ? "is-urgent" : undefined}>
-                {m ? <><b className="cc-report-h">{m[1].replace(/:$/, "")}</b><span><Inline text={m[2].charAt(0).toUpperCase() + m[2].slice(1)} /></span></> : <span><Inline text={t} /></span>}
+                {m ? <><b className="cc-report-h">{m[1].replace(/:$/, "")}</b><span><Inline text={/^\S+@/.test(m[2]) ? m[2] : m[2].charAt(0).toUpperCase() + m[2].slice(1)} /></span></> : <span><Inline text={t} /></span>}
               </li>
             );
           })}
