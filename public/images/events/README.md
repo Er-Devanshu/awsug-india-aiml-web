@@ -37,7 +37,7 @@
 
 1. The event's ID in `IMAGE_OVERRIDES`, in the same file. All the covers below are listed there.
 2. The `image` field on a past event in `lib/past-events.ts`.
-3. The preview image from the event's public Meetup page, read at most once a day.
+3. The preview image from the event's public Meetup page, read at most once an hour.
 4. A branded cover with the logo and the date.
 
 Upcoming events normally use step 3, so they need no file here.

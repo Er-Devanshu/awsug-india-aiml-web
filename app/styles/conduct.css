@@ -89,3 +89,7 @@
   .cc *, .cc *::before, .cc *::after { transition: none !important; }
   .cc-do li:hover, .cc .cc-help-btn:hover { transform: none; }
 }
+/* "email us" link in the help card at the top */
+.cc-help p a { color: #FFB066; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; border-radius: 4px; }
+:where([data-theme="dark"]) .cc-help p a { color: #D3A6FF; }
+.cc-help p a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

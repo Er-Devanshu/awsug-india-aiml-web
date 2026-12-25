@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 60 712 800" role="img" aria-label="AWS User Groups India AI/ML emblem (bold version for screens)"><defs>
+<linearGradient id="hexgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F27A1A"/><stop offset="1" stop-color="#F27A1A"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#F27A1A" stop-opacity="0.35"/><stop offset="1" stop-color="#F27A1A" stop-opacity="0"/></radialGradient>
+<clipPath id="hexclip"><path d="M597.5,109.0 Q627,92 656.5,109.0 L916.5,259.0 Q946,276 946.0,310.0 L946.0,606.0 Q946,640 916.5,656.8 L656.5,805.2 Q627,822 597.5,805.2 L337.5,656.8 Q308,640 308.0,606.0 L308.0,310.0 Q308,276 337.5,259.0 Z"/></clipPath>
+</defs>
+<mask id="cm" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><rect width="1254" height="1254" fill="white"/><path d="M338,342 h104.5 a20.9,20.9 0 0 0 0,-41.8 a17.1,17.1 0 0 0 -20.9,-5.7 a30.4,30.4 0 0 0 -57.0,-5.7 a22.8,22.8 0 0 0 -26.6,53.2 z" fill="black" stroke="black" stroke-width="38"/><path d="M322,392 h79.2 a15.8,15.8 0 0 0 0,-31.7 a13.0,13.0 0 0 0 -15.8,-4.3 a23.0,23.0 0 0 0 -43.2,-4.3 a17.3,17.3 0 0 0 -20.2,40.3 z" fill="black" stroke="black" stroke-width="38"/><path d="M700,728 h148.5 a29.7,29.7 0 0 0 0,-59.4 a24.3,24.3 0 0 0 -29.7,-8.1 a43.2,43.2 0 0 0 -81.0,-8.1 a32.4,32.4 0 0 0 -37.8,75.6 z" fill="black" stroke="black" stroke-width="38"/></mask>
+<g mask="url(#cm)"><path d="M597.5,109.0 Q627,92 656.5,109.0 L916.5,259.0 Q946,276 946.0,310.0 L946.0,606.0 Q946,640 916.5,656.8 L656.5,805.2 Q627,822 597.5,805.2 L337.5,656.8 Q308,640 308.0,606.0 L308.0,310.0 Q308,276 337.5,259.0 Z" fill="none" stroke="#F27A1A" stroke-width="22"/></g>
+<path d="M588,548 C588,512 538,488 538,420 A90,90 0 1 1 718,420 C718,488 668,512 668,548 Z" fill="none" stroke="#17130F" stroke-width="17" stroke-linejoin="round"/>
+<path d="M590,566 h76" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M590,584 h76" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M590,602 h76" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M600,602 q0,24 28,24 q28,0 28,-24" fill="none" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M606,468 h44 M628,468 v80" stroke="#F27A1A" stroke-width="19" stroke-linecap="round"/>
+<path d="M573.9,304.0 L561.2,276.8" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M682.1,304.0 L694.8,276.8" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M748.3,376.2 L776.5,366.0" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M748.3,463.8 L776.5,474.0" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M507.7,376.2 L479.5,366.0" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M507.7,463.8 L479.5,474.0" stroke="#17130F" stroke-width="17" stroke-linecap="round"/>
+<path d="M338,342 h104.5 a20.9,20.9 0 0 0 0,-41.8 a17.1,17.1 0 0 0 -20.9,-5.7 a30.4,30.4 0 0 0 -57.0,-5.7 a22.8,22.8 0 0 0 -26.6,53.2 z" fill="none" stroke="#17130F" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322,392 h79.2 a15.8,15.8 0 0 0 0,-31.7 a13.0,13.0 0 0 0 -15.8,-4.3 a23.0,23.0 0 0 0 -43.2,-4.3 a17.3,17.3 0 0 0 -20.2,40.3 z" fill="none" stroke="#F27A1A" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700,728 h148.5 a29.7,29.7 0 0 0 0,-59.4 a24.3,24.3 0 0 0 -29.7,-8.1 a43.2,43.2 0 0 0 -81.0,-8.1 a32.4,32.4 0 0 0 -37.8,75.6 z" fill="none" stroke="#17130F" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M844,428 h44 M866,406 v44" stroke="#17130F" stroke-width="14" stroke-linecap="round"/>
+<path d="M411,620 h44 M433,598 v44" stroke="#F27A1A" stroke-width="14" stroke-linecap="round"/></svg>

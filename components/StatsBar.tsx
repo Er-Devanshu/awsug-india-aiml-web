@@ -55,18 +55,23 @@ function Stars({ value }: { value: number }) {
 }
 const STAR = "M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z";
 
-/* Sessions: one bar split by share, held (orange) then coming up (light, striped). Proportional, so it works at any count. */
-function SplitBar({ held, upcoming }: { held: number; upcoming: number }) {
+/* Sessions: a ring split by share, held (solid) then coming up (pale, after a small gap), with the two counts beside it.
+   Proportional, so it works at any count. Both arcs draw in once. */
+const RING = "M24 4a20 20 0 1 1 0 40a20 20 0 1 1 0-40";
+function SessionsRing({ held, upcoming }: { held: number; upcoming: number }) {
   const total = Math.max(1, held + upcoming);
+  const gap = upcoming > 0 && held > 0 ? 2 : 0;
+  const h = (held / total) * 100 - gap, u = (upcoming / total) * 100 - gap;
   return (
-    <span className="kb-sb">
-      <span className="kb-sb-bar">
-        <i className="kb-sb-held" style={css({ "--w": `${(held / total) * 100}%` })} />
-        {upcoming > 0 && <i className="kb-sb-up" style={css({ "--w": `${(upcoming / total) * 100}%` })} />}
-      </span>
-      <span className="kb-sb-key">
-        <span><b><CountUp to={held} text={String(held)} /></b> held</span>
-        {upcoming > 0 && <span className="is-up"><em className="kb-live" /><b><CountUp to={upcoming} text={String(upcoming)} /></b> coming up</span>}
+    <span className="kb-sr">
+      <svg viewBox="0 0 48 48" className="kb-sr-ring">
+        <path d={RING} pathLength={100} className="kb-sr-track" />
+        {held > 0 && <path d={RING} pathLength={100} className="kb-sr-held" style={css({ "--len": h, "--at": gap / 2 })} />}
+        {upcoming > 0 && <path d={RING} pathLength={100} className="kb-sr-up" style={css({ "--len": u, "--at": h + gap * 1.5 })} />}
+      </svg>
+      <span className="kb-sr-key">
+        <span className="is-held"><i /><b><CountUp to={held} text={String(held)} /></b> held</span>
+        {upcoming > 0 && <span className="is-up"><i /><b><CountUp to={upcoming} text={String(upcoming)} /></b> coming up</span>}
       </span>
     </span>
   );
@@ -85,7 +90,7 @@ function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
 /**
  * KPI strip under the hero: four equal dark tiles, each with the figure on the left and a chart on the right
  * (below it on phones). Builders and rating come from the Meetup group page; sessions and RSVPs from the same Meetup
- * data as /events (feed + Past events page, refreshed every 24 h), with upcoming RSVPs read from each event page.
+ * data as /events (feed + Past events page, refreshed every 10 minutes), with upcoming RSVPs read from each event page.
  * Everything falls back to the hand-entered values in lib/site.ts and lib/past-events.ts if Meetup can't be read.
  * Charts animate once on first view, then a soft shimmer idles over them; reduced motion shows the final state.
  */
@@ -134,7 +139,7 @@ export async function StatsBar() {
           <dl className="kb-tile" style={css({ "--i": 2 })}>
               <Head icon="calendar" label="Sessions" />
               <dd className="kb-value"><CountUp to={stats.total} text={String(stats.total)} /><span className="sr-only">{` sessions: ${stats.hosted} held, ${stats.upcoming} coming up`}</span></dd>
-            <dd className="kb-viz" aria-hidden="true"><SplitBar held={stats.hosted} upcoming={stats.upcoming} /></dd>
+            <dd className="kb-viz" aria-hidden="true"><SessionsRing held={stats.hosted} upcoming={stats.upcoming} /></dd>
             <Icon name="calendar" className="kb-mark" />
           </dl>
 

@@ -46,9 +46,9 @@
 
 ## 🌏 About
 
-**AWS User Group India AI/ML** is a free, community-run group for people who build with **machine learning, generative AI, data science and MLOps on AWS**. It has more than **3,000 members** and runs about **two sessions a month**, mostly online in the evening (IST) so anyone in India can join after work or classes.
+**AWS User Group India AI/ML** is a free, official AWS User Group, led by the community, for people who build with **machine learning, generative AI, data science and MLOps on AWS**. It has more than **3,000 members** and runs about **two sessions a month**, mostly online in the evening (IST) so anyone in India can join after work or classes.
 
-This repository is the group's official website: who we are, what's coming up and how to take part. Events, member count and rating come from Meetup and refresh once a day, with no manual work.
+This repository is the group's official website: who we are, what's coming up and how to take part. Events, member count and rating come from Meetup and refresh on their own (events every 10 minutes), with no manual work.
 
 <table>
 <tr>
@@ -91,7 +91,7 @@ flowchart LR
 
 | Page | What it shows |
 |---|---|
-| 🏠 **Home** `/` | Hero, live figures from Meetup, the next events, "What we build with" drawn as a circuit board, testimonials |
+| 🏠 **Home** `/` | Hero, live figures from Meetup, the next events, "What we build with" as a clickable map of AWS services, a looping, tappable story of what our events feel like |
 | 👥 **About** `/about` | Landmark skyline, mission, vision and goals, how we differ, a map of India, the Community Leaders, our place in the global network |
 | 📅 **Events** `/events` | The next event with a live countdown, then every upcoming and past event with search and filters |
 | 💬 **Contact** `/contact` | Meetup, Instagram, LinkedIn and Email in one place, plus answers to common questions. No form, so nothing is collected |
@@ -102,7 +102,7 @@ flowchart LR
 
 | Area | What works today |
 |---|---|
-| **Live Meetup data** | Upcoming events, past events, RSVPs, member count and rating, read at most once a day. If Meetup can't be reached, the site shows the last good data or hand-kept values |
+| **Live Meetup data** | Upcoming events, past events, RSVPs, member count and rating, events re-read every 10 minutes, the rest hourly. If Meetup can't be reached, the site shows the last good data or hand-kept values |
 | **Light and dark** | The bulb from our logo hangs in the header. Pull it or click it and the page changes theme. The choice is remembered, and it works from the keyboard |
 | **Every screen size** | Checked from 390 px phones to 2560 px monitors with no sideways scrolling |
 | **Motion** | Every animation stops for visitors who ask their device for reduced motion |
@@ -125,7 +125,7 @@ flowchart LR
 </details>
 
 > [!NOTE]
-> The testimonials are **samples**, named "Sample Member A" to "E". Real quotes replace them once members agree to be quoted.
+> The testimonials are **samples**, named "Sample Member A" to "E", and are hidden (`showTestimonials: false` in `lib/site.ts`). Home shows what our events feel like instead. Real quotes can replace the samples once members agree to be quoted.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -135,7 +135,7 @@ flowchart LR
 
 - [ ] Put the site on Cloudflare Workers and set its public address
 - [ ] Run the type check, tests and build automatically on every change
-- [ ] Add the group's contact email (the Email button shows "soon" until then)
+- [x] Add the group's contact email (awsusergroupindiaaiml@gmail.com, set in `lib/site.ts`)
 - [x] Add a preview image for links shared on LinkedIn, WhatsApp and Instagram
 - [x] Add our own "page not found" page
 - [ ] Add a privacy page
@@ -159,7 +159,7 @@ A database arrives with login and member features. The order of the second list 
 
 ## 🧱 Architecture
 
-Every page is built ahead of time as static HTML. Home and Events check for fresh Meetup data every hour; Meetup itself is read at most once a day. There is no database and no server code to look after.
+Every page is built ahead of time as static HTML. Home and Events are rebuilt in the background when their Meetup data is due: events every 10 minutes, members, rating, banners and RSVPs every hour (`lib/refresh.ts`). There is no database and no server code to look after.
 
 ```mermaid
 flowchart LR
@@ -169,16 +169,16 @@ flowchart LR
     G["Group page<br/>members, rating"]
     P["Past events page<br/>events, RSVPs"]
   end
-  W -- "once a day" --> F
-  W -- "once a day" --> G
-  W -- "once a day" --> P
+  W -- "every 10 min" --> F
+  W -- "hourly" --> G
+  W -- "every 10 min" --> P
   H["Hand-kept values<br/>in lib/"] -. "if Meetup is down" .-> W
   V -- RSVP --> M["meetup.com"]
 ```
 
 | Decision | Why |
 |---|---|
-| **Static pages with a daily refresh** | Fast, nothing to break at night, and Meetup gets only a few requests a day |
+| **Static pages refreshed in the background** | Fast, nothing to break at night, and Meetup gets a few hundred small requests a day at most |
 | **No database for now** | Meetup already holds the events. A database is planned when members can log in |
 | **RSVPs stay on Meetup** | One guest list, and no member data on our side |
 | **Cloudflare Workers for hosting** (planned) | Free tier with servers across India |
@@ -208,7 +208,7 @@ flowchart LR
 | **Accessibility** | WCAG 2.2 AA | Keyboard use, skip link, reduced motion and contrast looked after in both themes; full audit to come |
 | **Layout** | Works from 390 px to 2560 px | ✅ 5 pages and the "page not found" page, 7 widths, 2 themes |
 | **Performance** | Lighthouse 90 or more on mobile | To be measured once the site is online |
-| **Freshness** | New Meetup events show within a day | ✅ |
+| **Freshness** | New Meetup events show within about 10 minutes | ✅ |
 | **Resilience** | Stays up when Meetup is down | ✅ |
 | **Cost** | ₹0 a month on free tiers | ✅ planned hosting is free |
 
@@ -287,7 +287,8 @@ npm run dev          # http://localhost:3000
 | To change | Edit |
 |---|---|
 | Menu, social links, contact email, login button | [`lib/site.ts`](lib/site.ts) |
-| Testimonials and the "What we build with" board | [`lib/site.ts`](lib/site.ts) |
+| Testimonials (and the switch that shows them) and the "What we build with" map | [`lib/site.ts`](lib/site.ts) |
+| What our events feel like, on Home (chapters and the nine moments) | [`lib/story.ts`](lib/story.ts) |
 | A recording, slides or banner for a past event | [`lib/past-events.ts`](lib/past-events.ts) |
 | Questions on the Contact page | [`components/contact/topics.ts`](components/contact/topics.ts) |
 | Colours of either theme | [`app/styles/base.css`](app/styles/base.css) |
@@ -322,7 +323,7 @@ The best ways to help today are to **join a session, give a talk or volunteer** 
 <details>
 <summary><b>Is this an official AWS website?</b></summary>
 
-It's the official website of AWS User Group India AI/ML, which is run by the community and is part of the Global AWS User Group Community. It isn't an Amazon or AWS website. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.
+It's the official website of AWS User Group India AI/ML, an official AWS User Group led by the community and supported by AWS, and part of the Global AWS User Group Community. The website itself isn't run by Amazon or AWS. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.
 </details>
 
 <details>
@@ -334,7 +335,7 @@ The site's job is to inform and connect people. Keeping AI out of it means no hi
 <details>
 <summary><b>How do events get onto the site?</b></summary>
 
-The site reads the group's own public pages on Meetup once a day: the calendar feed for upcoming events, and the group and Past events pages for figures and history. It needs no Meetup login or key.
+The site reads the group's own public pages on Meetup on a timer (events every 10 minutes, the rest hourly): the calendar feed for upcoming events, and the group and Past events pages for figures and history. It needs no Meetup login or key.
 </details>
 
 <details>
@@ -374,7 +375,7 @@ The code is released under the [MIT License](LICENSE). Photos keep their own lic
 
 **Made with 💜 by the AWS User Group India AI/ML community**
 
-<sub>AWS User Group India AI/ML is a community-run group and is not operated by Amazon Web Services.<br>AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.</sub>
+<sub>AWS User Group India AI/ML is an official AWS User Group, led by the community and supported by AWS.<br>AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates.</sub>
 
 <p><a href="#top">↑ back to top</a></p>
 

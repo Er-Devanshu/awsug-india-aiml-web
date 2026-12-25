@@ -3,11 +3,12 @@
  *
  * Order: a manual override here (by Meetup event ID) → `image` on a past event (lib/past-events.ts) →
  * the event's own preview image (og:image) from its public Meetup page → a branded fallback cover.
- * Reading og:image was approved by Devanshu (9 Dec 2026): one request per event per day (cached 24 h),
+ * Reading og:image was approved by Devanshu (9 Dec 2026): one request per event page per hour (lib/refresh.ts),
  * a short timeout, a plain User-Agent. The same request also reads the event's "going" count (the RSVPs so far,
  * approved by Devanshu 10 Dec 2026) for the home KPI strip; nothing else is taken from the page.
  * Put local images in public/images/events/ and reference them as "/images/events/<file>".
  */
+import { REFRESH, readMeetup } from "./refresh.ts";
 const IMAGE_OVERRIDES: Record<string, string> = {
   // Past events: local copies of each event's Meetup banner (saved 10 Dec 2026; past banners don't change).
   "316513904": "/images/events/316513904.jpg", // Combining S3 Vectors and S3 Annotations…
@@ -44,20 +45,17 @@ export function goingFrom(html: string): number | undefined {
 
 type PageInfo = { image?: string; going?: number };
 
-/** One request per event page per day (Next dedupes the same URL within a render and caches it 24 h). */
+const lastPage = new Map<string, PageInfo>();
+
+/** One request per event page per hour (lib/refresh.ts). If it fails, the last good read of that page, else nothing. */
 async function fetchPage(url: string): Promise<PageInfo> {
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(6000),
-      headers: { "user-agent": "AWSUGIndiaAIML-website/1.0", accept: "text/html" },
-    } as RequestInit);
-    if (!res.ok) return {};
-    const html = await res.text();
-    return { image: ogImageFrom(html), going: goingFrom(html) };
-  } catch {
-    return {}; // the card shows the branded cover; the KPI strip falls back to past RSVPs only
-  }
+  const html = await readMeetup(url, REFRESH.details, "text/html");
+  // On failure the card shows the branded cover and the KPI strip falls back to past RSVPs only
+  if (html === undefined) return lastPage.get(url) ?? {};
+  const info = { image: ogImageFrom(html), going: goingFrom(html) };
+  if (info.image === undefined && info.going === undefined) return lastPage.get(url) ?? info;
+  lastPage.set(url, info);
+  return info;
 }
 
 /** RSVPs so far for an upcoming Meetup event, or undefined if the page couldn't be read. Never throws. */

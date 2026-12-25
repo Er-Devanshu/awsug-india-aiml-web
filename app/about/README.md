@@ -39,7 +39,7 @@
 | # | Section | What it shows |
 |:-:|---|---|
 | 1 | **Header** | Group name and intro, with the landmark skyline ([`AboutSkyline`](../../components/AboutSkyline.tsx)) beside it |
-| 2 | **Mission, Vision, Goals** | A cream panel: two large statements and five goals in a bento grid. The first goal is featured on dark |
+| 2 | **Mission, Vision, Goals** | A cream panel: two large statements, then the five goals as one path: each goal has its own small line illustration ([`GoalArt`](../../components/about/GoalArt.tsx)), a numbered stop (01 to 05) on a dashed line, then its title and text. Five across on wide screens; under 1024px the path runs down the left. The goals rise in order and the line draws once when the list comes into view; hovering a goal lifts its art and fills its stop |
 | 3 | **Why we're different** | A fair comparison with other AWS User Groups in general. The table becomes cards under 768px |
 | 4 | **A growing community across India** | The map ([`IndiaMap`](../../components/IndiaMap.tsx)) with 12 glowing city dots, and four short points beside it |
 | 5 | **The people behind the community** | Title on the left, the team on the right. **Leadership:** the two Community Leaders in slanted frames. **Organising team:** the Lead Organiser Harsh Khatri (backend operations and all social media), and the Event Organisers, Shyamal Joshi (event games and Instagram) and Hitesh Solanki (LinkedIn marketing and virtual events), in cards. Each has a photo or initials, a title and what they look after. Heads stand out above the frames (3D), and a frame tilts under the mouse. |

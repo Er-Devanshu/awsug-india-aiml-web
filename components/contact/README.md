@@ -1,12 +1,12 @@
-<!-- doc {"title":"Contact page parts","tagline":"The FAQ text and the copy-email button","section":"Components","badges":[["files","2"],["used by","/contact"]],"links":[["Contact page","../../app/contact/README.md"],["All components","../README.md"]]} -->
+<!-- doc {"title":"Contact page parts","tagline":"The FAQ text, its jump chips and the copy-email button","section":"Components","badges":[["files","3"],["used by","/contact"]],"links":[["Contact page","../../app/contact/README.md"],["All components","../README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
 <div align="center">
 
-<img src="../../assets/brand/readme/banners/components--contact--readme.svg" alt="Contact page parts. The FAQ text and the copy-email button" width="100%">
+<img src="../../assets/brand/readme/banners/components--contact--readme.svg" alt="Contact page parts. The FAQ text, its jump chips and the copy-email button" width="100%">
 
-![files: 2](https://img.shields.io/badge/files-2-9050E8?style=for-the-badge)
+![files: 3](https://img.shields.io/badge/files-3-9050E8?style=for-the-badge)
 ![used by: /contact](https://img.shields.io/badge/used%20by-%2Fcontact-B05EF8?style=for-the-badge)
 
 <sub>[Project README](../../README.md) › [components](../README.md) › Contact page parts</sub>
@@ -19,28 +19,26 @@
 
 <!-- /header -->
 
-> Two small parts used only by the [Contact page](../../app/contact/README.md).
+> Small parts used only by the [Contact page](../../app/contact/README.md).
 
 ## 📁 Files
 
 | File | Type | What it does |
 |---|---|---|
-| [`topics.ts`](topics.ts) | data | `FAQ`: the seven questions and answers on the page |
+| [`topics.ts`](topics.ts) | data | `FAQ_GROUPS` (the three groups, in order) and `FAQ` (15 questions, each naming its group). Answers are lists of text and links. `faqText()` and `FAQ_PLAIN` give the plain text for the FAQ structured data |
+| [`FaqJump.tsx`](FaqJump.tsx) | client | The jump chips, one per group with its question count. Plain anchor links; the chip of the group in view is marked `aria-current` |
 | [`CopyEmail.tsx`](CopyEmail.tsx) | client | A button that copies the contact email and says "Copied" for two seconds. It appears only when `contactEmail` is set in [`lib/site.ts`](../../lib/site.ts) |
 
 ## 🧰 Editing the FAQ
 
-Change the text in `topics.ts`. The order there is the order on the page.
+Change the text in `topics.ts`. Questions show group by group, in the order of `FAQ_GROUPS`, and within a group in the order they appear in `FAQ`. To add a group, add it to `FAQ_GROUPS`; its heading and jump chip appear on their own.
 
-> [!TIP]
-> "our Meetup page" and "Code of Conduct" become links wherever they appear in an answer.
+An answer is a list of pieces: plain text, or a link written as `{ text, href }` (add `external: true` for a link that opens in a new tab). `CHANNELS` is the "in a message on Meetup, LinkedIn or Instagram" phrase, built from [`lib/site.ts`](../../lib/site.ts). Once `contactEmail` is set there, it starts with "by email (address) or".
 
-Some answers are facts that can change. They were checked against Meetup on 11 Dec 2026:
+> [!IMPORTANT]
+> The page and the FAQ structured data both come from the same pieces, so they always say the same thing. [`lib/faq.test.ts`](../../lib/faq.test.ts) checks this, and that no answer says "coming soon" or "volunteer".
 
-- No session has charged a fee so far.
-- Two sessions were in person, in Ahmedabad (110 seats) and Gandhinagar (180 seats). The rest were online.
-
-Check them again after a new in-person or paid session.
+The copy is the owner's (25 Dec 2026).
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

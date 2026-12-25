@@ -59,9 +59,8 @@ AWS User Group India AI/ML is a community for everyone who wants to learn and bu
 - Sessions may be recorded. Organisers will say so at the start, and you can keep your camera and microphone off.
 
 ## Reporting a problem
-- **Tell a community leader:** message the Community Leaders through Meetup, or speak to any organiser at an in-person event. A dedicated group email is coming soon.
+- **Tell a community leader:** message the Community Leaders through Meetup, or speak to any organiser at an in-person event. You can also [email us](mailto:awsusergroupindiaaiml@gmail.com).
 - **Report to AWS:** aws-events-security-concerns@amazon.com (from the AWS Code of Conduct).
-- In an emergency at an in-person event, contact local emergency services first (112 in India).
 - We treat every report confidentially and will not tolerate retaliation against anyone who reports in good faith.
 
 ## What happens next

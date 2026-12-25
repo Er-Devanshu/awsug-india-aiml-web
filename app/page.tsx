@@ -1,6 +1,8 @@
 import { Hero } from "@/components/Hero";
 import { UpcomingEvents, Testimonials } from "@/components/HomeSections";
 import { FocusAreas } from "@/components/FocusAreas";
+import { MemberLikes } from "@/components/likes/MemberLikes";
+import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { getCommunity } from "@/lib/meetup-page";
 import { formatKpi } from "@/lib/format";
@@ -9,11 +11,11 @@ import { formatKpi } from "@/lib/format";
 export async function generateMetadata() {
   const members = formatKpi((await getCommunity()).members, "members").full;
   return pageMeta("/", "AWS User Group India AI/ML: free AI/ML meetups on AWS",
-    `A free, community-run group of ${members} members learning AI, ML and generative AI on AWS. Join online sessions and in-person meetups across India.`);
+    `A free, official AWS User Group of ${members} members learning AI, ML and generative AI on AWS, led by the community. Join online sessions and in-person meetups across India.`);
 }
 
-// Events come live from Meetup; read once a day (lib/meetup.ts). The page checks hourly, so a failed read is retried soon.
-export const revalidate = 3600;
+// Events come live from Meetup, re-read every 10 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
+export const revalidate = 600;
 
 export default function HomePage() {
   return (
@@ -21,7 +23,9 @@ export default function HomePage() {
       <Hero />
       <UpcomingEvents />
       <FocusAreas />
-      <Testimonials />
+      <MemberLikes />
+      {/* Off until real quotes exist: site.showTestimonials in lib/site.ts */}
+      {site.showTestimonials && <Testimonials />}
     </>
   );
 }

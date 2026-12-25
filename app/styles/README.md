@@ -1,12 +1,12 @@
-<!-- doc {"title":"Styles","tagline":"Eleven CSS files, two themes, and how to add a colour to both","section":"Styles","badges":[["files","11"],["themes","light and dark"],["tailwind","4.3.5"]],"links":[["Pages","../README.md"],["Components","../../components/README.md"],["Brand tokens","../../assets/brand/brand-tokens.md"]]} -->
+<!-- doc {"title":"Styles","tagline":"Fourteen CSS files, two themes, and how to add a colour to both","section":"Styles","badges":[["files","14"],["themes","light and dark"],["tailwind","4.3.5"]],"links":[["Pages","../README.md"],["Components","../../components/README.md"],["Brand tokens","../../assets/brand/brand-tokens.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
 <div align="center">
 
-<img src="../../assets/brand/readme/banners/app--styles--readme.svg" alt="Styles. Eleven CSS files, two themes, and how to add a colour to both" width="100%">
+<img src="../../assets/brand/readme/banners/app--styles--readme.svg" alt="Styles. Fourteen CSS files, two themes, and how to add a colour to both" width="100%">
 
-![files: 11](https://img.shields.io/badge/files-11-9050E8?style=for-the-badge)
+![files: 14](https://img.shields.io/badge/files-14-9050E8?style=for-the-badge)
 ![themes: light and dark](https://img.shields.io/badge/themes-light%20and%20dark-B05EF8?style=for-the-badge)
 ![tailwind: 4.3.5](https://img.shields.io/badge/tailwind-4.3.5-0F1D36?style=for-the-badge)
 
@@ -45,12 +45,14 @@
 | 3 | [`logo.css`](logo.css) | Logo animation: draw in once, or a calm loop | `.logo-anim`, `.logo-loop`, `.lg-*` |
 | 4 | [`home.css`](home.css) | KPI strip, section headings, home events, testimonials, small-size logo, simple inner pages | `.kpi-band`, `.kb-*`, `.sec-*`, `.ev-*`, `.dtile`, `.t-sec`, `.vo-*`, `.logo-bold`, `.logo-on-dark`, `.page-*`, `.btn-ghost` |
 | 5 | [`about.css`](about.css) | About page, India map, the small looping icon animations | `.av-*`, `.im-*`, `.ic-*` |
-| 6 | [`focus.css`](focus.css) | "What we build with" circuit board | `.fx-*` |
-| 7 | [`events.css`](events.css) | Events page | `.evp-*` |
-| 8 | [`contact.css`](contact.css) | Contact page, day and night skyline | `.cx-*` |
-| 9 | [`conduct.css`](conduct.css) | Code of Conduct page | `.cc-*` |
-| 10 | [`footer.css`](footer.css) | Social buttons and the footer | `.soc-*`, `.ft-*` |
-| 11 | [`lamp.css`](lamp.css) | The light switch, the theme change, the hidden "Log in" button | `.lamp`, `.bulb-*`, `.login-btn` |
+| 6 | [`contact.css`](contact.css) | Contact page, day and night skyline, grouped FAQ cards | `.cx-*` |
+| 7 | [`conduct.css`](conduct.css) | Code of Conduct page | `.cc-*` |
+| 8 | [`footer.css`](footer.css) | Social buttons and the footer | `.soc-*`, `.ft-*` |
+| 9 | [`lamp.css`](lamp.css) | The light switch, the theme change, the hidden "Log in" button | `.lamp`, `.bulb-*`, `.login-btn` |
+| 10 | [`services-map.css`](services-map.css) | "What we build with": the clickable map of AWS services and its details in one card, with a phone layout under 40rem. Its colours are `--sk-*` tokens set on the section root `.sk-sec` for light and `:where([data-theme="dark"]) .sk-sec` for dark, so nothing leaks out | `.sk-*` |
+| 11 | [`likes.css`](likes.css) | Home, "What our events feel like": the story's stage, people (finite steps timed to each walk, sitting, idle breathing, gestures), the stage-screen logos, chapter effects, the goodbye gifts, scene buttons, chapter strip and the phone view. Only transform and opacity animate; paused off screen; still with reduced motion. Colours are `--sc-*` tokens on `.lk-sec`: an afternoon in light, an evening in dark | `.lk-*`, `.ev-*`, `.sc` |
+
+Three more files are not in `globals.css`. [`nav-pill.css`](nav-pill.css) is loaded by the header menu ([`components/header-nav/NavPill.tsx`](../../components/header-nav/NavPill.tsx)): the rounded track that marks the current page, and the current row in the phone menu (`.np-*`). [`events-deck.css`](events-deck.css) is loaded by the changing banner stack on Events ([`components/events-v2/DeckRotate.tsx`](../../components/events-v2/DeckRotate.tsx), `.evd-*`). [`events-v2.css`](events-v2.css) is imported only by [`app/events/page.tsx`](../events/page.tsx). It holds the redesigned Events page: its design tokens (`--bg`, `--surface`, `--accent`, `--energy-*`, `--bevel`, `--edge`, `--r-*`, `--font-display`, `--font-mono` …) set on the page root `.evx2` for light and `:where([data-theme="dark"]) .evx2` for dark, and classes only that page uses (`.evx-*`, `.evq*`, `.evc*`, `.evd*`, `.evk*`, `.evv-*`, `.ui-btn*`, `.ui-input`, `.g-swash`). Nothing in it can match on another page.
 
 `.wrap` is the page container: up to 2080px wide, with side padding of `clamp(16px, 4.5vw, 96px)`.
 

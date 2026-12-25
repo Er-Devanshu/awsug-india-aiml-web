@@ -1,72 +1,132 @@
-import Image from "next/image";
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
-import { NextUpCard, speakerFrom } from "@/components/NextUpCard";
-import { UntilEnded } from "@/components/UntilEnded";
 import { getPastEvents } from "@/lib/meetup-page";
-import { coverFor } from "@/lib/event-images";
+import { coverFor, goingFor } from "@/lib/event-images";
 import { eventsSchema, jsonLd, pageMeta } from "@/lib/seo";
-import { Icon } from "@/components/Icon";
-import { EventsBrowser } from "@/components/EventsBrowser";
-import talksPhoto from "@/public/images/events-tech-talks.jpg";
-import handsPhoto from "@/public/images/events-hands-on.jpg";
-import meetupsPhoto from "@/public/images/events-meetups.jpg";
+import { NextUpCard, speakerFrom } from "@/components/events-v2/NextUpCard";
+import { EventsBrowser } from "@/components/events-v2/EventsBrowser";
+import { NoUpcoming } from "@/components/events-v2/NoUpcoming";
+import { NextFeature } from "@/components/events-v2/NextFeature";
+import { HeroDeck } from "@/components/events-v2/HeroDeck";
+import { deckCards } from "@/lib/deck";
+import { FormatEmblem } from "@/components/events-v2/FormatEmblem";
+import { InView } from "@/components/events-v2/InView";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { BrushSwash } from "@/components/events-v2/art";
+import { eventsFonts } from "@/components/events-v2/fonts";
+import "../styles/events-v2.css";
 
 export const metadata = pageMeta("/events", "AWS AI/ML events and meetups in India, online and in person",
   "Upcoming and past AWS User Group India AI/ML events: online sessions and meetups on generative AI, agents, ML and data on AWS. See dates and RSVP.");
 
-// Upcoming events come live from Meetup; read once a day (lib/meetup.ts). The page checks hourly, so a failed read is retried soon.
-export const revalidate = 3600;
+// Upcoming events come live from Meetup, re-read every 10 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
+export const revalidate = 600;
 
-/** Photo tiles under the grid. Stock photos used only here (see public/images/CREDITS.md), not from our own events. */
-const highlights = [
-  { label: "Tech talks", icon: "mic", photo: talksPhoto },
-  { label: "Hands-on sessions", icon: "laptop", photo: handsPhoto },
-  { label: "Community meetups", icon: "users", photo: meetupsPhoto },
-];
+/**
+ * "What to expect": the three kinds of session, each on its own stock photo with a hexagon emblem. Tech talks (the most
+ * common kind) lead; the other two support. The photos are Unsplash mood imagery of strangers (public/images/CREDITS.md),
+ * so the section says so and nothing captions them as ours. Crops in public/images/v3/; Home shows event-speaker.jpg in full, so tech talks use its 16:9 hero crop.
+ * `sizes` follows the grid in events-v2.css (.evk-grid): lead about 60% of the wrap, the others about 40%, thumbnails on phones.
+ */
+const formats = [
+  {
+    id: "talks", title: "Tech talks", text: "One topic in depth, then time for your questions.", icon: "mic",
+    photo: { src: "/images/v3/tech-talks-photo.webp", width: 1200, height: 800, alt: "A speaker on stage talking to a large seated audience" },
+    sizes: "(min-width: 1024px) 60vw, (min-width: 768px) 92vw, 100vw",
+  },
+  {
+    id: "build", title: "Hands-on sessions", text: "Build along on your own laptop, step by step.", icon: "laptop",
+    photo: { src: "/images/v3/hands-on-photo.webp", width: 1600, height: 1067, alt: "People working on laptops around a shared table" },
+    sizes: "(min-width: 1024px) 40vw, (min-width: 768px) 46vw, 9rem",
+  },
+  {
+    id: "meet", title: "Meetups", text: "In person, so far in Ahmedabad and Gandhinagar.", icon: "users",
+    photo: { src: "/images/v3/meetups-photo.webp", width: 1600, height: 1067, alt: "People standing and chatting at an informal gathering" },
+    sizes: "(min-width: 1024px) 40vw, (min-width: 768px) 46vw, 9rem",
+  },
+] as const;
 
+/* Marks the page as running JS before first paint, so the dealt banners can start hidden and deal in (events-v2.css,
+   .evx2-js). Set on <html> (rendered with suppressHydrationWarning), never on a React element, so hydration matches. */
+const JS_FLAG = `document.documentElement.classList.add("evx2-js")`;
+
+/**
+ * /events, the redesigned page (components/events-v2/, app/styles/events-v2.css), inside the site's own header and
+ * footer. Everything it adds is scoped to the root .evx2, so no other page changes.
+ */
 export default async function EventsPage() {
   const [raw, pastList] = await Promise.all([fetchMeetupEvents(), getPastEvents()]);
-  const withCovers = (list: EventItem[]) => Promise.all(list.map(async (e) => ({ ...e, image: await coverFor(e) })));
-  const feed = await withCovers((raw ?? []).map(fromMeetup));
-  const past = await withCovers(pastList.map(fromPast));
+  // Feed events carry their Meetup "going" count as attendees (like components/StatsBar.tsx), so one that ends keeps its
+  // RSVPs in Past. Upcoming sessions never show it (components/events-v2/EventRow.tsx).
+  const feed: EventItem[] = await Promise.all((raw ?? []).map(fromMeetup).map(async (e) => {
+    const [image, attendees] = await Promise.all([coverFor(e), goingFor(e)]);
+    return { ...e, image, attendees };
+  }));
+  const past: EventItem[] = await Promise.all(pastList.map(fromPast).map(async (e) => ({ ...e, image: await coverFor(e) })));
   const renderedAt = Date.now();
   const split = splitEvents(feed, past, renderedAt);
-  // The top card: the next event, or the most recent held one when nothing is scheduled.
-  const isNext = split.upcoming.length > 0;
-  const feature = split.upcoming[0] ?? split.past.find((e) => !e.cancelled);
-  const speaker = feature && speakerFrom((raw ?? []).find((r) => r.url === feature.url)?.description ?? "");
+  const upcoming = split.upcoming;
+  const featured = upcoming.slice(0, 3);
+  const deck = deckCards(split.upcoming, split.past);
+  const speaker = (e: EventItem) => speakerFrom((raw ?? []).find((r) => r.url === e.url)?.description ?? "");
 
   return (
-    <div className="evp">
-      {split.upcoming.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(eventsSchema(split.upcoming))} />}
-      <header className="evp-head">
-        <div className="wrap evp-head-grid">
-          <div className="evp-head-copy">
-            <h1 className="evp-h1">Community Events</h1>
-            <p className="evp-lede">Online sessions and in-person meetups on AI, ML and data on AWS, across India.</p>
-          </div>
-          {feature && (isNext ? <UntilEnded e={feature}><NextUpCard e={feature} isNext speaker={speaker} /></UntilEnded> : <NextUpCard e={feature} isNext={false} speaker={speaker} />)}
-        </div>
-      </header>
+    <div className={`evx evx2 ${eventsFonts}`}>
+      <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+      {upcoming.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(eventsSchema(upcoming))} />}
 
-      <section className="evp-main" aria-label="All events">
+      {/* On phones the next session comes straight after the title: .evx-hero and .evx-hero-row dissolve (display:
+          contents, plain divs) and .evx-hero-more (the changing banner stack) drops below the ticket (events-v2.css). */}
+      <div className="evx-hero">
+        <div className="wrap evx-hero-row">
+          <section className="evx-hero-copy" aria-labelledby="evx-title">
+            <h1 id="evx-title" className="evx-h1"><span className="evx-h1-word">Events<BrushSwash className="evx-h1-paint" /></span></h1>
+            <p className="evx-lede">Talks, hands-on builds and the occasional in-person meetup, open to anyone in India.</p>
+          </section>
+          <div className="evx-hero-more">
+            {deck.length > 0 && <HeroDeck cards={deck} />}
+          </div>
+        </div>
+      </div>
+
+      <section id="next-session" className="evx-next" aria-label="Next session">
         <div className="wrap">
-          <EventsBrowser feed={feed} past={past} renderedAt={renderedAt} failed={!raw} />
+          <NextFeature
+            events={featured.map((e) => ({ startsAt: e.startsAt, endsAt: e.endsAt }))}
+            features={featured.map((e) => <NextUpCard key={e.id} e={e} speaker={speaker(e)} />)}
+            empty={<NoUpcoming failed={!raw} />}
+          />
         </div>
       </section>
 
-      <section className="evp-hl" aria-labelledby="evp-hl-title">
+      <section id="sessions" className="evx-main" aria-labelledby="evx-browse-title">
         <div className="wrap">
-          <h2 id="evp-hl-title" className="evp-hl-title">What to expect</h2>
-          <ul className="evp-hl-grid">
-            {highlights.map((h) => (
-              <li key={h.label} className="evp-hl-tile">
-                <Image src={h.photo} alt="" fill loading="lazy" sizes="(max-width: 639px) 100vw, 33vw" />
-                <span><Icon name={h.icon} className="size-6" />{h.label}</span>
+          <EventsBrowser feed={feed} past={past} renderedAt={renderedAt} />
+        </div>
+      </section>
+
+      <section className="evx-kinds" aria-labelledby="evx-kinds-title">
+        <div className="wrap">
+          <div className="evk-head">
+            <h2 id="evx-kinds-title" className="evx-h2 evx-kinds-h">What to expect</h2>
+            <p className="evk-intro"><span>Three kinds of session.</span> <span>Most so far have been online.</span></p>
+          </div>
+          <InView as="ul" className="evk-grid">
+            {formats.map((f, i) => (
+              <li key={f.id} className={`evk evk--${f.id}`} style={{ "--i": i } as CSSProperties}>
+                <div className="evk-photo">
+                  <Image src={f.photo.src} alt={f.photo.alt} fill sizes={f.sizes} className="evk-img" />
+                </div>
+                <div className="evk-plate">
+                  <FormatEmblem icon={f.icon} />
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </InView>
+          <p className="evk-note">Stock photos, not from our sessions.</p>
         </div>
       </section>
     </div>

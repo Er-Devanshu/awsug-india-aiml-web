@@ -40,6 +40,7 @@ Run them from the project folder.
 | Script | Command | Writes | Needs |
 |---|---|---|---|
 | [`docs.mjs`](docs.mjs) | `npm run docs` | The frame of each Markdown file and its banner | Nothing |
+| [`screen-logo.mjs`](screen-logo.mjs) | `node scripts/screen-logo.mjs` | [`public/images/brand/logo-mark-*-screen.svg`](../public/images/brand/) (bold emblem for the Home stage screen) | [`assets/brand/logo-kit/logo-mark-for-light.svg`](../assets/brand/logo-kit/logo-mark-for-light.svg) |
 | [`brand-icons.mjs`](brand-icons.mjs) | `node scripts/brand-icons.mjs` | [`app/icon.svg`](../app/icon.svg), [`app/apple-icon.png`](../app/apple-icon.png) | `sharp` |
 | [`india-outline.mjs`](india-outline.mjs) | `node scripts/india-outline.mjs <file>` | [`components/india-outline.ts`](../components/india-outline.ts) | `ne_10m_admin_0_countries_ind.geojson` |
 | [`world-dots.mjs`](world-dots.mjs) | `node scripts/world-dots.mjs <file>` | [`components/world-dots.ts`](../components/world-dots.ts) | `ne_110m_land.geojson` |

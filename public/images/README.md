@@ -28,9 +28,7 @@
 |---|---|---|---|
 | `hero-community-aws.jpg` | Home, hero | 932×644 · 170 KB | Supplied by the team |
 | `event-speaker.jpg` | Home, "What's next" panel | 2400×1597 · 443 KB | Unsplash |
-| `events-tech-talks.jpg` | Events, "Tech talks" tile | 1200×800 · 148 KB | Unsplash |
-| `events-hands-on.jpg` | Events, "Hands-on sessions" tile | 1600×1067 · 165 KB | Unsplash |
-| `events-meetups.jpg` | Events, "Community meetups" tile | 1600×1067 · 132 KB | Unsplash |
+| `v3/tech-talks-photo.webp`, `v3/hands-on-photo.webp`, `v3/meetups-photo.webp` | Events, "What to expect" (stock, never captioned as ours) | 1200×800 · 105 KB, 1600×1067 · 91 KB, 1600×1067 · 78 KB | Unsplash photos ([credits](CREDITS.md)) |
 | `contact-skyline.webp` | Contact background, light theme | 3340×1884 · 616 KB | Supplied by the team |
 | `contact-skyline-night.webp` | Contact background, dark theme | 3340×1884 · 559 KB | Recolour of the day version |
 | `leader-devanshu.webp` | About, Community Leader card, both themes | 1200×900 · 91 KB | Supplied by the person shown |

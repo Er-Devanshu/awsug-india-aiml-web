@@ -2,13 +2,13 @@
  * Upcoming events straight from Meetup, through the group's public iCal feed (no API key, no scraping).
  * The feed lists only UPCOMING events; past events are not in it.
  *
- * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` asks Next.js to cache the
- * feed for 24 hours (ISR), so the site refreshes itself once a day with no cron job or database.
+ * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` re-reads the feed every 10 minutes
+ * (ISR, timings in lib/refresh.ts), so new or changed events show up on their own, with no cron job or database.
  */
 import { hasEnded } from "./when.ts";
+import { REFRESH, readMeetup } from "./refresh.ts";
 
 const MEETUP_ICAL_URL = "https://www.meetup.com/awsaimlindia/events/ical/";
-const REFRESH_SECONDS = 86_400; // 24 hours
 
 export type MeetupEvent = {
   id: string;
@@ -110,19 +110,18 @@ export function upcoming(events: MeetupEvent[], now = new Date()): MeetupEvent[]
 let lastGood: MeetupEvent[] | null = null;
 
 /**
- * Events in Meetup's feed (upcoming at the time it was read), cached for 24 hours. Callers drop the ones
+ * Events in Meetup's feed (upcoming at the time it was read), re-read every 10 minutes. Callers drop the ones
  * that have ended (`upcoming`, or `splitEvents` in lib/events.ts). If Meetup can't be reached, returns the
  * last good list this server has seen, or null (the page then shows a "See all events on Meetup" link). Never throws.
  */
 export async function fetchMeetupEvents(): Promise<MeetupEvent[] | null> {
-  try {
-    const res = await fetch(MEETUP_ICAL_URL, { next: { revalidate: REFRESH_SECONDS }, signal: AbortSignal.timeout(6000), headers: { "user-agent": "AWSUGIndiaAIML-website/1.0", accept: "text/calendar" } } as RequestInit);
-    if (!res.ok) throw new Error(`Meetup iCal ${res.status}`);
-    const text = await res.text();
-    if (!text.includes("BEGIN:VCALENDAR")) throw new Error("Meetup iCal: not a calendar");
-    lastGood = parseIcs(text);
-  } catch (err) {
-    console.warn("[meetup] using last good events:", (err as Error).message);
-  }
+  const text = await readMeetup(MEETUP_ICAL_URL, REFRESH.events, "text/calendar");
+  if (text?.includes("BEGIN:VCALENDAR")) {
+    try {
+      lastGood = parseIcs(text);
+    } catch (err) {
+      console.warn("[meetup] iCal feed unreadable, using last good events:", (err as Error).message);
+    }
+  } else if (text !== undefined) console.warn("[meetup] iCal feed is not a calendar, using last good events");
   return lastGood;
 }

@@ -1,6 +1,6 @@
 /**
  * The calendar file (.ics, RFC 5545) behind "Add to calendar" on /events. Google, Apple and Outlook calendars read it.
- * Pure text only: components/AddToCalendar.tsx turns it into a download in the browser.
+ * Pure text only: components/events-v2/AddToCalendar.tsx turns it into a download in the browser.
  */
 import type { EventItem } from "./events.ts";
 

@@ -8,20 +8,21 @@ import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
 import { pageMeta } from "@/lib/seo";
 import { NewTab } from "@/components/NewTab";
+import { GoalArt, type GoalArtName } from "@/components/about/GoalArt";
 
 export const metadata = pageMeta("/about", "About AWS User Group India AI/ML: mission, goals and team",
-  "Meet the people behind AWS User Group India AI/ML, a community-run group for AI, ML, GenAI and data on AWS. See our mission, goals and how we differ.");
+  "Meet the people behind AWS User Group India AI/ML, an official AWS User Group for AI, ML, GenAI and data on AWS, led by the community. See our mission, goals and how we differ.");
 
 /* Mission, vision and goals: approved by Devanshu on 9 Dec 2026 (9 Dec 2026, 07:57). */
 const MISSION = "To build India's most active AI/ML community on AWS, where builders learn together, share openly and grow through each other.";
 const VISION = "Every AI/ML builder in India has a community to learn from, a place to showcase their work and a path to grow, wherever they are.";
 const GOALS = [
-  { icon: "book", title: "Learn together", text: "Hands-on sessions, workshops and peer learning, from beginner to production." },
-  { icon: "users", title: "Network", text: "Connect builders, practitioners and experts across India." },
-  { icon: "mic", title: "Showcase builders", text: "Give members a stage to share what they build and give first-time speakers a start." },
-  { icon: "layers", title: "Keep the knowledge", text: "One place where every session, resource and learning path stays available." },
-  { icon: "star", title: "Grow with challenges", text: "Challenges, quizzes and recognition that reward people for learning and contributing." },
-];
+  { art: "learn", title: "Learn together", text: "Hands-on sessions, workshops and peer learning, from beginner to production." },
+  { art: "network", title: "Network", text: "Connect builders, practitioners and experts across India." },
+  { art: "stage", title: "Showcase builders", text: "Give members a stage to share what they build and give first-time speakers a start." },
+  { art: "library", title: "Keep the knowledge", text: "One place where every session, resource and learning path stays available." },
+  { art: "climb", title: "Grow with challenges", text: "Challenges, quizzes and recognition that reward people for learning and contributing." },
+] satisfies { art: GoalArtName; title: string; text: string }[];
 
 /* What makes us different. "Others" describes AWS User Groups in general, fairly. */
 const COMPARE = [
@@ -83,7 +84,7 @@ export default function AboutPage() {
           <div className="av-head-copy av-rise">
             <h1 className="av-h1">AWS User Group <span>India – AI/ML</span></h1>
             <p className="av-lede">
-              AWS User Group India AI/ML is a free, community-run group for AI and machine learning on AWS. Builders, learners
+              AWS User Group India AI/ML is a free, official AWS User Group for AI and machine learning, led by the community and supported by AWS. Builders, learners
               and practitioners from across India meet here, mostly online, to learn from each other and share what they build.
             </p>
           </div>
@@ -111,23 +112,26 @@ export default function AboutPage() {
                 <p className="av-mv-text">{VISION}</p>
               </article>
             </div>
-            <div className="av-goals">
+            <div className="av-goals av-goals-path">
               <div className="av-goals-head">
                 <span className="av-tile av-tile-lg"><Icon name="layers" className="size-8" anim /></span>
                 <h2 className="av-mv-title">Our Goals</h2>
               </div>
-              <ul className="av-goal-list">
+              {/* The five goals as one path: art, a numbered stop on the line, then the goal */}
+              <Reveal className="av-goal-reveal">
+              <ol className="av-goal-list">
                 {GOALS.map((g, i) => (
-                  <li key={g.title} className={i === 0 ? "av-goal-feature" : undefined} style={{ "--i": i } as React.CSSProperties}>
-                    <div className="av-goal-head">
-                      <span className="av-goal-tile"><Icon name={g.icon} className="av-goal-ic" anim /></span>
+                  <li key={g.title} style={{ "--i": i } as React.CSSProperties}>
+                    <div className="av-goal-art"><GoalArt name={g.art} /></div>
+                    <div className="av-goal-stop" aria-hidden="true"><span className="av-goal-node">{String(i + 1).padStart(2, "0")}</span></div>
+                    <div className="av-goal-copy">
                       <h3>{g.title}</h3>
+                      <p>{g.text}</p>
                     </div>
-                    <p>{g.text}</p>
-                    <Icon name={g.icon} className="av-watermark" />
                   </li>
                 ))}
-              </ul>
+              </ol>
+              </Reveal>
             </div>
           </Reveal>
         </div>

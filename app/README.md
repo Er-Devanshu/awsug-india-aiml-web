@@ -38,9 +38,9 @@
 
 | URL | File | What it shows |
 |---|---|---|
-| `/` | [`page.tsx`](page.tsx) | Home: hero, KPI strip, "What's next" (events), "What we build with" (circuit board), "In their words" (sample testimonials) |
+| `/` | [`page.tsx`](page.tsx) | Home: hero, KPI strip, "What's next" (events), "What we build with" (clickable map of AWS services), "What our events feel like" (a playable event story, from the door to the group photo, with the nine things members pick when rating us on Meetup). The sample testimonials are off (`site.showTestimonials`) |
 | `/about` | [`about/page.tsx`](about/page.tsx) | Landmark skyline, mission, vision and goals, comparison table, India map, people, global network. [Details](about/README.md) |
-| `/events` | [`events/page.tsx`](events/page.tsx) | Next-up card with countdown, then upcoming and past events with search and a format filter. [Details](events/README.md) |
+| `/events` | [`events/page.tsx`](events/page.tsx) | Title beside a changing stack of past banners, the next session as a ticket with a live countdown, upcoming and past sessions with tabs, search and a format filter, then "What to expect" on stock photos. [Details](events/README.md) |
 | `/contact` | [`contact/page.tsx`](contact/page.tsx) | "Let's talk.", four contact buttons, skyline image and FAQ. [Details](contact/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Hidden for now: not in the menu, and the address leads to Home. [Details](challenges/README.md) |
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md). [Details](code-of-conduct/README.md) |
@@ -48,7 +48,7 @@
 | `/robots.txt` | [`robots.ts`](robots.ts) | Allows all crawlers and points to the sitemap |
 | `/sitemap.xml` | [`sitemap.ts`](sitemap.ts) | The five finished pages. Challenges stays out while it is hidden |
 
-All pages are static. `/` and `/events` set `revalidate = 3600`. Meetup itself is read at most once a day; the hourly check only retries a read that failed.
+All pages are static. `/` and `/events` set `revalidate = 600`: events are re-read from Meetup every 10 minutes, members, rating, banners and RSVPs every hour (timings in [`lib/refresh.ts`](../lib/refresh.ts)).
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -78,7 +78,7 @@ All pages are static. `/` and `/events` set `revalidate = 3600`. Meetup itself i
 ## 🎨 Design rules
 
 - **Colours:** light is cream, charcoal and orange. Dark is the original logo's navy, violet and white. How to write both is in [`styles/`](styles/README.md).
-- **Rhythm on the home page (light theme):** cream hero, dark KPI strip, cream events, dark circuit board, cream testimonials, dark footer.
+- **Rhythm on the home page (light theme):** cream hero, dark KPI strip, cream events, the services map on a slightly deeper cream, the cream event story, dark footer.
 - **Motion:** calm, with no spinning or bouncing. The team photos on About pop out of their frames on purpose. Everything stays still under `prefers-reduced-motion`.
 
 <p align="right"><a href="#top">↑ back to top</a></p>

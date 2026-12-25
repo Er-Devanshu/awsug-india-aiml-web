@@ -1,0 +1,25 @@
+/* /events hero: the changing banner stack (components/events-v2/DeckRotate.tsx). Slot positions match the dealt cards in
+   events-v2.css (.evd-card:nth-child) and win over them by specificity. Slot 3 waits hidden behind, "out" is the banner
+   leaving the front. Tilts change by a few degrees as cards move; nothing spins. Scoped to .evx2 (the Events page). */
+.evx2 .evd-rot .evd-card[data-slot] { will-change: auto; }
+.evx2 .evd-rot .evd-card[data-slot="0"] { z-index: 3; top: 24%; left: 17%; transform: rotate(-1.5deg); opacity: 1; }
+.evx2 .evd-rot .evd-card[data-slot="1"] { z-index: 2; top: 3%; left: 0; transform: rotate(-8deg); opacity: 1; }
+.evx2 .evd-rot .evd-card[data-slot="2"] { z-index: 1; top: 5%; left: 34%; transform: rotate(7deg); opacity: 1; }
+.evx2 .evd-rot .evd-card[data-slot="3"] { z-index: 0; top: 7%; left: 30%; transform: rotate(5deg) scale(.94); opacity: 0; }
+.evx2 .evd-rot .evd-card[data-slot="out"] { z-index: 4; top: 34%; left: 26%; transform: rotate(2deg) scale(.96); opacity: 0; pointer-events: none; }
+.evx2 .evd-rot[data-n="1"] .evd-card[data-slot="0"] { top: 12%; left: 10%; width: 80%; }
+.evx2 .evd-rot .evv-cover { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .evx2 .evd-rot.is-cycling .evd-card {
+    transition: top .9s var(--ease-snap, cubic-bezier(.2,.8,.2,1)), left .9s var(--ease-snap, cubic-bezier(.2,.8,.2,1)),
+      transform .9s var(--ease-snap, cubic-bezier(.2,.8,.2,1)), opacity .6s ease;
+    transition-delay: 0s;
+  }
+}
+
+/* Pause / play */
+.evx2 .evd-toggle { position: absolute; z-index: 5; right: 3%; bottom: 21%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); box-shadow: var(--elev-2, 0 2px 8px rgba(0,0,0,.12)); cursor: pointer; }
+.evx2 .evd-toggle:hover { color: var(--accent); }
+.evx2 .evd-toggle:focus-visible { outline: 3px solid var(--ring, var(--accent)); outline-offset: 3px; }

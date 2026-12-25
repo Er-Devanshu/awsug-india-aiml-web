@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
 import { CopyEmail } from "@/components/contact/CopyEmail";
-import { FAQ } from "@/components/contact/topics";
+import { FAQ, FAQ_GROUPS, FAQ_PLAIN, type FaqSegment } from "@/components/contact/topics";
+import { FaqJump } from "@/components/contact/FaqJump";
 import { SocialButtons } from "@/components/SocialButtons";
 import { site } from "@/lib/site";
 import skyline from "@/public/images/contact-skyline.webp";
@@ -19,23 +20,24 @@ export const metadata = pageMeta("/contact", "Contact and FAQ: join or speak · 
 /**
  * Contact. Title, one paragraph and the four contact buttons next to Devanshu's sunset skyline image, which fills the
  * right of the cover from the text to the screen edge and fades softly into the page on every side, with a light sweep over
- * the water and a "community inbox" chat card whose messages arrive one by one. Everything holds still under reduced motion. Then the FAQ.
+ * the water and a "community inbox" chat card whose messages arrive one by one. Everything holds still under reduced motion. Then the FAQ:
+ * a sticky side (title, one line, jump chips per group, a Meetup link) and the questions as cards, grouped as in topics.ts.
  */
 export default function ContactPage() {
   return (
     <div className="cx">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(FAQ))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(FAQ_PLAIN))} />
       <section className="cx-hero">
         <div className="wrap cx-hero-grid">
           <div className="cx-intro">
             <h1 className="cx-title">Let&rsquo;s talk.</h1>
             <p className="cx-lede">
-              The Community Leaders of AWS User Group India AI/ML read every message. Write to us about a talk, a venue,
-              a partnership or anything on this site.
+              We&rsquo;d love to hear from you. The Community Leaders of AWS User Group India AI/ML read every message, so
+              write to us about a talk, a venue, a partnership or anything else.
             </p>
             <SocialButtons email className="cx-soc" />
             {site.contactEmail && (
-              <p className="cx-mail"><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a><CopyEmail email={site.contactEmail} /></p>
+              <p className="cx-mail"><CopyEmail email={site.contactEmail} /></p>
             )}
           </div>
         </div>
@@ -54,7 +56,7 @@ export default function ContactPage() {
             </div>
             <ul className="cx-chat-msgs">
               {ASKS.map((q, i) => <li key={q} className="cx-msg" style={{ "--d": i } as React.CSSProperties}>{q}</li>)}
-              <li className="cx-msg cx-msg-us" style={{ "--d": ASKS.length } as React.CSSProperties}>Message us on Meetup, Instagram or LinkedIn.</li>
+              <li className="cx-msg cx-msg-us" style={{ "--d": ASKS.length } as React.CSSProperties}>Email us, or message us on Meetup, Instagram or LinkedIn.</li>
             </ul>
             <span className="cx-typing" aria-hidden="true"><i /><i /><i /></span>
           </div>
@@ -62,24 +64,48 @@ export default function ContactPage() {
       </section>
 
       <section className="cx-faq-sec" aria-labelledby="cx-faq">
-        <div className="wrap">
-          <div className="cx-faq-panel">
+        <div className="wrap cx-faq-grid">
+          <div className="cx-faq-side">
             <h2 id="cx-faq" className="cx-h2">Questions people ask</h2>
-            <div className="cx-faq">
-              {FAQ.map((f, i) => (
-                <details key={f.q} open={i === 0}>
-                  <summary>{f.q}<span className="cx-faq-ic" aria-hidden="true" /></summary>
-                  <p>
-                    {f.a.split(/(our Meetup page|Code of Conduct)/).map((s) =>
-                      s === "our Meetup page" ? <a key={s} href={site.meetupUrl} target="_blank" rel="noopener">{s}<NewTab /></a>
-                        : s === "Code of Conduct" ? <Link key={s} href="/code-of-conduct">{s}</Link> : s)}
-                  </p>
-                </details>
-              ))}
-            </div>
+            <p className="cx-faq-lede">New here? These are the things people ask us most, from cost and sessions to speaking and getting help.</p>
+            <FaqJump groups={FAQ_GROUPS.map((g) => ({ id: g.id, title: g.title, count: FAQ.filter((f) => f.group === g.id).length }))} />
+            <FaqMore className="cx-faq-more cx-faq-more-side" />
+          </div>
+          <div className="cx-faq-groups">
+            {FAQ_GROUPS.map((g, gi) => (
+              <section key={g.id} id={`faq-${g.id}`} className="cx-faq-group" aria-labelledby={`faq-${g.id}-h`}>
+                <h3 id={`faq-${g.id}-h`} className="cx-faq-gh">{g.title}</h3>
+                <div className="cx-faq">
+                  {FAQ.filter((f) => f.group === g.id).map((f, i) => (
+                    <details key={f.q} open={gi === 0 && i === 0}>
+                      <summary>{f.q}<span className="cx-faq-ic" aria-hidden="true" /></summary>
+                      <p>{f.a.map(renderSegment)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+            <FaqMore className="cx-faq-more cx-faq-more-end" />
           </div>
         </div>
       </section>
     </div>
   );
+}
+
+/** "Didn't find it?" link. Shown under the side on wide screens and after the questions on narrow ones (CSS picks one). */
+function FaqMore({ className }: { className: string }) {
+  return (
+    <p className={className}>
+      Didn&rsquo;t find it? <a href={site.meetupUrl} target="_blank" rel="noopener">Message the organisers on Meetup<NewTab /></a>
+    </p>
+  );
+}
+
+/** One piece of an FAQ answer: plain text, a site link, or a link that opens in a new tab. */
+function renderSegment(s: FaqSegment, k: number) {
+  if (typeof s === "string") return s;
+  if (s.external) return <a key={k} href={s.href} target="_blank" rel="noopener">{s.text}<NewTab /></a>;
+  if (s.href.startsWith("/")) return <Link key={k} href={s.href}>{s.text}</Link>;
+  return <a key={k} href={s.href}>{s.text}</a>;
 }

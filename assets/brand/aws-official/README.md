@@ -1,13 +1,13 @@
-<!-- doc {"title":"AWS official logo","tagline":"Why the AWS logo isn't in this folder, and how to get permission","section":"Brand","badges":[["status","blocked","DC2626"],["checked","7 Dec 2026"]],"links":[["Brand kit","../README.md"],["Brand tokens","../brand-tokens.md"],["Our logo kit","../logo-kit/README.md"]]} -->
+<!-- doc {"title":"AWS official logo","tagline":"The AWS logo file we use, where it appears, and its approval","section":"Brand","badges":[["status","approved","16A34A"],["checked","25 Dec 2026"]],"links":[["Brand kit","../README.md"],["Brand tokens","../brand-tokens.md"],["Our logo kit","../logo-kit/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
 <div align="center">
 
-<img src="../readme/banners/assets--brand--aws-official--readme.svg" alt="AWS official logo. Why the AWS logo isn't in this folder, and how to get permission" width="100%">
+<img src="../readme/banners/assets--brand--aws-official--readme.svg" alt="AWS official logo. The AWS logo file we use, where it appears, and its approval" width="100%">
 
-![status: blocked](https://img.shields.io/badge/status-blocked-DC2626?style=for-the-badge)
-![checked: 7 Dec 2026](https://img.shields.io/badge/checked-7%20Dec%202026-B05EF8?style=for-the-badge)
+![status: approved](https://img.shields.io/badge/status-approved-16A34A?style=for-the-badge)
+![checked: 25 Dec 2026](https://img.shields.io/badge/checked-25%20Dec%202026-B05EF8?style=for-the-badge)
 
 <sub>[Project README](../../../README.md) › [assets](../../README.md) › [brand](../README.md) › AWS official logo</sub>
 
@@ -18,9 +18,9 @@
 <details>
 <summary><b>📑 Table of contents</b></summary>
 
-- [Why it's blocked](#-why-its-blocked)
-- [How to unblock](#-how-to-unblock)
-- [Until then](#-until-then)
+- [The file](#-the-file)
+- [Where it appears](#-where-it-appears)
+- [Background](#-background)
 
 </details>
 
@@ -28,31 +28,26 @@
 
 <!-- /header -->
 
-> **Not added.** The official AWS logo needs AWS's prior written permission, which we don't have yet.
+> **In use, approved.** Use of the AWS logo on the website was approved, confirmed by Devanshu on 25 Dec 2026.
 >
-> Checked 2026-12-07 · Status: **Blocked**, waiting on written permission from AWS
+> Checked 2026-12-25 · Status: **Approved**
 
-## 🔐 Why it's blocked
+## 📄 The file
 
-We checked the [AWS Trademark Guidelines](https://aws.amazon.com/trademark-guidelines) (read 2026-12-07):
+| File | What it is | Source |
+|---|---|---|
+| [`aws-logo-for-light.svg`](aws-logo-for-light.svg) | The AWS logo for light backgrounds: "aws" in dark navy (#252F3E), the smile in orange (#F90). 3,351 bytes, SHA-256 `0ed2475dd345d81412ddf332775938551ec50c467160bc3b8dd1974552a54c68` | Sent by Devanshu on 25 Dec 2026, downloaded from SVG Repo |
 
-- AWS licenses its logo only to **customers** and **AWS Partners**, under specific terms. Neither covers an independent community group.
-- Any other use "requires Licensor's prior written permission", and materials must be approved by AWS in advance.
-- Without permission, others may refer to AWS in **plain text only (no logos)** to make true factual statements.
-- Questions: trademarks@amazon.com
+The site serves an identical copy from [`public/images/brand/aws-logo-for-light.svg`](../../../public/images/brand/aws-logo-for-light.svg). It is used **unaltered**: not recoloured, stretched or redrawn.
 
-The AWS "smile" logo is therefore **not** placed in this folder or in any design until we have written approval.
+## 📍 Where it appears
 
-## 🔓 How to unblock
+- Home, "What our events feel like": on the stage screen of the event story, beside our own logo (ours larger), and in the screen's top-right corner during the talk. The screen is a light projected slide in both themes, because this file is the version for light backgrounds.
+- Nowhere else. Swag in the same drawing carries only our own emblem.
 
-1. Ask the group's AWS community contact (AWS User Groups programme, via the leader channels you joined through the [user groups page](https://builder.aws.com/community/user-groups)) for the **approved AWS User Group co-branding kit** and usage rules.
-2. If they don't provide one, email trademarks@amazon.com describing the site and the planned use.
-3. Save the approved files and the written permission (email or PDF) here, then mark this item Confirmed.
+## 📜 Background
 
-## ⏳ Until then
-
-- Use our own [logo kit](../logo-kit/README.md). It spells "AWS" in plain text, which is the same kind of reference; confirm with the AWS contact that the group's name and logo are acceptable too (**Assumed**).
-- Footer text (**Proposed**, not on the site yet): "AWS User Group India AI/ML is a community-run group. It is not run by Amazon Web Services. AWS and related marks are trademarks of Amazon.com, Inc. or its affiliates."
+We read the [AWS Trademark Guidelines](https://aws.amazon.com/trademark-guidelines) on 2026-12-07: logo use outside customer and AWS Partner terms needs AWS's prior written permission (questions: trademarks@amazon.com). Devanshu confirmed on 25 Dec 2026 that use on the website is approved. If AWS provides an official co-branding kit later, replace the file with theirs and update this page.
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

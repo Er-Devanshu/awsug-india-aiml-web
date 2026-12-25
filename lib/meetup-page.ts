@@ -1,13 +1,14 @@
 /**
- * Figures read from the group's public Meetup pages, once a day (approved by Devanshu, 11 Dec 2026):
+ * Figures read from the group's public Meetup pages (approved by Devanshu, 11 Dec 2026; timings in lib/refresh.ts):
  *  - the group page (meetup.com/awsaimlindia/): member count and the average event rating;
  *  - the Past events page (…/events/?type=past): every past event, with its RSVP ("going") count, format,
  *    venue and status (Meetup lists only the 10 newest there, so lib/past-events.ts keeps the full archive). Meetup's iCal feed lists upcoming events only, so this replaces typing past events by hand.
- * Both are read from the JSON Meetup embeds in the page (__NEXT_DATA__ / the stats object). One request per page
- * per day (cached 24 h), a short timeout, a plain User-Agent. If a page can't be read or its shape changes,
+ * Both are read from the JSON Meetup embeds in the page (__NEXT_DATA__ / the stats object). The Past page is re-read
+ * every 10 minutes and the group page every hour, with a short timeout and a plain User-Agent. If a page can't be read or its shape changes,
  * the site falls back to the hand-entered values (lib/site.ts community, lib/past-events.ts) and never breaks.
  */
 import { site } from "./site.ts";
+import { REFRESH, readMeetup } from "./refresh.ts";
 import { pastEvents as handPast, type PastEvent } from "./past-events.ts";
 
 const GROUP_URL = site.meetupUrl;
@@ -91,18 +92,7 @@ export function mergePast(live: PastEvent[] | undefined, hand: PastEvent[] = han
   return merged.sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
 }
 
-async function fetchHtml(url: string): Promise<string | undefined> {
-  try {
-    const res = await fetch(url, {
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(6000),
-      headers: { "user-agent": "AWSUGIndiaAIML-website/1.0", accept: "text/html" },
-    } as RequestInit);
-    return res.ok ? await res.text() : undefined;
-  } catch {
-    return undefined;
-  }
-}
+const fetchHtml = (url: string, seconds: number) => readMeetup(url, seconds, "text/html");
 
 /** Members and rating from Meetup, or the hand-entered values in lib/site.ts. Never throws. */
 let lastCommunity: Community | undefined;
@@ -110,7 +100,7 @@ let lastPast: PastEvent[] | undefined;
 
 /** Members and rating from Meetup; else the last good values this server read, else lib/site.ts. Never throws. */
 export async function getCommunity(): Promise<Community> {
-  const html = await fetchHtml(GROUP_URL);
+  const html = await fetchHtml(GROUP_URL, REFRESH.details);
   const live = html ? communityFrom(html) : undefined;
   if (live) return (lastCommunity = live);
   console.warn(`[meetup] group page ${html ? "changed shape" : "unreachable"}: using ${lastCommunity ? "the last good" : "the hand-kept"} members and rating`);
@@ -119,7 +109,7 @@ export async function getCommunity(): Promise<Community> {
 
 /** All past events from Meetup merged with lib/past-events.ts, or the hand list alone. Never throws. */
 export async function getPastEvents(): Promise<PastEvent[]> {
-  const html = await fetchHtml(PAST_URL);
+  const html = await fetchHtml(PAST_URL, REFRESH.events);
   const live = html ? pastEventsFrom(html) : undefined;
   if (live) {
     lastPast = live;

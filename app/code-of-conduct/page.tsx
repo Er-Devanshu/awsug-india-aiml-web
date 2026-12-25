@@ -36,14 +36,14 @@ function load() {
 
 /** Inline Markdown: **bold**, [text](url) and bare email addresses. */
 function Inline({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|[\w.+-]+@[\w-]+\.[\w.]+)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g);
   return (
     <>
       {parts.map((p, i) => {
         if (p.startsWith("**")) return <b key={i}>{p.slice(2, -2)}</b>;
         const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener">{link[1]}<NewTab /></a>;
-        if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(p)) return <a key={i} href={`mailto:${p}`}>{p}</a>;
+        if (link) return link[2].startsWith("mailto:") ? <a key={i} href={link[2]}>{link[1]}</a> : <a key={i} href={link[2]} target="_blank" rel="noopener">{link[1]}<NewTab /></a>;
+        if (/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(p)) return <a key={i} href={`mailto:${p}`}>{p}</a>;
         return p;
       })}
     </>
@@ -113,7 +113,7 @@ export default function CodeOfConductPage() {
           </Reveal>
           <Reveal className="cc-help" delay={120}>
             <h2>Something wrong right now?</h2>
-            <p>At an in-person event, call <b>112</b> first in an emergency. For anything else, message the organisers on Meetup or find one at the venue.</p>
+            <p>We&rsquo;re here to help. Message the organisers on Meetup{site.contactEmail && <>, <a href={`mailto:${site.contactEmail}`}>email us</a>,</>} or find one of us at the venue.</p>
             <div className="cc-help-actions">
               <a href={site.meetupUrl} target="_blank" rel="noopener" className="cc-help-btn">Message on Meetup <Icon name="arrow" className="size-5" /><NewTab /></a>
               <a href="#reporting-a-problem" className="cc-help-link">All ways to report</a>

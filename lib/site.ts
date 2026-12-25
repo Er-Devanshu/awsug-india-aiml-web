@@ -5,8 +5,8 @@ export const site = {
   /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL once the
      Cloudflare domain exists (e.g. in Cloudflare's build settings); until then it's the local dev address. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  /* Contact email for the Contact page. Empty until the community leaders give one; the Email button shows "soon" until then. */
-  contactEmail: "",
+  /* The community's public contact email (given by Devanshu on 25 Dec 2026). Empty turns the Email button back to "soon". */
+  contactEmail: "awsusergroupindiaaiml@gmail.com",
   /* The Meetup Pro network the group belongs to (our Meetup page links to it; checked 10 Dec 2026). */
   network: { name: "Global AWS User Group Community", url: "https://www.meetup.com/pro/global-aws-user-group-community/" },
   /** Header "Log in" button. Stays hidden while href is empty; set it (e.g. "/login") when the login page exists. */
@@ -22,10 +22,13 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/aws-user-group-india-ai-ml/", icon: "linkedin" },
     { label: "Instagram", href: "https://www.instagram.com/aws_ug_india_aiml/", icon: "instagram" },
   ],
-  /* Home KPI strip fallback: members and rating are read daily from the Meetup group page (lib/meetup-page.ts);
-     these hand-entered values (checked 2026-12-10) show only if that page can't be read.
+  /* Home KPI strip fallback: members and rating are read hourly from the Meetup group page (lib/meetup-page.ts);
+     these hand-entered values (checked 2026-12-25) show only if that page can't be read.
      lib/format.ts rounds members for display (3,121 -> 3,100+ / 3.1K+; 3,195 -> 3,200+). */
-  community: { members: 3199, rating: 4.6, ratings: 83 },
+  community: { members: 3329, rating: 4.6, ratings: 87 },
+  /* Home testimonials ("In their words"). Off until real quotes are collected with members' permission;
+     while off, the section, its quotes and its images are not on the page at all. */
+  showTestimonials: false,
 } as const;
 
 /* Only real people: two Community Leaders, the Lead Organiser and two Event Organisers (Devanshu, 14 Dec 2026). Other roles are open slots, never made-up names. */
@@ -95,7 +98,7 @@ export const focus: { pipeline: FocusArea[]; guard: FocusArea; loop: FocusArea }
   /** The four chips, in the order a real AI app works. */
   pipeline: [
     { icon: "chart", title: "Data & Analytics", text: "Collect, clean and explore the data ML runs on.", services: ["Amazon S3", "AWS Glue", "Amazon Athena"] },
-    { icon: "brain", title: "Machine Learning", text: "Train, tune and evaluate models.", services: ["Amazon SageMaker", "SageMaker JumpStart", "SageMaker Canvas"] },
+    { icon: "brain", title: "Machine Learning", text: "Train, tune and evaluate models.", services: ["Amazon SageMaker AI", "SageMaker JumpStart", "SageMaker Canvas"] },
     { icon: "spark", title: "AI & GenAI", text: "Use ready-made AI models and let them answer from your own data (RAG).", services: ["Amazon Bedrock", "Bedrock Knowledge Bases", "Amazon Q"] },
     { icon: "bot", title: "Agents & Automation", text: "Agents that call tools and run workflows.", services: ["Amazon Bedrock Agents", "AWS Step Functions", "AWS Lambda"] },
   ],
@@ -103,4 +106,28 @@ export const focus: { pipeline: FocusArea[]; guard: FocusArea; loop: FocusArea }
   guard: { icon: "shield", title: "Responsible AI", text: "AI that is useful, safe and fair, at every step", services: ["Amazon Bedrock Guardrails", "SageMaker Clarify"] },
   /** The loop under the pipeline. */
   loop: { icon: "cloud", title: "Cloud & MLOps", text: "Deploy, monitor and retrain models, with costs under control", services: ["SageMaker Pipelines", "SageMaker Model Monitor", "Amazon CloudWatch"] },
+};
+
+/**
+ * One plain line per service for the home page map (at most 8 words, from AWS's own description of it). A service
+ * without a line here just shows its name, so a new service in `focus` needs no entry.
+ */
+export const serviceNotes: Record<string, string> = {
+  "Amazon S3": "Object storage for any amount of data",
+  "AWS Glue": "Serverless data integration",
+  "Amazon Athena": "SQL queries on data in Amazon S3",
+  "Amazon SageMaker AI": "Build, train and deploy ML models",
+  "SageMaker JumpStart": "Hub of pretrained models and ML solutions",
+  "SageMaker Canvas": "Build ML models without writing code",
+  "Amazon Bedrock": "Foundation models through a single API",
+  "Bedrock Knowledge Bases": "Managed RAG over your own data",
+  "Amazon Q": "Generative AI assistant for work",
+  "Amazon Bedrock Agents": "Agents that run multistep tasks",
+  "AWS Step Functions": "Visual workflows that coordinate AWS services",
+  "AWS Lambda": "Run code without managing servers",
+  "Amazon Bedrock Guardrails": "Safeguards for generative AI applications",
+  "SageMaker Clarify": "Detect bias and explain model predictions",
+  "SageMaker Pipelines": "Automate ML workflows end to end",
+  "SageMaker Model Monitor": "Monitor model quality in production",
+  "Amazon CloudWatch": "Monitor AWS resources and applications",
 };

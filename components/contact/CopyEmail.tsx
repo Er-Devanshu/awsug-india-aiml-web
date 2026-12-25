@@ -10,12 +10,12 @@ export function CopyEmail({ email }: { email: string }) {
       setDone(true);
       setTimeout(() => setDone(false), 2000);
     } catch {
-      /* clipboard blocked: the address is still visible and selectable */
+      /* clipboard blocked: the Email button above still opens a message */
     }
   }
   return (
     <button type="button" className="cx-copy" onClick={copy}>
-      <span aria-live="polite">{done ? "Copied" : "Copy email"}</span>
+      <span aria-live="polite">{done ? "Copied" : "Copy email address"}</span>
     </button>
   );
 }

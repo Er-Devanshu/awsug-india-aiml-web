@@ -39,7 +39,7 @@
 | **Intro** | Title, one paragraph and [`SocialButtons`](../../components/SocialButtons.tsx) with `email`. Each button fills with its network's own colour on hover |
 | **Skyline** | `contact-skyline.webp` by day, `contact-skyline-night.webp` in the dark theme. It fades into the page, with a soft light moving over the water |
 | **Chat card** | Three things people write to us about, arriving one by one, then "Message us on Meetup, Instagram or LinkedIn." A picture of a chat, not a real one. The lines are in `ASKS` in [`page.tsx`](page.tsx) |
-| **FAQ** | Seven questions from [`topics.ts`](../../components/contact/topics.ts). The first one is open |
+| **FAQ** | 15 questions in three groups from [`topics.ts`](../../components/contact/topics.ts). On wide screens a sticky side holds the title, one line, jump chips ([`FaqJump`](../../components/contact/FaqJump.tsx)) and a "Didn’t find it?" Meetup link; the questions are raised cards. An open card gets an accent bar, and its plus turns into a minus (nothing rotates). Opening slides smoothly where the browser supports it and holds still under reduced motion. Below 1024px it is one column, the chips wrap and the Meetup link moves under the questions. The first question is open |
 
 Below 1024px the image and chat card sit under the text. The footer leaves out its social icons on this page. Styles are in [`contact.css`](../styles/contact.css).
 

@@ -1,4 +1,4 @@
-<!-- doc {"title":"Components","tagline":"The building blocks of every page, and which ones run in the browser","section":"Components","badges":[["files","29"],["react","19.3.1"],["updated","13 Dec 2026"]],"links":[["Pages","../app/README.md"],["Styles","../app/styles/README.md"],["Site data","../lib/README.md"],["Scripts","../scripts/README.md"]]} -->
+<!-- doc {"title":"Components","tagline":"The building blocks of every page, and which ones run in the browser","section":"Components","badges":[["files","27"],["react","19.3.1"],["updated","13 Dec 2026"]],"links":[["Pages","../app/README.md"],["Styles","../app/styles/README.md"],["Site data","../lib/README.md"],["Scripts","../scripts/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -6,7 +6,7 @@
 
 <img src="../assets/brand/readme/banners/components--readme.svg" alt="Components. The building blocks of every page, and which ones run in the browser" width="100%">
 
-![files: 29](https://img.shields.io/badge/files-29-9050E8?style=for-the-badge)
+![files: 27](https://img.shields.io/badge/files-27-9050E8?style=for-the-badge)
 ![react: 19.3.1](https://img.shields.io/badge/react-19.3.1-B05EF8?style=for-the-badge)
 ![updated: 13 Dec 2026](https://img.shields.io/badge/updated-13%20Dec%202026-0F1D36?style=for-the-badge)
 
@@ -62,10 +62,16 @@ In the tables below:
 |---|---|---|
 | [`Hero.tsx`](Hero.tsx) | server | Headline and two buttons on the left, photo with a painted edge on the right, and a paper note with the looping logo. Renders `StatsBar` underneath |
 | [`StatsBar.tsx`](StatsBar.tsx) | server | KPI strip with four tiles: Builders, Community rating, Sessions and Seats claimed. Details below |
-| [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes), and `SectionHead`, the shared section heading |
-| [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": the six focus areas as an AI system on a circuit board. Hover, focus or tap lights a chip's traces |
-| [`BoardTraces.tsx`](BoardTraces.tsx) | client | The moving circuit pattern behind that board, with nodes that blink like status lights. Runs only while on screen |
-| [`Voices.tsx`](Voices.tsx) | client | The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen or with the pause button before the dots. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
+| [`HomeSections.tsx`](HomeSections.tsx) | server | `UpcomingEvents` (the next event large, then up to two more), `Testimonials` (sample quotes, hidden while `site.showTestimonials` is false), and `SectionHead`, the shared section heading |
+| [`FocusAreas.tsx`](FocusAreas.tsx) | server | "What we build with": heading, intro and the services map below |
+| [`services-map/ServicesMap.tsx`](services-map/ServicesMap.tsx) | client | The clickable map of AWS services, in one card with its details. The four build steps (the focus areas in `lib/site.ts`) numbered 1–4 on a line with arrowheads; Responsible AI as a band over every step and Cloud & MLOps as a band under every step. The chosen area grows, its services branch out from it, its paths light up and the other steps step back; a light runs once along the path to the next area. The panel shows a one-line description, the services with a short note each and a "Leads to" button, at a fixed height. Click, tap, hover, Tab, or arrow keys / Home / End choose an area; a polite live region reads out the new one. A one-time guided run steps through the areas when the map first comes into view: it has a Pause button, waits off screen, stops at the first click, tap or key press, and never runs with reduced motion. Phones (under 40rem) get a vertical list of the steps between the two bands, with the details under it. Still with reduced motion; every entry listed without JavaScript |
+| [`services-map/nodes.ts`](services-map/nodes.ts) | shared | Where each area sits on the map (a 400 × 276 grid), the paths between them, where the chosen area's services branch out, and a glyph per AWS service |
+| [`services-map/HexBadge.tsx`](services-map/HexBadge.tsx), [`services-map/ServiceGlyphs.tsx`](services-map/ServiceGlyphs.tsx) | shared | The hexagon emblems and the small service glyphs (original drawings, not AWS logos). Decorative |
+| [`likes/MemberLikes.tsx`](likes/MemberLikes.tsx) | server | "What our events feel like" on Home: heading, one line, and the story. Chapters and the nine moments come from [`lib/story.ts`](../lib/story.ts), all nine with equal weight and no counts |
+| [`likes/StoryLoader.tsx`](likes/StoryLoader.tsx) | client | Loads the story only when it is near the screen; until then a same-sized frame with the chapter and quality names holds its place. Passes on the AWS logo path when its file exists |
+| [`likes/EventStory.tsx`](likes/EventStory.tsx) | client | The story as an endless loop, no play or pause: guests arrive, check in, listen, ask, mingle, eat, pose for the photo and leave with a thank-you gift, then the next evening begins. Visitors can jump to a chapter or do the one thing each chapter offers (open the door, scan a badge, change the slide, raise a hand, say hello, pour a chai, take the photo, hand over a gift); the loop carries on. Each walker's steps match the distance covered. Holds still off screen, in hidden tabs and after Escape; a still picture with reduced motion; one chapter per screen with swipe on phones |
+| [`likes/StoryArt.tsx`](likes/StoryArt.tsx) | shared | The drawing: the room, its effects, and ten people (Indian skin tones light to deep; shirts, kurtas, kurtis, a turban, a hijab, a wheelchair user) with where each stands or sits in every chapter. The stage screen is an opening slide with our logo and the AWS logo, which move to the top corners during the talk. No real people |
+| [`Voices.tsx`](Voices.tsx) | client | Not shown while `site.showTestimonials` is false. The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen or with the pause button before the dots. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
 
 <details>
 <summary><b>KPI strip: where each number comes from</b></summary>
@@ -74,10 +80,10 @@ In the tables below:
 |---|---|---|
 | **Builders** | Members, from the Meetup group page | Dotted world map with arcs from India. Decorative |
 | **Community rating** | Average rating, from the Meetup group page | Five stars filled to the rating |
-| **Sessions** | Held plus coming up, from the same data as `/events` | One bar split into held and coming up |
+| **Sessions** | Held plus coming up, from the same data as `/events` | A ring split into held and coming up, with both counts next to it |
 | **Seats claimed** | RSVPs of held events. RSVPs of upcoming events are added only when every event page could be read | One bar per session, oldest first |
 
-The numbers refresh once a day and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
+The numbers refresh every hour (events every 10 minutes) and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
 
 </details>
 
@@ -85,13 +91,7 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 
 ## 📅 Events page
 
-| File | Type | What it does |
-|---|---|---|
-| [`NextUpCard.tsx`](NextUpCard.tsx) | server | Poster-style paper card for the next event, or the latest held one. Shows the speaker when the description has a "Speaker:" line |
-| [`Countdown.tsx`](Countdown.tsx) | client | Days, hours, minutes and seconds to the event, then "Happening now" |
-| [`EventsBrowser.tsx`](EventsBrowser.tsx) | client | Upcoming, Past and All tabs, search, Format filter and the card grid |
-| [`AddToCalendar.tsx`](AddToCalendar.tsx) | client | Button on upcoming events. Downloads the event as an .ics file, made in the browser by [`lib/calendar.ts`](../lib/calendar.ts) |
-| [`EventCover.tsx`](EventCover.tsx) | shared | The 16:9 banner, or a branded cover with the logo mark and date |
+The `/events` page is built from [`events-v2/`](events-v2/README.md): the redesigned page (hero with a changing stack of past banners, the next session as a ticket with a live countdown, game-style tabs and filters, "What to expect"), scoped to its own root class so no other page changes.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -101,7 +101,8 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 |---|---|---|
 | [`AboutSkyline.tsx`](AboutSkyline.tsx) | server | The landmark line art in the About header |
 | [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 12 glowing city dots |
-| [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text and "Copy email" button |
+| [`about/GoalArt.tsx`](about/GoalArt.tsx) | server | The five small line illustrations beside the About goals (decorative, theme colours from `.avg-art`) |
+| [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text, its jump chips and the "Copy email" button |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -112,7 +113,7 @@ The numbers refresh once a day and fall back to the hand-kept values in [`lib/`]
 | [`Reveal.tsx`](Reveal.tsx) | client | Fades and lifts its children in once. `pauseOffscreen` also marks them while out of view, so loops can pause |
 | [`CountUp.tsx`](CountUp.tsx) | client | Counts up once, then shows the formatted text. The server and reduced motion show the text straight away |
 | [`DaysUntil.tsx`](DaysUntil.tsx) | client | "today", "tomorrow" or "in N days", worked out in the browser so it is never out of date |
-| [`UntilEnded.tsx`](UntilEnded.tsx) | client | Hides its children once the event has ended, checked every minute, so a "Next up" card never shows a session that is over |
+| [`UntilEnded.tsx`](UntilEnded.tsx) | client | Hides its children once the event has ended, checked every minute, so the Home "Next up" card never shows a session that is over |
 | [`AnimatedLogo.tsx`](AnimatedLogo.tsx) | shared | The logo's hexagon mark as SVG. It always draws in once. Add `logo-loop`, `logo-bold` or `logo-on-dark` to change it |
 | [`Icon.tsx`](Icon.tsx) | shared | Line icons, 24×24. `anim` adds a small loop to some of them |
 | [`BrandIcon.tsx`](BrandIcon.tsx) | shared | Meetup, Instagram and LinkedIn logos from [Simple Icons](https://simpleicons.org) (CC0) |
@@ -166,7 +167,7 @@ Everything above is in use. Every component works in both themes.
 
 ## 🔜 What's next
 
-- Real member quotes to replace the sample testimonials, with permission.
+- Real member quotes, with permission, before `site.showTestimonials` is turned back on.
 - The "Log in" button, once login exists.
 
 <!-- footer: written by scripts/docs.mjs -->
