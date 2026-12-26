@@ -79,14 +79,13 @@ export function splitEvents(feed: EventItem[], past: EventItem[], now = Date.now
 export function eventStats(feed: EventItem[], past: EventItem[], now = Date.now(), going?: (number | undefined)[]) {
   const split = splitEvents(feed, past, now);
   const held = split.past.filter((e) => !e.cancelled);
-  const series = held.slice().reverse().map((e) => ({ n: e.attendees ?? 0, upcoming: false })); // oldest first
+  const heldSeats = held.reduce((a, e) => a + (e.attendees ?? 0), 0);
   const withUpcoming = !!going && going.length === split.upcoming.length && going.every((n) => typeof n === "number");
-  if (withUpcoming) for (const n of going as number[]) series.push({ n, upcoming: true });
+  const upcomingSeats = withUpcoming ? (going as number[]).reduce((a, n) => a + n, 0) : 0;
   return {
     upcoming: split.upcoming.length,
     hosted: held.length,
     total: split.upcoming.length + held.length,
-    rsvps: series.reduce((a, s) => a + s.n, 0),
-    series,
+    rsvps: heldSeats + upcomingSeats,
   };
 }

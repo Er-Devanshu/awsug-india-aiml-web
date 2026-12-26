@@ -58,7 +58,6 @@ test("eventStats: hosted excludes cancelled, ended feed events count as hosted, 
   assert.equal(s.hosted, 3); // a, c, and d (ended)
   assert.equal(s.total, 4);
   assert.equal(s.rsvps, 100);
-  assert.deepEqual(s.series.map((x) => x.n), [40, 60, 0]);
   // upcoming RSVPs count only when every upcoming page was read
   assert.equal(eventStats(feed, past, Date.parse("2026-12-10T00:00:00Z"), [12]).rsvps, 112);
   assert.equal(eventStats(feed, past, Date.parse("2026-12-10T00:00:00Z"), [undefined]).rsvps, 100);

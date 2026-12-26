@@ -2,8 +2,8 @@
 export const site = {
   name: "AWS User Group India AI/ML",
   meetupUrl: "https://www.meetup.com/awsaimlindia/",
-  /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL once the
-     Cloudflare domain exists (e.g. in Cloudflare's build settings); until then it's the local dev address. */
+  /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL in Vercel's
+     environment variables (e.g. https://awsug-india-aiml-web.vercel.app); until then it's the local dev address. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   /* The community's public contact email (given by Devanshu on 25 Dec 2026). Empty turns the Email button back to "soon". */
   contactEmail: "awsusergroupindiaaiml@gmail.com",

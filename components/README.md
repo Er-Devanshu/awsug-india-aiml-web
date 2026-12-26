@@ -81,7 +81,7 @@ In the tables below:
 | **Builders** | Members, from the Meetup group page | Dotted world map with arcs from India. Decorative |
 | **Community rating** | Average rating, from the Meetup group page | Five stars filled to the rating |
 | **Sessions** | Held plus coming up, from the same data as `/events` | A ring split into held and coming up, with both counts next to it |
-| **Seats claimed** | RSVPs of held events. RSVPs of upcoming events are added only when every event page could be read | One bar per session, oldest first |
+| **Seats claimed** | RSVPs of held events. RSVPs of upcoming events are added only when every event page could be read | Six fixed bars, a decoration only (not tied to sessions) |
 
 The numbers refresh every hour (events every 5 minutes) and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
 

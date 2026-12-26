@@ -6,10 +6,8 @@ node_modules/
 out/
 *.tsbuildinfo
 
-# Cloudflare (OpenNext and Wrangler)
-.open-next/
-.wrangler/
-.dev.vars
+# Vercel (local project link from the Vercel CLI)
+.vercel
 
 # Environment files: never commit secrets
 .env

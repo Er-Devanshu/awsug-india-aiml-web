@@ -77,12 +77,12 @@ function SessionsRing({ held, upcoming }: { held: number; upcoming: number }) {
   );
 }
 
-/* Seats claimed: one bar per session in date order; upcoming ones lighter. Decorative, summarised in aria-label. */
-function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
-  const peak = Math.max(1, ...series.map((s) => s.n));
+/* Seats claimed: six fixed bars, a decoration only (not one per session, and no data); the figure beside it is the live count. */
+const BAR_HEIGHTS = [46, 72, 58, 100, 68, 84];
+function Bars() {
   return (
     <span className="kb-bars" aria-hidden="true">
-      {series.map((s, i) => <i key={i} className={s.upcoming ? "is-up" : undefined} style={css({ "--h": `${(s.n / peak) * 100}%`, "--d": i })} />)}
+      {BAR_HEIGHTS.map((h, i) => <i key={i} style={css({ "--h": `${h}%`, "--d": i })} />)}
     </span>
   );
 }
@@ -146,7 +146,7 @@ export async function StatsBar() {
           <dl className="kb-tile" style={css({ "--i": 3 })}>
               <Head icon="ticket" label="Seats claimed" />
               <Value f={rsvps} />
-            <dd className="kb-viz" aria-hidden="true"><Bars series={stats.series} /></dd>
+            <dd className="kb-viz" aria-hidden="true"><Bars /></dd>
             <Icon name="ticket" className="kb-mark" />
           </dl>
         </div>

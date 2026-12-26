@@ -63,7 +63,7 @@
 
 **In scope:** this repository, the public website and the way it is built.
 
-**Out of scope:** Meetup, Cloudflare and GitHub themselves (please report to them), social engineering, physical attacks, and denial-of-service testing.
+**Out of scope:** Meetup, Vercel and GitHub themselves (please report to them), social engineering, physical attacks, and denial-of-service testing.
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

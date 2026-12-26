@@ -79,9 +79,9 @@ flowchart LR
 
 | | |
 |---|---|
-| **Now** | The site runs locally as a production build. It is **not online yet** |
-| **Next** | Put it on Cloudflare, with automatic checks on every change |
-| **Waiting on** | A Cloudflare account and the group's contact email |
+| **Now** | The site is live on Vercel at [awsug-india-aiml-web.vercel.app](https://awsug-india-aiml-web.vercel.app/) |
+| **Next** | Set its public address on Vercel, add automatic checks on every change, then member logins (Supabase) |
+| **Waiting on** | `NEXT_PUBLIC_SITE_URL` set in Vercel, and a Supabase account owned by the community email |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -133,7 +133,8 @@ flowchart LR
 
 ### To launch
 
-- [ ] Put the site on Cloudflare Workers and set its public address
+- [x] Put the site on Vercel (live at awsug-india-aiml-web.vercel.app)
+- [ ] Set its public address (`NEXT_PUBLIC_SITE_URL` in Vercel's environment variables)
 - [ ] Run the type check, tests and build automatically on every change
 - [x] Add the group's contact email (awsusergroupindiaaiml@gmail.com, set in `lib/site.ts`)
 - [x] Add a preview image for links shared on LinkedIn, WhatsApp and Instagram
@@ -181,7 +182,7 @@ flowchart LR
 | **Static pages refreshed in the background** | Fast, nothing to break at night, and Meetup gets a few hundred small requests a day at most |
 | **No database for now** | Meetup already holds the events. A database is planned when members can log in |
 | **RSVPs stay on Meetup** | One guest list, and no member data on our side |
-| **Cloudflare Workers for hosting** (planned) | Free tier with servers across India |
+| **Vercel for hosting** | Free Hobby plan, deploys from the GitHub repository, refreshes pages in the background |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -194,7 +195,7 @@ flowchart LR
 | **Styling** | Tailwind CSS 4 and plain CSS, one file per area | ✅ |
 | **Tests** | Node's built-in test runner | ✅ |
 | **Data** | Meetup's public calendar feed and pages | ✅ |
-| **Hosting** | Cloudflare Workers with OpenNext | 🔜 |
+| **Hosting** | Vercel (Hobby plan) | ✅ |
 | **Checks on every change** | GitHub Actions | 🔜 |
 | **Browser tests** | Playwright with axe | 🔜 |
 | **Database and login** | Supabase (PostgreSQL) | 🔜 |
