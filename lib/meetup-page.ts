@@ -4,7 +4,7 @@
  *  - the Past events page (…/events/?type=past): every past event, with its RSVP ("going") count, format,
  *    venue and status (Meetup lists only the 10 newest there, so lib/past-events.ts keeps the full archive). Meetup's iCal feed lists upcoming events only, so this replaces typing past events by hand.
  * Both are read from the JSON Meetup embeds in the page (__NEXT_DATA__ / the stats object). The Past page is re-read
- * every 10 minutes and the group page every hour, with a short timeout and a plain User-Agent. If a page can't be read or its shape changes,
+ * every 5 minutes and the group page every hour, with a short timeout and a plain User-Agent. If a page can't be read or its shape changes,
  * the site falls back to the hand-entered values (lib/site.ts community, lib/past-events.ts) and never breaks.
  */
 import { site } from "./site.ts";

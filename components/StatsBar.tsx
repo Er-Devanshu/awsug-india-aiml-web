@@ -90,7 +90,7 @@ function Bars({ series }: { series: { n: number; upcoming: boolean }[] }) {
 /**
  * KPI strip under the hero: four equal dark tiles, each with the figure on the left and a chart on the right
  * (below it on phones). Builders and rating come from the Meetup group page; sessions and RSVPs from the same Meetup
- * data as /events (feed + Past events page, refreshed every 10 minutes), with upcoming RSVPs read from each event page.
+ * data as /events (feed + Past events page, refreshed every 5 minutes), with upcoming RSVPs read from each event page.
  * Everything falls back to the hand-entered values in lib/site.ts and lib/past-events.ts if Meetup can't be read.
  * Charts animate once on first view, then a soft shimmer idles over them; reduced motion shows the final state.
  */

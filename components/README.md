@@ -83,7 +83,7 @@ In the tables below:
 | **Sessions** | Held plus coming up, from the same data as `/events` | A ring split into held and coming up, with both counts next to it |
 | **Seats claimed** | RSVPs of held events. RSVPs of upcoming events are added only when every event page could be read | One bar per session, oldest first |
 
-The numbers refresh every hour (events every 10 minutes) and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
+The numbers refresh every hour (events every 5 minutes) and fall back to the hand-kept values in [`lib/`](../lib/README.md). Wide tiles show `3,100+`, narrow ones `3.1K+`. Loops pause while the strip is off screen.
 
 </details>
 
@@ -101,7 +101,8 @@ The `/events` page is built from [`events-v2/`](events-v2/README.md): the redesi
 |---|---|---|
 | [`AboutSkyline.tsx`](AboutSkyline.tsx) | server | The landmark line art in the About header |
 | [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 12 glowing city dots |
-| [`about/GoalArt.tsx`](about/GoalArt.tsx) | server | The five small line illustrations beside the About goals (decorative, theme colours from `.avg-art`) |
+| [`about/GoalArt.tsx`](about/GoalArt.tsx) | server | The five small line illustrations beside the About goals, each looping its own small story (decorative, theme colours and `avg-*` keyframes in `about.css`, static under reduced motion) |
+| [`about/GoalMotion.tsx`](about/GoalMotion.tsx) | client | Pauses the goal drawings' loops while the list is off screen or the tab is hidden |
 | [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text, its jump chips and the "Copy email" button |
 
 <p align="right"><a href="#top">↑ back to top</a></p>

@@ -9,6 +9,7 @@ import { IndiaMap } from "@/components/IndiaMap";
 import { pageMeta } from "@/lib/seo";
 import { NewTab } from "@/components/NewTab";
 import { GoalArt, type GoalArtName } from "@/components/about/GoalArt";
+import { GoalMotion } from "@/components/about/GoalMotion";
 
 export const metadata = pageMeta("/about", "About AWS User Group India AI/ML: mission, goals and team",
   "Meet the people behind AWS User Group India AI/ML, an official AWS User Group for AI, ML, GenAI and data on AWS, led by the community. See our mission, goals and how we differ.");
@@ -119,11 +120,12 @@ export default function AboutPage() {
               </div>
               {/* The five goals as one path: art, a numbered stop on the line, then the goal */}
               <Reveal className="av-goal-reveal">
+              <GoalMotion>
               <ol className="av-goal-list">
                 {GOALS.map((g, i) => (
                   <li key={g.title} style={{ "--i": i } as React.CSSProperties}>
                     <div className="av-goal-art"><GoalArt name={g.art} /></div>
-                    <div className="av-goal-stop" aria-hidden="true"><span className="av-goal-node">{String(i + 1).padStart(2, "0")}</span></div>
+                    <div className="av-goal-stop" aria-hidden="true"><span className="av-goal-node">{String(i + 1).padStart(2, "0")}</span>{i < GOALS.length - 1 && <span className="av-goal-run"><i /></span>}</div>
                     <div className="av-goal-copy">
                       <h3>{g.title}</h3>
                       <p>{g.text}</p>
@@ -131,6 +133,7 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ol>
+              </GoalMotion>
               </Reveal>
             </div>
           </Reveal>

@@ -20,7 +20,7 @@ export type Pose = "down" | "wave" | "point" | "pointR" | "shakeR" | "shakeL" | 
  * `wear` is the colour of a turban, hijab or saree drape; `h` is height (1 = average) and `wide` a broader build.
  */
 type Look = {
-  skin: Tone; shirt: string; hair: Hair; outfit: Outfit; wear?: string; grey?: boolean; beard?: boolean; glasses?: boolean;
+  skin: Tone; shirt: string; hair: Hair; outfit: Outfit; wear?: string; grey?: boolean; beard?: boolean | "stubble"; glasses?: boolean;
   h?: number; wide?: boolean; wheel?: boolean; staff?: boolean;
 };
 
@@ -39,17 +39,18 @@ function Head({ y, r, look }: { y: number; r: number; look: Look }) {
       {hair === "hijab" && <path d={`M${-r + 1} ${y - 2}q${r - 1}-${r * 0.75} ${2 * r - 2} 0`} stroke={v(wear ?? "charcoal")} strokeWidth={5} fill="none" />}
       {hair === "turban" && (
         <g>
-          <path d={`M${-r - 1} ${y - 1}q-3-${r + 9} ${r + 1}-${r + 12}q${r + 4} 3 ${r + 1} ${r + 12}q-${r + 1}-7-${2 * r + 2} 0z`} fill={v(wear ?? "a3")} className={LN} />
-          <path d={`M${-r + 3} ${y - 8}q${r - 3}-9 ${2 * r - 6}-4M${-r + 6} ${y - 15}q${r - 4}-7 ${2 * r - 12}-1`} className={LN} fill="none" />
+          <path d={`M${-r - 2} ${y}C${-r - 4} ${y - r - 6} ${-r * 0.5} ${y - r - 15} 0 ${y - r - 16}C${r * 0.5} ${y - r - 15} ${r + 4} ${y - r - 6} ${r + 2} ${y}Q0 ${y - 7} ${-r - 2} ${y}z`} fill={v(wear ?? "a3")} className={LN} />
+          <path d={`M${-r + 2} ${y - 4}L0 ${y - r - 4}L${r - 2} ${y - 4}M${-r + 1} ${y - 12}L${-2} ${y - r - 12}M${r - 1} ${y - 12}L2 ${y - r - 12}`} className={LN} fill="none" />
         </g>
       )}
-      {beard && <path d={`M${-r + 2} ${y + 2}q0 ${r + 4} ${r - 2} ${r + 4}q${r - 2} 0 ${r - 2}-${r + 4}q-${r * 0.4} ${r * 0.45}-${r - 2} ${r * 0.45}q-${r * 0.6} 0-${r - 2}-${r * 0.45}z`} fill={hc} />}
+      {beard === "stubble" && <path d={`M${-r + 3} ${y + 3}q1 ${r * 0.75} ${r - 3} ${r * 0.8}q${r - 4}-0.05 ${r - 3}-${r * 0.8}q-${r * 0.5} ${r * 0.4}-${r - 3} ${r * 0.4}q-${r * 0.5} 0-${r - 3}-${r * 0.4}z`} fill={hc} opacity=".6" />}
+      {beard === true && <path d={`M${-r + 2} ${y + 2}q0 ${r + 4} ${r - 2} ${r + 4}q${r - 2} 0 ${r - 2}-${r + 4}q-${r * 0.4} ${r * 0.45}-${r - 2} ${r * 0.45}q-${r * 0.6} 0-${r - 2}-${r * 0.45}z`} fill={hc} />}
       <g className="eyes">
         <circle cx={-r * 0.35} cy={y + 1} r={1.6} fill={v("ink")} />
         <circle cx={r * 0.35} cy={y + 1} r={1.6} fill={v("ink")} />
       </g>
       {glasses && <path d={`M${-r * 0.35 - 4.5} ${y + 1}a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M${r * 0.35 - 4.5} ${y + 1}a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M${-r * 0.35 + 4.5} ${y}h${r * 0.7 - 9}`} stroke={v("ink")} strokeWidth={1.6} fill="none" />}
-      <path d={`M${-r * 0.3} ${y + r * 0.42}q${r * 0.3} ${r * 0.28} ${r * 0.6} 0`} stroke={beard ? v("paper") : undefined} className={beard ? undefined : LN} strokeWidth={beard ? 1.6 : undefined} fill="none" />
+      <path d={`M${-r * 0.3} ${y + r * 0.42}q${r * 0.3} ${r * 0.28} ${r * 0.6} 0`} stroke={beard === true ? v("paper") : undefined} className={beard === true ? undefined : LN} strokeWidth={beard === true ? 1.6 : undefined} fill="none" />
     </g>
   );
 }
@@ -149,8 +150,8 @@ function Seated({ look, pose }: { look: Look; pose: Pose }) {
       {outfit === "saree" && <path d="M-26 -70L26 -10V8L-30 -56z" fill={v(wear ?? "a2")} className={LN} />}
       <rect x={-7} y={-84} width={14} height={12} fill={v(skin)} />
       {hair === "long" && <rect x={-21} y={-116} width={42} height={50} rx={15} fill={hc} />}
-      {hair === "hijab" ? <path d="M-30 -56q-6-62 30-62q36 0 30 62z" fill={v(wear ?? "charcoal")} className={LN} />
-        : hair === "turban" ? <g><circle cy={-97} r={23} fill={v(wear ?? "a3")} className={LN} /><path d="M-18 -104q18-10 36 0M-14 -114q14-8 28 0" className={LN} fill="none" /></g>
+      {hair === "hijab" ? <g><path d="M-30 -56q-6-62 30-62q36 0 30 62z" fill={v(wear ?? "charcoal")} className={LN} /><path d="M-20 -72q20 10 40 0M-16 -96q16 8 32 0" className="sc-faint-ln" /></g>
+        : hair === "turban" ? <g><ellipse cy={-100} rx={22} ry={25} fill={v(wear ?? "a3")} className={LN} /><path d="M-19 -92L14 -118M-20 -104L6 -123M-12 -80L20 -106" className={LN} fill="none" /></g>
         : <circle cy={-95} r={21} fill={hc} className={LN} />}
       {hair === "bob" && <rect x={-23} y={-104} width={46} height={30} rx={12} fill={hc} />}
       {hair === "bun" && <circle cy={-118} r={9} fill={hc} className={LN} />}
@@ -215,44 +216,44 @@ const st = (x: number, y: number, p: Pose = "down", s?: number): Spot => ({ x, y
 const sit = (x: number, y: number, p: Pose = "down", s?: number): Spot => ({ x, y, m: "sit", p, s });
 const STAGE = 0.78;
 
-/** Draw order matters (SVG has no z-index): earlier members are behind later ones. The check-in desk sits after the host. */
+/** Draw order matters (SVG has no z-index): earlier members are behind later ones. The check-in desk sits after the host, who stands behind it. */
 export const CAST: readonly Member[] = [
-  { id: "g1", look: { skin: "s3", shirt: "paper", hair: "turban", wear: "maroon", beard: true, outfit: "shirt", h: 1.05 },
+  { id: "host", look: { skin: "s4", shirt: "a1", hair: "bun", outfit: "kurti", staff: true, wide: true },
+    at: { arrive: st(250, 470, "wave"), checkin: st(356, 462), session: st(250, 500), questions: st(250, 500),
+      networking: st(450, 556, "wave"), food: st(560, 596, "hold"), photo: st(500, 520), goodbye: st(356, 462, "wave") },
+    pre: { checkin: st(356, 462, "give"), goodbye: st(356, 462, "give") } },
+  { id: "g1", look: { skin: "s3", shirt: "paper", hair: "turban", wear: "maroon", beard: true, grey: true, outfit: "shirt", h: 1.05 },
     at: { arrive: st(990, 600), checkin: st(960, 604), session: sit(525, 540), questions: sit(525, 540),
-      networking: st(520, 600, "shakeR"), food: st(600, 600), photo: st(565, 520), goodbye: OFF },
+      networking: st(520, 600, "shakeR"), food: st(610, 604, "hold"), photo: st(565, 520), goodbye: OFF },
     pre: { arrive: OFF, networking: st(500, 600), goodbye: st(470, 560) } },
   { id: "g3", look: { skin: "s1", shirt: "charcoal", hair: "short", glasses: true, outfit: "tee", h: 0.96 },
     at: { arrive: st(1070, 600), checkin: st(1040, 604), session: sit(720, 540, "phone"), questions: sit(720, 540),
-      networking: st(612, 600, "shakeL"), food: st(670, 600), photo: st(630, 520), goodbye: OFF },
+      networking: st(612, 600, "shakeL"), food: st(664, 598), photo: st(630, 520), goodbye: OFF },
     pre: { arrive: OFF, networking: st(632, 600), goodbye: st(560, 548) } },
-  { id: "host", look: { skin: "s4", shirt: "a1", hair: "bun", outfit: "kurti", staff: true },
-    at: { arrive: st(250, 470, "wave"), checkin: st(356, 470), session: st(250, 500), questions: st(250, 500),
-      networking: st(450, 556, "wave"), food: st(520, 592), photo: st(500, 520), goodbye: st(356, 470, "wave") },
-    pre: { checkin: st(356, 470, "give"), goodbye: st(356, 470, "give") } },
-  { id: "speaker", look: { skin: "s2", shirt: "charcoal", hair: "short", beard: true, glasses: true, outfit: "shirt" },
+  { id: "speaker", look: { skin: "s2", shirt: "paper", hair: "short", beard: "stubble", glasses: true, outfit: "shirt" },
     at: { arrive: st(612, 438, "down", STAGE), checkin: st(612, 438, "down", STAGE), session: st(612, 438, "pointR", STAGE), questions: st(612, 438, "down", STAGE),
-      networking: st(820, 556), food: st(440, 600), photo: st(695, 520), goodbye: st(612, 438, "down", STAGE) } },
-  { id: "g7", look: { skin: "s4", shirt: "mustard", hair: "hijab", wear: "maroon", outfit: "kurti" },
+      networking: st(820, 556), food: st(780, 612, "hold"), photo: st(695, 520), goodbye: st(612, 438, "down", STAGE) } },
+  { id: "g7", look: { skin: "s4", shirt: "green", hair: "hijab", wear: "maroon", outfit: "kurti" },
     at: { arrive: OFF, checkin: OFF, session: sit(474, 602), questions: sit(474, 602),
       networking: st(1000, 566), food: st(1095, 520, "reach"), photo: st(760, 520), goodbye: OFF },
     pre: { goodbye: st(640, 560) } },
   { id: "g5", look: { skin: "s3", shirt: "leaf", hair: "short", grey: true, glasses: true, outfit: "shirt", wheel: true },
     at: { arrive: OFF, checkin: st(150, 548), session: sit(578, 602), questions: sit(578, 602),
-      networking: st(1068, 622), food: st(760, 612), photo: st(560, 612), goodbye: OFF },
+      networking: st(1068, 622), food: st(840, 626), photo: st(560, 612), goodbye: OFF },
     pre: { goodbye: st(520, 612) } },
-  { id: "g6", look: { skin: "s5", shirt: "a2", hair: "curly", outfit: "kurta", h: 1.06, wide: true },
+  { id: "g6", look: { skin: "s5", shirt: "cream", hair: "short", beard: "stubble", outfit: "kurta", h: 1.06, wide: true },
     at: { arrive: OFF, checkin: OFF, session: sit(668, 602), questions: sit(668, 602, "raise"),
-      networking: st(756, 612, "hold"), food: st(830, 606), photo: st(650, 612, "wave"), goodbye: OFF },
+      networking: st(756, 612, "hold"), food: st(896, 618, "hold"), photo: st(650, 612, "wave"), goodbye: OFF },
     pre: { questions: sit(668, 602), goodbye: st(610, 616) } },
   { id: "g2", look: { skin: "s1", shirt: "maroon", hair: "long", outfit: "kurti" },
     at: { arrive: OFF, checkin: st(236, 530), session: sit(760, 602), questions: sit(760, 602, "raise"),
       networking: st(884, 620), food: st(885, 520, "pour"), photo: st(725, 612), goodbye: OFF },
     pre: { food: st(885, 520), questions: sit(760, 602), goodbye: st(700, 610) } },
-  { id: "g4", look: { skin: "s2", shirt: "a3", hair: "bob", outfit: "tee", h: 0.94 },
+  { id: "g4", look: { skin: "s5", shirt: "mustard", hair: "curly", outfit: "kurti", h: 0.94 },
     at: { arrive: st(300, 540), checkin: st(330, 560), session: sit(860, 602), questions: sit(860, 602),
-      networking: st(1140, 594), food: st(1000, 560, "hold"), photo: st(800, 612), goodbye: OFF },
+      networking: st(1140, 594), food: st(960, 548, "hold"), photo: st(800, 612), goodbye: OFF },
     pre: { arrive: OFF, goodbye: st(420, 552) } },
-  { id: "organiser", look: { skin: "s5", shirt: "a1", hair: "long", glasses: true, outfit: "kurti", staff: true, h: 0.97 },
+  { id: "organiser", look: { skin: "s2", shirt: "a1", hair: "bun", glasses: true, outfit: "saree", wear: "maroon", staff: true, h: 0.97 },
     at: { arrive: st(1190, 540), checkin: st(1190, 540, "point"), session: st(1190, 540), questions: st(1190, 540),
       networking: st(1236, 520), food: st(1190, 540), photo: st(870, 612), goodbye: st(230, 520, "wave") },
     pre: { goodbye: st(1190, 540) } },
@@ -262,9 +263,9 @@ export function spotOf(m: Member, ch: Step, acted: boolean): Spot {
   return (!acted && m.pre?.[ch]) || m.at[ch];
 }
 
-export type Walk = { delay: number; dur: number; steps: number; dir: 1 | -1; enter: boolean; exit: boolean };
+export type Walk = { id: number; delay: number; dur: number; steps: number; dir: 1 | -1; enter: boolean; exit: boolean; rise?: boolean; sitdown?: boolean };
 /** One person. `walk` is set while they travel: the move lasts `dur`, the legs take `steps` steps in that time. */
-export function Person({ m, spot, walk }: { m: Member; spot: Spot; walk?: Walk }) {
+export function Person({ m, spot, walk, layer }: { m: Member; spot: Spot; walk?: Walk; layer?: string }) {
   const k = (spot.s ?? depth(spot.y)) * (m.look.h ?? 1);
   const style = {
     transform: `translate(${spot.x}px, ${spot.y}px) scale(${k})`,
@@ -272,12 +273,12 @@ export function Person({ m, spot, walk }: { m: Member; spot: Spot; walk?: Walk }
       transitionDuration: `${walk.dur}ms, 350ms`,
       transitionDelay: `${walk.delay}ms, ${walk.exit ? walk.delay + walk.dur - 350 : walk.delay}ms`,
       "--wd": `${walk.delay}ms`, "--st": `${Math.round(walk.dur / walk.steps)}ms`, "--n": walk.steps, "--half": walk.steps / 2, "--dx": walk.dir,
-      "--sd": `${walk.delay + walk.dur}ms`,
+      "--sd": `${walk.delay + walk.dur}ms`, "--wdur": `${walk.dur}ms`,
     }),
   } as CSSProperties;
   const pose = spot.p ?? "down";
   return (
-    <g className={`who ${m.id}${walk ? " mv" : ""}`} data-m={spot.m} data-dir={walk ? (walk.dir < 0 ? "l" : "r") : undefined} style={style}>
+    <g className={`who ${m.id}${walk ? ` mv mv${walk.id % 2}${walk.rise ? " rise" : ""}${walk.sitdown ? " sitdown" : ""}` : ""}${layer ? ` ${layer}` : ""}`} data-m={spot.m} data-dir={walk ? (walk.dir < 0 ? "l" : "r") : undefined} style={style}>
       <g className="v-stand">{m.look.wheel ? <Wheel look={m.look} back={false} pose={pose} /> : <Stand look={m.look} pose={spot.m === "sit" ? "down" : pose} />}</g>
       <g className="v-sit">{m.look.wheel ? <Wheel look={m.look} back pose={pose} /> : <Seated look={m.look} pose={pose} />}</g>
     </g>
@@ -301,7 +302,7 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
     const t = (x % 640) / 640, y = 26 + 48 * t * (1 - t) * (x < 640 ? 1 : -1);
     return <path key={x} d={`M${x - 10} ${y}h20l-10 20z`} fill={v(["a1", "a2", "paper"][i % 3])} className={LN} />;
   });
-  const nodes = [[560, [168, 214, 260]], [650, [128, 176, 224, 272]], [740, [176, 232]]] as const;
+  const nodes = [[560, [176, 214, 252]], [650, [140, 180, 220, 260]], [740, [184, 236]]] as const;
   const pts = nodes.map(([x, ys]) => ys.map((y) => [x, y] as const));
   return (
     <g>
@@ -313,7 +314,7 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
       {/* window: afternoon sun in light, moon and stars in dark */}
       <g>
         <rect x="876" y="92" width="118" height="128" rx="6" fill={v("sky")} className={LN} />
-        <circle className="day" cx="952" cy="130" r="18" fill={v("sun")} />
+        <circle className="day" cx="950" cy="200" r="20" fill={v("sun")} />
         <g className="night">
           <path d="M958 116a18 18 0 1 0 14 28a14 14 0 1 1 -14 -28z" fill={v("paper")} />
           {[[896, 120], [918, 150], [906, 186], [976, 190], [940, 104]].map(([x, y], i) => <circle key={i} className="star" cx={x} cy={y} r="2" fill={v("paper")} style={{ "--i": i } as CSSProperties} />)}
@@ -345,6 +346,7 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
         <path d="M360 150L351 166" className={`${LN} sc-thick`} />
         <path className={`mh-early ${LN} sc-thick`} d="M360 150L334 135" />
         <path className={`mh-on ${LN} sc-thick`} d="M360 150V120" />
+        <path className={`mh-late ${LN} sc-thick`} d="M360 150H330" />
         <circle cx="360" cy="150" r="4" fill={v("a1")} />
         <path className="fx-tick" d="M318 104l-8-8M402 104l8-8M360 98v-10" stroke={v("a1")} strokeWidth="4" strokeLinecap="round" />
       </g>
@@ -392,7 +394,8 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
         {[[486, 276], [508, 258], [534, 268], [554, 252], [814, 276], [792, 258], [766, 268], [746, 252]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3" />)}
       </g>
       <Slide id="plan">
-        <rect x="560" y="92" width="180" height="16" rx="7" fill={v("a1")} />
+        <text className="sl-title" x="690" y="104" textAnchor="middle" fill={v("slink")} style={FONT}>Agenda</text>
+        <rect x="660" y="112" width="60" height="4" rx="2" fill={v("a1")} />
         {[156, 184, 212, 240].map((y, i) => (
           <g key={y}>
             <rect x="510" y={y} width="22" height="22" rx="5" fill="none" stroke={v("slink")} strokeWidth="3" />
@@ -402,12 +405,14 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
         ))}
       </Slide>
       <Slide id="net">
+        <text className="sl-title" x="690" y="104" textAnchor="middle" fill={v("slink")} style={FONT}>How it learns</text>
         {pts.slice(0, -1).flatMap((col, c) => col.flatMap(([x1, y1]) => pts[c + 1].map(([x2, y2]) => (
           <path key={`${x1}${y1}${x2}${y2}`} d={`M${x1} ${y1}L${x2} ${y2}`} stroke={v("sl2")} strokeOpacity=".45" strokeWidth="2" />
         ))))}
         {pts.flat().map(([x, y], i) => <circle key={i} className="node" cx={x} cy={y} r="11" fill={i >= 7 ? v("a1") : v("sl2")} stroke={v("slink")} strokeWidth="3" style={{ "--i": i } as CSSProperties} />)}
       </Slide>
       <Slide id="code">
+        <text className="sl-title" x="690" y="104" textAnchor="middle" fill={v("slink")} style={FONT}>Live demo</text>
         {[[0, 140], [24, 180], [24, 120], [48, 150], [24, 90], [0, 60]].map(([dx, w], i) => (
           <rect key={i} x={512 + dx} y={158 + i * 22} width={w} height="12" rx="6" fill={v(i % 3 === 0 ? "a1" : i % 3 === 1 ? "a2" : "paper")} opacity={i % 3 === 2 ? 0.75 : 1} />
         ))}
@@ -415,10 +420,12 @@ export function Room({ logo, aws }: { logo: string; aws: string | null }) {
         <path d="M730 240l18-30 16 18 20-40" stroke={v("a1")} strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </Slide>
       <Slide id="flow">
-        {[[520, 150], [620, 110], [620, 200], [720, 150]].map(([x, y], i) => <rect key={i} x={x} y={y} width="64" height="44" rx="10" fill={i === 3 ? v("a1") : v("sl2")} />)}
-        <path d="M584 172h20l12-40M584 172h20l12 50M684 132l20 30M684 222l20-40" stroke={v("slink")} strokeWidth="3" fill="none" strokeLinecap="round" />
+        <text className="sl-title" x="690" y="104" textAnchor="middle" fill={v("slink")} style={FONT}>Architecture</text>
+        {[[520, 170], [620, 130], [620, 220], [720, 170]].map(([x, y], i) => <rect key={i} x={x} y={y} width="64" height="44" rx="10" fill={i === 3 ? v("a1") : v("sl2")} />)}
+        <path d="M584 192h20l12-40M584 192h20l12 50M684 152l20 30M684 242l20-40" stroke={v("slink")} strokeWidth="3" fill="none" strokeLinecap="round" />
       </Slide>
       <Slide id="ask">
+        <text className="sl-title" x="690" y="104" textAnchor="middle" fill={v("slink")} style={FONT}>Your questions</text>
         <path d="M594 140h120a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14h-80l-24 20v-20h-16a14 14 0 0 1-14-14v-40a14 14 0 0 1 14-14z" fill={v("sl2")} />
         <path d="M640 200h120a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14h-16v18l-22-18h-82a14 14 0 0 1-14-14v-30a14 14 0 0 1 14-14z" fill={v("a1")} />
         {[634, 654, 674].map((x) => <circle key={x} cx={x} cy="174" r="5" fill={v("paper")} />)}

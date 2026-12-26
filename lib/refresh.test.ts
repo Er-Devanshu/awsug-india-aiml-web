@@ -13,8 +13,8 @@ function mockFetch(fn: () => Promise<Response>): { calls: () => number; restore:
   return { calls: () => n, restore: () => (globalThis.fetch = realFetch) };
 }
 
-test("events refresh every 10 minutes, details every hour", () => {
-  assert.equal(REFRESH.events, 600);
+test("events refresh every 5 minutes, details every hour", () => {
+  assert.equal(REFRESH.events, 300);
   assert.equal(REFRESH.details, 3600);
   assert.ok(REFRESH.backoff >= REFRESH.events);
 });

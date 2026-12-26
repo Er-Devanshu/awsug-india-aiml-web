@@ -9,18 +9,18 @@
   --sc-leaf: #8F8A4E; --sc-glow: rgba(255,196,120,.38); --sc-sky: #FFD7A6; --sc-sun: #FFB45E; --sc-coffee: #6B3E22;
   --sc-shade: rgba(60,38,20,.16);
   /* skin, light to deep */ --sc-s1: #F1C9A5; --sc-s2: #D9A57B; --sc-s3: #B57C55; --sc-s4: #8C5A3C; --sc-s5: #5E3A26;
-  --sc-grey: #B9B2AA; --sc-maroon: #8A2E3B; --sc-mustard: #D9A13B; --sc-glass: rgba(255,255,255,.7); --sc-chai: #B9773F; --sc-samosa: #E0A048;
+  --sc-grey: #B9B2AA; --sc-green: #5E7A3A; --sc-cream: #EFE3C8; --sc-maroon: #8A2E3B; --sc-mustard: #D9A13B; --sc-glass: rgba(255,255,255,.7); --sc-chai: #B9773F; --sc-samosa: #E0A048;
   --lk-text-2: #564C43; --lk-chip: #FFFCF7; --lk-on: #C2410C; --lk-on-text: #FFFFFF; --lk-ring: rgba(60,38,20,.16); --lk-flash: #FFF8EE;
   padding: 24px 0 96px; overflow-x: clip;
 }
 :where([data-theme="dark"]) .lk-sec {
   --sc-ink: #050916; --sc-wall: #1A2552; --sc-wall2: #212E63; --sc-floor: #1B2658; --sc-faint: rgba(201,166,255,.1);
-  --sc-wood: #4B3E86; --sc-wood2: #6553B0; --sc-outside: #2B2F6B; --sc-paper: #F6F4FF; --sc-screen: #F5F3FF; --sc-lg-a: #7638D6; --sc-lg-ink: #0F1D36; --sc-slink: #2E3870; --sc-sl2: #8E6AE0;
-  --sc-a1: #A45BF7; --sc-a2: #C9A6FF; --sc-a3: #7638D6; --sc-charcoal: #2E3870; --sc-pants: #2A3366;
+  --sc-wood: #4B3E86; --sc-wood2: #6553B0; --sc-outside: #3E4A94; --sc-paper: #F6F4FF; --sc-screen: #F5F3FF; --sc-lg-a: #7638D6; --sc-lg-ink: #0F1D36; --sc-slink: #2E3870; --sc-sl2: #8E6AE0;
+  --sc-a1: #A45BF7; --sc-a2: #C9A6FF; --sc-a3: #7638D6; --sc-charcoal: #46508C; --sc-pants: #2A3366;
   --sc-leaf: #6C63B8; --sc-glow: rgba(201,166,255,.24); --sc-sky: #0B1433; --sc-sun: #0B1433; --sc-coffee: #3B2A6E;
   --sc-shade: rgba(0,2,12,.4);
   /* skin keeps its warmth in the evening light, a little dimmer */ --sc-s1: #E2B898; --sc-s2: #C79470; --sc-s3: #A26E4C; --sc-s4: #7D5036; --sc-s5: #553322;
-  --sc-hair: #17121F; --sc-grey: #A9A5B4; --sc-maroon: #8E4A7E; --sc-mustard: #B7A3E6; --sc-glass: rgba(246,244,255,.55); --sc-chai: #8F6247; --sc-samosa: #B28FD6;
+  --sc-hair: #17121F; --sc-grey: #A9A5B4; --sc-green: #6B8746; --sc-cream: #D8D6E4; --sc-maroon: #8E4A7E; --sc-mustard: #B7A3E6; --sc-glass: rgba(246,244,255,.55); --sc-chai: #9A6A45; --sc-samosa: #C99556;
   --lk-text-2: #BAC3DD; --lk-chip: #17224A; --lk-on: #A45BF7; --lk-on-text: #FFFFFF; --lk-ring: rgba(201,166,255,.28); --lk-flash: #F6F4FF;
 }
 .lk-sec .sec-head { margin-bottom: 14px; }
@@ -45,15 +45,24 @@
 
 /* people: placed by transform. While someone travels, the move lasts --dur and the legs take --n steps of --st each,
    alternating, so the feet keep pace with the ground covered and both are planted before and after. */
-.ev .who { transform-box: view-box; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.3,.05,.7,.95), opacity .35s; }
+.ev .who { transform-box: view-box; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.2,.12,.8,.88), opacity .35s; }
 .ev .who[data-m="off"] { opacity: 0; }
 .ev .who .v-sit { opacity: 0; transition: opacity .2s; }
 .ev .who[data-m="sit"] .v-sit { opacity: 1; transition-delay: var(--sd, 0s); }
 .ev .who .v-stand { transition: opacity .2s; }
+/* getting up: the standing figure starts just behind the chair, feet on the floor, then walks off;
+   sitting down is the same in reverse, and the seated figure takes over once they reach the chair */
+.ev .who.rise .v-stand { animation: ev-getup var(--wdur) ease-out var(--wd) both; }
+.ev .who.sitdown .v-stand { animation: ev-sitto var(--wdur) ease-in var(--wd) both; }
+@keyframes ev-getup { 0%, 12% { transform: translateY(56px); } 100% { transform: translateY(0); } }
+@keyframes ev-sitto { 0% { transform: translateY(0); } 88%, 100% { transform: translateY(56px); } }
 .ev .who[data-m="sit"] .v-stand { opacity: 0; transition-delay: var(--sd, 0s); }
 .ev .who.mv .lg.a { animation: ev-stride calc(var(--st) * 2) ease-in-out var(--wd) var(--half) both; }
 .ev .who.mv .lg.b { animation: ev-stride calc(var(--st) * 2) ease-in-out calc(var(--wd) + var(--st)) var(--half) both; }
 .ev .who.mv .bd { animation: ev-bob var(--st) ease-in-out var(--wd) var(--n) both; }
+/* a walk that follows another straight away gets the twin keyframes, so the steps start again from the first one */
+.ev .who.mv1 .lg.a, .ev .who.mv1 .lg.b { animation-name: ev-stride2; }
+.ev .who.mv1 .bd { animation-name: ev-bob2; }
 .ev .who.mv.g5 .bd { animation: none; }
 .ev .who .v-stand > g { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .25s var(--wd, 0s); }
 .ev .who.mv[data-dir="r"] .v-stand > g { transform: skewX(-5deg); }
@@ -70,7 +79,9 @@
 .ev[data-ci="1"][data-acted="1"] .g4 .bdg { animation: ev-pop .5s cubic-bezier(.3,1.5,.5,1) .3s both; }
 .ev .arm-phone { animation: ev-phone 9s ease-in-out 2s infinite both; }
 @keyframes ev-stride { 0% { transform: translate(0, 0); } 25% { transform: translate(calc(var(--dx) * 7px), -9px); } 50%, 100% { transform: translate(0, 0); } }
+@keyframes ev-stride2 { 0% { transform: translate(0, 0); } 25% { transform: translate(calc(var(--dx) * 7px), -9px); } 50%, 100% { transform: translate(0, 0); } }
 @keyframes ev-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ev-bob2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes ev-idle { from { transform: translate(-.6px, 0); } to { transform: translate(.6px, -1.5px); } }
 @keyframes ev-look { 0%, 30%, 100% { transform: translateX(0); } 38%, 52% { transform: translateX(2.5px); } 60%, 72% { transform: translateX(-2px); } }
 @keyframes ev-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
@@ -115,15 +126,23 @@
 
 /* room effects, by chapter */
 .ev .chairs { transition: opacity .6s; }
-.ev[data-ci="4"] .chairs, .ev[data-ci="5"] .chairs, .ev[data-ci="6"] .chairs { opacity: 0; }
-.ev .fx-door { transform-origin: left center; transition: transform .9s cubic-bezier(.5,0,.3,1); transform: scaleX(.16); }
-.ev[data-ch="arrive"][data-acted="0"] .fx-door { transform: scaleX(1); }
-.ev .mh-on, .ev .fx-tick { opacity: 0; }
-.ev[data-ci="2"] .mh-on, .ev[data-ci="3"] .mh-on, .ev[data-ci="4"] .mh-on, .ev[data-ci="5"] .mh-on, .ev[data-ci="6"] .mh-on { opacity: 1; }
-.ev[data-ci="2"] .mh-early, .ev[data-ci="3"] .mh-early, .ev[data-ci="4"] .mh-early, .ev[data-ci="5"] .mh-early, .ev[data-ci="6"] .mh-early { opacity: 0; }
+/* put away once everyone has walked off them; back out (fading in) for the next evening */
+.ev[data-ci="4"] .chairs, .ev[data-ci="5"] .chairs, .ev[data-ci="6"] .chairs, .ev[data-ci="7"] .chairs { opacity: 0; transition-delay: 2.6s; }
+.ev .fx-door { transform-origin: left center; transition: transform 1.4s cubic-bezier(.5,0,.3,1); transform: scaleX(.16); }
+.ev[data-ch="arrive"][data-acted="0"] .fx-door { transform: scaleX(1); transition-delay: 1s; }
+/* the host is drawn twice, behind and in front of the desk; only the copy that suits where she is shows */
+.ev .who.host.is-hidden { visibility: hidden; }
+/* the clock moves on through the evening: ten to seven, seven, then quarter to eight */
+.ev .mh-on, .ev .mh-late, .ev .fx-tick { opacity: 0; }
+.ev[data-ci="2"] .mh-on, .ev[data-ci="3"] .mh-on, .ev[data-ci="4"] .mh-on { opacity: 1; }
+.ev[data-ci="5"] .mh-late, .ev[data-ci="6"] .mh-late, .ev[data-ci="7"] .mh-late { opacity: 1; }
+.ev:not([data-ci="0"]):not([data-ci="1"]) .mh-early { opacity: 0; }
 .ev[data-ch="session"] .fx-tick { animation: ev-flick 1s ease-out .4s 2 both; }
 @keyframes ev-flick { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
-.ev .sl { opacity: 0; transition: opacity .45s; }
+.ev .sl { opacity: 0; transition: opacity .18s; }
+.ev .scr-net { transition: opacity .4s; }
+.ev[data-ch="session"] .scr-net, .ev[data-ch="questions"] .scr-net { opacity: 0; }
+.ev .sl-title { font-size: 15px; font-weight: 700; }
 .ev[data-slide="hi"] .sl-hi, .ev[data-slide="plan"] .sl-plan, .ev[data-slide="net"] .sl-net, .ev[data-slide="code"] .sl-code,
 .ev[data-slide="flow"] .sl-flow, .ev[data-slide="ask"] .sl-ask, .ev[data-slide="smile"] .sl-smile, .ev[data-slide="cup"] .sl-cup { opacity: 1; }
 .ev[data-slide="cup"] .sl-cup .steam { animation: ev-steam 2.4s ease-in-out infinite; }

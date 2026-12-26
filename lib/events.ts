@@ -71,7 +71,7 @@ export function splitEvents(feed: EventItem[], past: EventItem[], now = Date.now
 }
 
 /**
- * Event figures for the home KPI strip, from the same data as /events (refreshed with the Meetup feed every 10 minutes).
+ * Event figures for the home KPI strip, from the same data as /events (refreshed with the Meetup feed every 5 minutes).
  * Held = past events (the hand-kept list plus feed events that have ended), cancelled ones excluded.
  * RSVPs = attendee counts of held events, plus the "going" counts of upcoming events when every one of them could
  * be read (`going`, in upcoming order); if any is missing, upcoming RSVPs are left out rather than show a partial total.

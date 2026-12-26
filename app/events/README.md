@@ -1,4 +1,4 @@
-<!-- doc {"title":"Events page","tagline":"How /events shows live Meetup events, past sessions and covers","section":"Pages","badges":[["route","/events"],["refresh","every 10 min"],["status","live locally","16A34A"]],"links":[["Site data","../../lib/README.md"],["Components","../../components/README.md"],["Event images","../../public/images/events/README.md"]]} -->
+<!-- doc {"title":"Events page","tagline":"How /events shows live Meetup events, past sessions and covers","section":"Pages","badges":[["route","/events"],["refresh","every 5 min"],["status","live locally","16A34A"]],"links":[["Site data","../../lib/README.md"],["Components","../../components/README.md"],["Event images","../../public/images/events/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -7,7 +7,7 @@
 <img src="../../assets/brand/readme/banners/app--events--readme.svg" alt="Events page. How /events shows live Meetup events, past sessions and covers" width="100%">
 
 ![route: /events](https://img.shields.io/badge/route-%2Fevents-9050E8?style=for-the-badge)
-![refresh: every 10 min](https://img.shields.io/badge/refresh-every%2010%20min-B05EF8?style=for-the-badge)
+![refresh: every 5 min](https://img.shields.io/badge/refresh-every%205%20min-B05EF8?style=for-the-badge)
 ![status: live locally](https://img.shields.io/badge/status-live%20locally-16A34A?style=for-the-badge)
 
 <sub>[Project README](../../README.md) › [app](../README.md) › Events page</sub>
@@ -60,7 +60,7 @@ The page comes from the redesigned site and lives in [`components/events-v2/`](.
 | **Upcoming** | The group's public iCal feed, through `fetchMeetupEvents()` in [`lib/meetup.ts`](../../lib/meetup.ts) | The last good list stays. With none, the page links to Meetup |
 | **Past** | The public Past events page, through `getPastEvents()` in [`lib/meetup-page.ts`](../../lib/meetup-page.ts) | The hand-kept list in [`lib/past-events.ts`](../../lib/past-events.ts) |
 
-The feed and the Past page are re-read every 10 minutes; each event's own page every hour ([`lib/refresh.ts`](../../lib/refresh.ts)). After a refresh is due, the next visitor still gets the cached page while the new one is built; the visitor after that sees it.
+The feed and the Past page are re-read every 5 minutes; each event's own page every hour ([`lib/refresh.ts`](../../lib/refresh.ts)). After a refresh is due, the next visitor still gets the cached page while the new one is built; the visitor after that sees it.
 
 **Moving to Past is automatic.** `splitEvents()` in [`lib/events.ts`](../../lib/events.ts) checks the end time on the server and again in the visitor's browser (every minute), so an event that has just ended moves without a rebuild, keeping its RSVPs.
 

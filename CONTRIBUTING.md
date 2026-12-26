@@ -44,7 +44,7 @@
 - Follow our [Code of Conduct](CODE_OF_CONDUCT.md) everywhere: issues, pull requests, chats and events.
 - **No AI features in the product.** Proposals that add LLM calls, chatbots, AI recommendations or profiling are closed.
 - **Never commit secrets.** Keys belong in the hosting provider's secret store.
-- **Be gentle with Meetup.** The site reads only the group's own public pages, the event feed and Past page every 10 minutes, the rest hourly, with a pause if Meetup asks us to slow down (`lib/refresh.ts`). Don't add more requests or use anyone's login.
+- **Be gentle with Meetup.** The site reads only the group's own public pages, the event feed and Past page every 5 minutes, the rest hourly, with a pause if Meetup asks us to slow down (`lib/refresh.ts`). Don't add more requests or use anyone's login.
 - **Never invent facts.** Numbers, events, people and quotes must be real, or clearly labelled as samples.
 - Security problems go through the [security policy](SECURITY.md), never a public issue.
 

@@ -3,7 +3,7 @@
  *
  * Next.js keeps each Meetup response in its data cache for the time below (ISR). When it is older, the next
  * visitor still gets the cached page at once and the refresh runs in the background; the visitor after that
- * sees the new data. Home and /events set `revalidate = 600` to match `events` (route config must be a
+ * sees the new data. Home and /events set `revalidate = 300` to match `events` (route config must be a
  * literal number; lib/refresh.test.ts checks the two stay equal).
  *
  * Every read goes through `readMeetup`: a 6 s timeout, one request at a time per URL, and a pause after
@@ -12,8 +12,8 @@
  */
 
 export const REFRESH = {
-  /** Upcoming events (iCal feed) and the Past events page: 10 minutes. */
-  events: 600,
+  /** Upcoming events (iCal feed) and the Past events page: 5 minutes. */
+  events: 300,
   /** The group page (members, rating) and each event's own page (banner, "going" count): 1 hour. */
   details: 3600,
   /** After a 429 or 5xx, leave Meetup alone this long (or longer if it sends Retry-After): 15 minutes. */

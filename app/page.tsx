@@ -14,8 +14,8 @@ export async function generateMetadata() {
     `A free, official AWS User Group of ${members} members learning AI, ML and generative AI on AWS, led by the community. Join online sessions and in-person meetups across India.`);
 }
 
-// Events come live from Meetup, re-read every 10 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
-export const revalidate = 600;
+// Events come live from Meetup, re-read every 5 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
+export const revalidate = 300;
 
 export default function HomePage() {
   return (

@@ -20,8 +20,8 @@ import "../styles/events-v2.css";
 export const metadata = pageMeta("/events", "AWS AI/ML events and meetups in India, online and in person",
   "Upcoming and past AWS User Group India AI/ML events: online sessions and meetups on generative AI, agents, ML and data on AWS. See dates and RSVP.");
 
-// Upcoming events come live from Meetup, re-read every 10 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
-export const revalidate = 600;
+// Upcoming events come live from Meetup, re-read every 5 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
+export const revalidate = 300;
 
 /**
  * "What to expect": the three kinds of session, each on its own stock photo with a hexagon emblem. Tech talks (the most

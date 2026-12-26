@@ -48,7 +48,7 @@
 
 **AWS User Group India AI/ML** is a free, official AWS User Group, led by the community, for people who build with **machine learning, generative AI, data science and MLOps on AWS**. It has more than **3,000 members** and runs about **two sessions a month**, mostly online in the evening (IST) so anyone in India can join after work or classes.
 
-This repository is the group's official website: who we are, what's coming up and how to take part. Events, member count and rating come from Meetup and refresh on their own (events every 10 minutes), with no manual work.
+This repository is the group's official website: who we are, what's coming up and how to take part. Events, member count and rating come from Meetup and refresh on their own (events every 5 minutes), with no manual work.
 
 <table>
 <tr>
@@ -102,7 +102,7 @@ flowchart LR
 
 | Area | What works today |
 |---|---|
-| **Live Meetup data** | Upcoming events, past events, RSVPs, member count and rating, events re-read every 10 minutes, the rest hourly. If Meetup can't be reached, the site shows the last good data or hand-kept values |
+| **Live Meetup data** | Upcoming events, past events, RSVPs, member count and rating, events re-read every 5 minutes, the rest hourly. If Meetup can't be reached, the site shows the last good data or hand-kept values |
 | **Light and dark** | The bulb from our logo hangs in the header. Pull it or click it and the page changes theme. The choice is remembered, and it works from the keyboard |
 | **Every screen size** | Checked from 390 px phones to 2560 px monitors with no sideways scrolling |
 | **Motion** | Every animation stops for visitors who ask their device for reduced motion |
@@ -159,7 +159,7 @@ A database arrives with login and member features. The order of the second list 
 
 ## 🧱 Architecture
 
-Every page is built ahead of time as static HTML. Home and Events are rebuilt in the background when their Meetup data is due: events every 10 minutes, members, rating, banners and RSVPs every hour (`lib/refresh.ts`). There is no database and no server code to look after.
+Every page is built ahead of time as static HTML. Home and Events are rebuilt in the background when their Meetup data is due: events every 5 minutes, members, rating, banners and RSVPs every hour (`lib/refresh.ts`). There is no database and no server code to look after.
 
 ```mermaid
 flowchart LR
@@ -169,9 +169,9 @@ flowchart LR
     G["Group page<br/>members, rating"]
     P["Past events page<br/>events, RSVPs"]
   end
-  W -- "every 10 min" --> F
+  W -- "every 5 min" --> F
   W -- "hourly" --> G
-  W -- "every 10 min" --> P
+  W -- "every 5 min" --> P
   H["Hand-kept values<br/>in lib/"] -. "if Meetup is down" .-> W
   V -- RSVP --> M["meetup.com"]
 ```
@@ -208,7 +208,7 @@ flowchart LR
 | **Accessibility** | WCAG 2.2 AA | Keyboard use, skip link, reduced motion and contrast looked after in both themes; full audit to come |
 | **Layout** | Works from 390 px to 2560 px | ✅ 5 pages and the "page not found" page, 7 widths, 2 themes |
 | **Performance** | Lighthouse 90 or more on mobile | To be measured once the site is online |
-| **Freshness** | New Meetup events show within about 10 minutes | ✅ |
+| **Freshness** | New Meetup events show within about 5 minutes | ✅ |
 | **Resilience** | Stays up when Meetup is down | ✅ |
 | **Cost** | ₹0 a month on free tiers | ✅ planned hosting is free |
 
@@ -335,7 +335,7 @@ The site's job is to inform and connect people. Keeping AI out of it means no hi
 <details>
 <summary><b>How do events get onto the site?</b></summary>
 
-The site reads the group's own public pages on Meetup on a timer (events every 10 minutes, the rest hourly): the calendar feed for upcoming events, and the group and Past events pages for figures and history. It needs no Meetup login or key.
+The site reads the group's own public pages on Meetup on a timer (events every 5 minutes, the rest hourly): the calendar feed for upcoming events, and the group and Past events pages for figures and history. It needs no Meetup login or key.
 </details>
 
 <details>

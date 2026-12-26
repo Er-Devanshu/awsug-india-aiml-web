@@ -18,7 +18,7 @@ const STEP_LEN = 30, PHONE = "(max-width: 40rem)";
 const LOGOS = { light: "/images/brand/logo-mark-orange-screen.svg", dark: "/images/brand/logo-mark-purple-screen.svg" };
 
 /** How each person gets from where they were to where they are going: later starters wait their turn. */
-function plan(prev: ReturnType<typeof spotOf>[], next: ReturnType<typeof spotOf>[], step: Step) {
+function plan(prev: ReturnType<typeof spotOf>[], next: ReturnType<typeof spotOf>[], step: Step, n0: number) {
   const walks = new Map<string, Walk>();
   let n = 0;
   CAST.forEach((m, i) => {
@@ -27,8 +27,11 @@ function plan(prev: ReturnType<typeof spotOf>[], next: ReturnType<typeof spotOf>
     const dist = Math.hypot(b.x - a.x, (b.y - a.y) * 1.6);
     const steps = Math.max(2, Math.round(dist / STEP_LEN / 2) * 2);
     const enter = a.m === "off", exit = b.m === "off";
-    const delay = (enter && step === "arrive" ? 500 : 0) + n++ * 160;
-    walks.set(m.id, { delay, dur: Math.round(Math.min(3200, Math.max(700, dist * 5.2))), steps, dir: b.x < a.x ? -1 : 1, enter, exit });
+    // getting up from a chair, or going to sit on one: the standing figure walks from just behind the chair, feet on the floor
+    const chair = !m.look.wheel;
+    const rise = chair && a.m === "sit" && b.m === "stand", sitdown = chair && a.m === "stand" && b.m === "sit";
+    const delay = (enter && step === "arrive" ? 500 : 0) + n++ * 260;
+    walks.set(m.id, { id: n0, delay, dur: Math.round(Math.min(3200, Math.max(700, dist * 5.2))), steps, dir: b.x < a.x ? -1 : 1, enter, exit, rise, sitdown });
   });
   return walks;
 }
@@ -75,9 +78,13 @@ export default function EventStory({ aws }: { aws: string | null }) {
     if (!running) return;
     const timers: number[] = [];
     const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
-    if (!acted) later(ACT_AT[step] ?? 1500, () => setActed(true));
-    if (step === "session") for (let k = 1; k < 4; k++) later(900 + k * 2300, () => setSlide(k));
-    later(LENGTH[step] ?? 6400, () => { setSi((i) => (i + 1) % STEPS.length); setActed(false); setSlide(0); });
+    const actAt = Math.max(ACT_AT[step] ?? 1500, walkEnd.current + 200);
+    // the walks the action itself sets off (guests leaving at Goodbye); the step only ends once they are done
+    const after = plan(CAST.map((m) => spotOf(m, step, false)), CAST.map((m) => spotOf(m, step, true)), step, 0);
+    const afterEnd = Math.max(0, ...[...after.values()].map((w) => w.delay + w.dur));
+    if (!acted) later(actAt, () => setActed(true));
+    if (step === "session") for (let k = 1; k < 4; k++) later(actAt + k * 2300, () => setSlide(k));
+    later(Math.max(LENGTH[step] ?? 6400, acted ? 0 : actAt + Math.max(3400, afterEnd + 900)), () => { setSi((i) => (i + 1) % STEPS.length); setActed(false); setSlide(0); });
     return () => timers.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, si, bump]);
@@ -87,9 +94,13 @@ export default function EventStory({ aws }: { aws: string | null }) {
   const spots = CAST.map((m) => spotOf(m, step, done));
   const prev = useRef(spots);
   const key = `${si}:${done}`;
-  const walks = useMemo(() => (still ? new Map<string, Walk>() : plan(prev.current, spots, step)),
+  const planNo = useRef(0);
+  const walks = useMemo(() => (still ? new Map<string, Walk>() : plan(prev.current, spots, step, ++planNo.current)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key, still]);
+  // when the walks now under way finish; the chapter's own action waits for them, so nobody is interrupted mid-stride
+  const walkEnd = useRef(0);
+  walkEnd.current = Math.max(0, ...[...walks.values()].map((w) => w.delay + w.dur));
   const [settled, setSettled] = useState(key);
   useEffect(() => {
     prev.current = spots;
@@ -99,6 +110,9 @@ export default function EventStory({ aws }: { aws: string | null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const walking = settled === key ? undefined : walks;
+  // the host works behind the desk; when she is out on the floor (before and after the move) she is drawn in front of it
+  const DESK_FRONT = 472;
+  const hostFront = spots[0].y > DESK_FRONT && prev.current[0].y > DESK_FRONT;
 
   const go = useCallback((i: number) => {
     setSi(((i % STEPS.length) + STEPS.length) % STEPS.length); setActed(false); setSlide(0); setSaid(""); setBump((b) => b + 1);
@@ -158,9 +172,10 @@ export default function EventStory({ aws }: { aws: string | null }) {
         <svg viewBox={phone ? "0 0 400 500" : `0 0 ${SCENE_W} ${SCENE_H}`} className="sc ev-svg" aria-hidden="true" focusable="false">
           <g className="cam" style={cam}>
             <Room logo={logo} aws={aws} />
-            {CAST.slice(0, 3).map((m, i) => <Person key={m.id} m={m} spot={spots[i]} walk={walking?.get(m.id)} />)}
+            <Person m={CAST[0]} spot={spots[0]} walk={walking?.get("host")} layer={hostFront ? "is-back is-hidden" : "is-back"} />
             <Desk />
-            {CAST.slice(3).map((m, i) => <Person key={m.id} m={m} spot={spots[i + 3]} walk={walking?.get(m.id)} />)}
+            <Person m={CAST[0]} spot={spots[0]} walk={walking?.get("host")} layer={hostFront ? "is-front" : "is-front is-hidden"} />
+            {CAST.slice(1).map((m, i) => <Person key={m.id} m={m} spot={spots[i + 1]} walk={walking?.get(m.id)} />)}
             <Effects />
           </g>
         </svg>

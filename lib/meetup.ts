@@ -2,7 +2,7 @@
  * Upcoming events straight from Meetup, through the group's public iCal feed (no API key, no scraping).
  * The feed lists only UPCOMING events; past events are not in it.
  *
- * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` re-reads the feed every 10 minutes
+ * `parseIcs` is pure and unit-tested (lib/meetup.test.ts). `fetchMeetupEvents` re-reads the feed every 5 minutes
  * (ISR, timings in lib/refresh.ts), so new or changed events show up on their own, with no cron job or database.
  */
 import { hasEnded } from "./when.ts";
@@ -110,7 +110,7 @@ export function upcoming(events: MeetupEvent[], now = new Date()): MeetupEvent[]
 let lastGood: MeetupEvent[] | null = null;
 
 /**
- * Events in Meetup's feed (upcoming at the time it was read), re-read every 10 minutes. Callers drop the ones
+ * Events in Meetup's feed (upcoming at the time it was read), re-read every 5 minutes. Callers drop the ones
  * that have ended (`upcoming`, or `splitEvents` in lib/events.ts). If Meetup can't be reached, returns the
  * last good list this server has seen, or null (the page then shows a "See all events on Meetup" link). Never throws.
  */

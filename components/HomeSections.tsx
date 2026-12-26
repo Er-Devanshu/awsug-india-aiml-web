@@ -58,7 +58,7 @@ export function SectionHead({ id, title, icon, link, dark = false }: {
 /** "Online", or the venue name without its street address. */
 const where = (e: MeetupEvent) => (e.online ? "Online" : e.location.split(" (")[0]);
 
-/* Upcoming events (cream section), live from Meetup's iCal feed and refreshed every 10 minutes (lib/refresh.ts):
+/* Upcoming events (cream section), live from Meetup's iCal feed and refreshed every 5 minutes (lib/refresh.ts):
    the next event in a dark photo panel, then up to two light cards. The full list, with past events, is on /events. */
 export async function UpcomingEvents() {
   const feed = await fetchMeetupEvents();

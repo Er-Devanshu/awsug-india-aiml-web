@@ -1,4 +1,4 @@
-<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","48 passing","16A34A"],["refresh","every 10 min"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
+<!-- doc {"title":"Site data and helpers","tagline":"Every fact the site shows, and how it stays current from Meetup","section":"Data","badges":[["tests","48 passing","16A34A"],["refresh","every 5 min"],["database","none"]],"links":[["Test fixtures","fixtures/README.md"],["Components","../components/README.md"],["Events page","../app/events/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
@@ -7,7 +7,7 @@
 <img src="../assets/brand/readme/banners/lib--readme.svg" alt="Site data and helpers. Every fact the site shows, and how it stays current from Meetup" width="100%">
 
 ![tests: 48 passing](https://img.shields.io/badge/tests-48%20passing-16A34A?style=for-the-badge)
-![refresh: every 10 min](https://img.shields.io/badge/refresh-every%2010%20min-B05EF8?style=for-the-badge)
+![refresh: every 5 min](https://img.shields.io/badge/refresh-every%205%20min-B05EF8?style=for-the-badge)
 ![database: none](https://img.shields.io/badge/database-none-0F1D36?style=for-the-badge)
 
 <sub>[Project README](../README.md) › Site data and helpers</sub>
@@ -72,7 +72,7 @@ flowchart LR
   I --> J
 ```
 
-The iCal feed and the Past events page are re-read every 10 minutes; the group page and each event's own page every hour. All timings, the 6 s timeout, the one-request-per-URL rule and the 15-minute pause after a 429 or 5xx live in [`refresh.ts`](refresh.ts). If a read fails, the site keeps the last good data, then the hand-kept values. The live read was approved by the Product Owner on 11 Dec 2026.
+The iCal feed and the Past events page are re-read every 5 minutes; the group page and each event's own page every hour. All timings, the 6 s timeout, the one-request-per-URL rule and the 15-minute pause after a 429 or 5xx live in [`refresh.ts`](refresh.ts). If a read fails, the site keeps the last good data, then the hand-kept values. The live read was approved by the Product Owner on 11 Dec 2026.
 
 | If this fails | The site shows |
 |---|---|
