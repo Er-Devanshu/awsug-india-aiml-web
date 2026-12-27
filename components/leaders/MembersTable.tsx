@@ -2,7 +2,7 @@
    props. With `readOnly` (the admin area) there are no role or removal controls. */
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { listHref, ROLE_LABEL, ROLES, showingText, type MemberList, type MemberQuery } from "@/lib/leaders";
+import { listHref, ROLE_LABEL, ROLES, showingText, type MemberList, type MemberQuery, type Role } from "@/lib/leaders";
 import { MemberActions } from "./MemberActions";
 
 const TZ = "Asia/Kolkata";
@@ -11,15 +11,17 @@ export const fmtDay = (iso: string | null) =>
 export const fmtTime = (iso: string) =>
   new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: TZ });
 
-const PLURAL: Record<string, string> = { member: "Members", admin: "Admins", leader: "Community Leaders" };
+const PLURAL: Record<string, string> = { member: "Members", admin: "Admins", leader: "Community Leaders", super_admin: "Super admins" };
 
-export function MembersTable({ list, query, basePath, readOnly = false, viewerId, leaderCount = 0 }: {
-  list: MemberList; query: MemberQuery; basePath: string; readOnly?: boolean; viewerId?: string; leaderCount?: number;
+export function MembersTable({ list, query, basePath, readOnly = false, viewerId, viewerRole = "member", superCount = 0, keep = {} }: {
+  list: MemberList; query: MemberQuery; basePath: string; readOnly?: boolean; viewerId?: string; viewerRole?: Role; superCount?: number;
+  /** Query values every link and the search form keep, e.g. { tab: "members" }. */
+  keep?: Record<string, string>;
 }) {
   const { members, info, failed } = list;
   const filtered = !!(query.q || query.role);
-  const prev = info.page > 1 ? listHref(basePath, { ...query, page: Math.min(info.page, info.pages) - 1 }) : null;
-  const next = info.page < info.pages ? listHref(basePath, { ...query, page: info.page + 1 }) : null;
+  const prev = info.page > 1 ? listHref(basePath, { ...query, page: Math.min(info.page, info.pages) - 1 }, keep) : null;
+  const next = info.page < info.pages ? listHref(basePath, { ...query, page: info.page + 1 }, keep) : null;
 
   return (
     <section className="ld-card" aria-labelledby="ld-members-h">
@@ -28,6 +30,7 @@ export function MembersTable({ list, query, basePath, readOnly = false, viewerId
       </header>
 
       <form className="ld-filter" method="get" action={basePath} role="search" aria-label="Find members">
+        {Object.entries(keep).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
         <label className="ld-search">
           <Icon name="search" className="size-[16px]" />
           <span className="sr-only">Search by name, username or email</span>
@@ -41,7 +44,7 @@ export function MembersTable({ list, query, basePath, readOnly = false, viewerId
           </select>
         </label>
         <button type="submit" className="btn btn-ghost ld-btn">Search</button>
-        {filtered && <Link href={basePath} className="ld-link">Clear</Link>}
+        {filtered && <Link href={listHref(basePath, { q: "", role: null, page: 1 }, keep)} className="ld-link">Clear</Link>}
       </form>
 
       {failed ? (
@@ -64,7 +67,7 @@ export function MembersTable({ list, query, basePath, readOnly = false, viewerId
               <tbody>
                 {members.map((m) => (
                   <tr key={m.id}>
-                    <th scope="row"><b>{m.fullName}</b>{m.username && <span className="ld-user">@{m.username}</span>}</th>
+                    <th scope="row"><b>{m.fullName}</b>{m.role === "super_admin" && <span className="ld-badge">Super admin</span>}{m.username && <span className="ld-user">@{m.username}</span>}</th>
                     <td className="ld-email">{m.email}</td>
                     {readOnly ? (
                       <>
@@ -73,7 +76,7 @@ export function MembersTable({ list, query, basePath, readOnly = false, viewerId
                         <td>{fmtDay(m.lastActiveAt)}</td>
                       </>
                     ) : (
-                      <MemberActions member={m} isSelf={m.id === viewerId} leaderCount={leaderCount}
+                      <MemberActions member={m} isSelf={m.id === viewerId} viewerRole={viewerRole} superCount={superCount}
                         joined={fmtDay(m.joinedAt)} lastActive={fmtDay(m.lastActiveAt)} />
                     )}
                   </tr>

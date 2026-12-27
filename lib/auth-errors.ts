@@ -11,6 +11,8 @@ const TEXT: Record<string, string> = {
   role_required: "Please choose a role.",
   member_not_found: "We couldn't find that member. They may have deleted their account.",
   last_leader: "There must always be at least one Community Leader. Make someone else a leader first.",
+  last_super_admin: "There must always be at least one Super admin. Make someone else a Super admin first.",
+  super_admin_only: "Only a Super admin can give or take away the Community Leader and Super admin roles.",
   second_step_required: "This needs the authenticator app. Please confirm with a code from your app first.",
   page_not_found: "We couldn't find that page.",
   always_on: "This page is always on and can't be switched off.",

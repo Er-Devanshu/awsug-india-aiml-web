@@ -5,9 +5,9 @@ import type { ShellUser } from "@/components/member-shell/nav";
 import type { BoardTrack } from "@/components/member-pages/RankingBoard";
 import type { LearningWithProgress } from "@/lib/member-pages";
 
-export const PERSONAS = ["newToday", "month", "active", "admin"] as const;
+export const PERSONAS = ["newToday", "month", "active", "admin", "leader", "super", "superNoApp"] as const;
 export type Persona = (typeof PERSONAS)[number];
-export const PERSONA_LABEL: Record<Persona, string> = { newToday: "New today", month: "One month in", active: "Active member", admin: "Admin" };
+export const PERSONA_LABEL: Record<Persona, string> = { newToday: "New today", month: "One month in", active: "Active member", admin: "Admin", leader: "Community Leader", super: "Super admin", superNoApp: "Super admin, no app yet" };
 export const asPersona = (v: unknown): Persona => (PERSONAS as readonly string[]).includes(v as string) ? (v as Persona) : "active";
 
 /** Open sections in the preview: all three built ones, or none for someone who joined today. */
@@ -17,7 +17,7 @@ export const previewNav = (p: Persona = "active") => memberNav(previewOpen(p));
 export function sampleUser(p: Persona = "active"): ShellUser {
   return {
     name: "Sample Member", username: "you_sample", avatarUrl: null,
-    role: p === "admin" ? "admin" : "member",
+    role: p === "admin" ? "admin" : p === "leader" ? "leader" : p === "super" || p === "superNoApp" ? "super_admin" : "member",
     level: p === "newToday" ? 1 : p === "month" ? 2 : 3,
   };
 }

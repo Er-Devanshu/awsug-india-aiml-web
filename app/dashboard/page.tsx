@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MemberDashboard } from "@/components/dashboard/member/MemberDashboard";
 import { requireViewer } from "@/lib/auth";
+import { isTeam } from "@/lib/leaders";
 import { parseDashboard, parseLedger, parseLevels, profileSteps, type DashEvent } from "@/lib/dashboard";
 import { fetchMeetupEvents, upcoming } from "@/lib/meetup";
 import { loadAnnouncements } from "@/lib/member-pages";
@@ -31,6 +32,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     fetchMeetupEvents().catch(() => null),
   ]);
   const open = openSlugs(sections);
+  /* Team accounts need the authenticator app for /admin and /leaders; until one is set up, that is their one step. */
+  const needsAuthenticator = isTeam(role)
+    ? await supabase.auth.mfa.listFactors().then(({ data, error }) => !error && !(data?.totp ?? []).some((f) => f.status === "verified"), () => false)
+    : false;
   const anns = open.includes("announcements") ? (await loadAnnouncements(supabase, 2)).items : [];
   const nextEvent = events ? upcoming(events).sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0] : undefined;
   const event: DashEvent | null = nextEvent ? { title: nextEvent.title, startsAt: nextEvent.startsAt, url: nextEvent.url, online: nextEvent.online, location: nextEvent.location } : null;
@@ -39,7 +44,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <MemberDashboard
       name={firstName(profile.full_name)} role={role} data={parseDashboard(dash.raw)} ledger={ledger} levels={levels} open={open}
       announcements={anns} event={event} steps={profileSteps(profile)} now={Date.now()}
-      loadFailed={dash.failed} promoFailed={note === "promo"}
+      loadFailed={dash.failed} promoFailed={note === "promo"} needsAuthenticator={needsAuthenticator}
     />
   );
 }

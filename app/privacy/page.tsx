@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const SAVED = [
-  "Your full name and email address, as your sign-in service (Google, LinkedIn or GitHub) shares them, and your photo: the one from your sign-in service or one you upload. You can change or remove it at any time",
+  "Your email address, and your full name as your sign-in service (Google, LinkedIn or GitHub) shares it or as you type it on your first visit, and your photo: the one from your sign-in service or one you upload. You can change or remove it at any time",
   "The username you pick",
   "The dates you agreed to the Code of Conduct and to this notice",
   "Your role in the community",
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             <ul className="au-pv-list">{SAVED.map((t) => <li key={t}>{t}</li>)}</ul>
             <h3 className="au-pv-h3">Only if you choose to add them</h3>
             <ul className="au-pv-list is-optional">{OPTIONAL.map((t) => <li key={t}>{t}</li>)}</ul>
-            <p>We never see your password. Signing in happens with Google, LinkedIn or GitHub.</p>
+            <p>We never see your password. You sign in with Google, LinkedIn or GitHub, or with a one-time code we email you.</p>
             <p>
               When you sign in, our login service also keeps which of these you used and the basic details it shares (your
               name, email, photo and username there), when you signed in, and, for each device you are signed in on, its IP

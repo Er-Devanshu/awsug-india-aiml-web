@@ -151,9 +151,11 @@ export function zeroPeriods(today = new Date()): Period[] {
 /** True when the member has nothing at all yet (the zero state). */
 export const isEmpty = (d: Dashboard) => d.overall.points === 0 && d.recent.length === 0 && d.learning.done === 0 && d.learning.started === 0;
 
-/** Local-only preview switch: on in `next dev`, or when DASHBOARD_PREVIEW=1 is set locally. Off in the live build. */
+/** The sample previews (/dashboard/preview/*) answer only in development or where the server-only setting
+    LOCAL_PREVIEW=true is set (in .env.local, which git ignores). Off by default, so the public site answers 404.
+    Always off on Vercel (VERCEL is set there), whatever else is set. */
 export const previewAllowed = (env: Record<string, string | undefined> = process.env) =>
-  env.NODE_ENV === "development" || env.DASHBOARD_PREVIEW === "1";
+  !env.VERCEL && (env.NODE_ENV === "development" || env.LOCAL_PREVIEW === "true");
 
 /* ---------- What the dashboard shows ---------- */
 

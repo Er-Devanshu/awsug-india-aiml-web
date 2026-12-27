@@ -13,7 +13,7 @@
        topics: string[] | null; linkedin_url: string | null; avatar_url: string | null;
        show_on_ranking: boolean; promo_opt_in: boolean; created_at?: string | null;
      };
-     role: "member" | "admin" | "leader";
+     role: Role;
      level: number | null;            // my_dashboard overall.level; null hides the badge
      points: number;                  // my_dashboard overall.points, or 0
      completeness?: { filled: number; total: number; missing?: string[] };  // optional; recounted live from saved values
@@ -22,11 +22,12 @@
      mfa?: { needsIt: boolean };      // defaults to role !== "member"
      preview?: boolean;
    }; */
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { saveAbout, saveLearning, setPromoOptIn, setShowOnRanking } from "@/app/dashboard/profile/actions";
 import { friendlyError } from "@/lib/auth-errors";
 import { pts } from "@/lib/dashboard";
-import type { Role } from "@/lib/leaders";
+import { canLead, type Role } from "@/lib/leaders";
 import {
   CITY_MAX, EXPERIENCE_LABEL, MAX_TOPICS, NAME_MAX, OCCUPATION_LABEL, TOPICS, completeness as countDetails,
   validateDetails, type DetailsField, type Experience, type Occupation,
@@ -205,7 +206,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
       <div className="pf-wrap">
         <header className="pf-card pf-top">
           <h1 className="pf-h1">Your profile</h1>
-          <ProfileCard name={about.full_name} username={about.username} role={role} level={level} createdAt={p.created_at} avatarUrl={avatar} />
+          <ProfileCard name={about.full_name} username={about.username} role={role} level={team ? null : level} createdAt={p.created_at} avatarUrl={avatar} />
           <HexSteps steps={steps} onJump={jumpTo} />
         </header>
 
@@ -295,9 +296,20 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </div>
         </Section>
 
-        <Section id="pf-seen" title="What others see" sub="Rankings show only your username and points, never your name."
+        {team && (
+          <section className="pf-card" aria-labelledby="pf-team-h">
+            <h2 id="pf-team-h" className="pf-h2">Your team role</h2>
+            <p className="pf-sub">You&rsquo;re {role === "admin" ? "an Admin" : role === "super_admin" ? "a Super admin" : "a Community Leader"}. Team accounts aren&rsquo;t ranked, because the team writes the quizzes and challenges.</p>
+            <div className="pf-team-links">
+              <Link className="btn btn-hero" href={preview ? "/dashboard/preview/admin" : "/admin"}>Open Admin</Link>
+              {canLead(role) && <Link className="btn btn-ghost" href={preview ? "/dashboard/preview/leaders" : "/leaders"}>Open Leaders</Link>}
+            </div>
+            <p className="pf-hint">Both pages ask for a code from your authenticator app every 12 hours. Set it up in Security below.</p>
+          </section>
+        )}
+
+        {!team && <Section id="pf-seen" title="What others see" sub="Rankings show only your username and points, never your name."
           dirty={dirty.seen} saving={busy.seen} status={status.seen} onSave={() => saveSwitch("seen")}>
-          {team && <p className="pf-note">Team members aren&apos;t ranked, because they write the quizzes.</p>}
           <div className="pf-rank-preview">
             <p id="pf-rank-cap" className="pf-hint">{show ? "Your row in the rankings looks like this:" : "Hidden: others won't see this row."}</p>
             <div className={show ? "pf-rank-row" : "pf-rank-row pf-rank-off"} aria-describedby="pf-rank-cap">
@@ -308,7 +320,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </div>
           <Switch id="pf-show" checked={show} onChange={setShow} disabled={busy.seen} label="Show my username on public rankings"
             hint="When this is off, you still see your own progress, but others won't see you on rankings." />
-        </Section>
+        </Section>}
 
         <Section id="pf-email" title="Emails" dirty={dirty.email} saving={busy.email} status={status.email} onSave={() => saveSwitch("email")}>
           <Switch id="pf-promo" checked={promo} onChange={setPromo} disabled={busy.email}

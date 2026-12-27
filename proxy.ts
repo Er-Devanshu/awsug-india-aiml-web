@@ -4,8 +4,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { loginEnabled } from "@/lib/auth-config";
 import { updateSession } from "@/lib/supabase/proxy";
 import { previewAllowed } from "@/lib/dashboard";
+import { noStore } from "@/lib/no-store";
 
 export async function proxy(request: NextRequest) {
+  return noStore(await route(request));
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   const path = request.nextUrl.pathname;
   // Tells the member-area layouts which page this is (they skip the shell on the preview, which draws its own).
   // Set on the request itself, so updateSession's NextResponse.next({ request }) passes it on too; any copy the

@@ -115,3 +115,6 @@
 
 @media (prefers-reduced-motion: reduce) { .ld-switch i, .ld-switch i::after, .ld-btn { transition: none; } .ld-btn:hover { transform: none; } }
 @media (max-width: 480px) { .ld { padding-top: 120px; } .ld-counts dd { font-size: 1.375rem; } }
+.ld-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; vertical-align: 2px;
+  background: var(--color-orange-100, #FFEDD5); color: var(--color-orange-800, #9A3412); }
+:where([data-theme="dark"]) .ld-badge { background: #2A1F5C; color: #E4CCFF; }

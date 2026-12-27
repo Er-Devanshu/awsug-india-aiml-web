@@ -1,0 +1,64 @@
+/* /admin and /leaders (components/team/*). Builds on member.css (--md-* colours) and member-dash.css (mx-* blocks). */
+.md.tm { display: block; }
+.tm .tm-wrap { width: min(1240px, 100% - 2 * clamp(16px, 4vw, 40px)); }
+
+/* Tabs: plain links, the current one filled */
+.tm-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.md.tm nav.tm-tabs a[href] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--md-line);
+  background: var(--md-card); color: var(--md-ink); font-size: .9375rem; font-weight: 700; text-decoration: none; }
+.md.tm nav.tm-tabs a[href]:hover { border-color: var(--md-accent); }
+.md.tm nav.tm-tabs a[href][aria-current="page"] { background: var(--md-ink); border-color: var(--md-ink); color: var(--md-card); }
+.md.tm nav.tm-tabs a[href]:focus-visible { outline: 3px solid var(--md-accent); outline-offset: 2px; }
+
+/* What needs doing */
+.tm-todo-list { list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: grid; }
+.tm-todo-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-top: 1px solid var(--md-line); font-size: 1rem; line-height: 1.5; }
+.tm-todo-list li:first-child { border-top: 0; }
+.md.tm a.tm-todo-go[href] { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--md-accent-ink); }
+
+.tm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tm-actions .btn { min-height: 44px; }
+
+/* Joins per month: columns with the number on top */
+.tm-joins { margin: 14px 0 0; }
+.tm-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3px, 1vw, 10px); height: 200px; align-items: end; }
+.tm-cols li { display: grid; grid-template-rows: auto 1fr auto; height: 100%; min-width: 0; text-align: center; }
+.tm-col-n { font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.25em; }
+.tm-cols li > .tm-col { align-self: end; display: block; width: 100%; max-width: 44px; justify-self: center; border-radius: 6px 6px 2px 2px; background: var(--md-accent); }
+.tm-cols li { grid-template-rows: auto minmax(0, 1fr) auto; }
+.tm-cols li > .tm-col { grid-row: 2; }
+.tm-cols li.is-now > .tm-col { background: var(--md-card); outline: 2px dashed var(--md-accent); outline-offset: -2px; }
+.tm-col-m { grid-row: 3; padding-top: 6px; font-size: .75rem; color: var(--md-muted); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+@media (max-width: 560px) { .tm-cols li:nth-child(odd):not(:last-child) .tm-col-m { visibility: hidden; } }
+
+/* Learning: two big numbers */
+.tm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 0; }
+.tm-pair div { padding: 12px 14px; border-radius: 12px; background: var(--md-soft); }
+.tm-pair dt { font-size: .875rem; color: var(--md-muted); }
+.tm-pair dd { margin: 4px 0 0; font-size: 1.75rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* The team */
+.tm-team { list-style: none; margin: 8px 0 0; padding: 0; }
+.tm-team li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--md-line); }
+.tm-team li:last-child { border-bottom: 0; }
+.tm-handle { display: block; font-size: .8125rem; color: var(--md-muted); }
+.tm-role { padding: 3px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 700; border: 1px solid var(--md-line); }
+.tm-role-super_admin { background: var(--md-ink); color: var(--md-card); border-color: var(--md-ink); }
+.tm-role-leader { background: var(--md-soft); color: var(--md-accent-ink); border-color: transparent; }
+
+.tm-pages { grid-column: 1 / -1; min-width: 0; }
+.tm .ld-card { background: var(--md-card); border-color: var(--md-line); }
+
+/* Who can do what */
+.tm-table-wrap { margin-top: 14px; overflow-x: auto; border-radius: 12px; border: 1px solid var(--md-line); }
+.tm-table-wrap:focus-visible { outline: 3px solid var(--md-accent); outline-offset: 2px; }
+.tm-access { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9375rem; }
+.tm-access th, .tm-access td { padding: 12px 14px; border-bottom: 1px solid var(--md-line); text-align: center; vertical-align: middle; }
+.tm-access thead th { font-size: .875rem; font-weight: 800; background: var(--md-soft); }
+.tm-access tbody th { text-align: left; font-weight: 500; line-height: 1.4; }
+.tm-access thead th:first-child { text-align: left; }
+.tm-access tr:last-child > * { border-bottom: 0; }
+.tm-access .is-you { background: color-mix(in srgb, var(--md-accent) 9%, transparent); }
+.tm-you { display: block; margin-top: 2px; font-size: .75rem; font-weight: 700; color: var(--md-accent-ink); }
+.tm-yes svg { width: 18px; height: 18px; fill: none; stroke: var(--md-accent-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.tm-no { color: var(--md-muted); }

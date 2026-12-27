@@ -2,10 +2,10 @@
 /* Points history: a step line of the running total, level thresholds as thin labelled lines, and one marker per
    result (circle quiz, square challenge, triangle blog; hollow when it earned no points). Hover, focus or tap a
    marker to read it in the line under the chart. A table with every result is there for screen readers. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fmt, pts, shortDate, SOURCE_LABEL, type HistoryPoint } from "@/lib/dashboard";
 
-const W = 720, H = 240, PL = 8, PR = 92, PT = 16, PB = 30;
+const H = 240, PL = 8, PR = 12, PT = 18, PB = 30;
 
 function Marker({ source, x, y, hollow }: { source: string; x: number; y: number; hollow: boolean }) {
   const cls = `mx-mk mx-mk-${SOURCE_LABEL[source] ? source : "other"}${hollow ? " is-hollow" : ""}`;
@@ -18,6 +18,16 @@ export function HistoryChart({ start, points, from, to, levels }: {
   start: number; points: HistoryPoint[]; from: number; to: number; levels: { level: number; min: number }[];
 }) {
   const [sel, setSel] = useState(points.length - 1);
+  // Draw at the box's real width, so text stays readable on a phone instead of shrinking with the picture.
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const last = points.at(-1)?.total ?? start;
   const next = levels.find((l) => l.min > last);
   const top = Math.max(last, next?.min ?? 0, 10) * 1.08;
@@ -40,7 +50,7 @@ export function HistoryChart({ start, points, from, to, levels }: {
   const p = points[sel];
 
   return (
-    <div className="mx-chart">
+    <div className="mx-chart" ref={box}>
       <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Running total of your points, from ${fmt(start)} to ${fmt(last)}. Each result is a marker; the table below lists them.`}>
         {ticks.map((t) => (
           <g key={t}>
@@ -50,12 +60,12 @@ export function HistoryChart({ start, points, from, to, levels }: {
         ))}
         {shownLevels.map((l) => (
           <g key={l.level}>
-            <line className="mx-thr" x1={PL} x2={W - PR + 6} y1={y(l.min)} y2={y(l.min)} />
-            <text className="mx-thr-t" x={W - PR + 10} y={y(l.min) + 4}>Level {l.level} · {fmt(l.min)}</text>
+            <line className="mx-thr" x1={PL} x2={W - PR} y1={y(l.min)} y2={y(l.min)} />
+            <text className="mx-thr-t" x={PL + 2} y={y(l.min) - 5}>Level {l.level} · {fmt(l.min)}</text>
           </g>
         ))}
         <path className="mx-line" d={d} />
-        <text className="mx-end" x={x(to) + 4} y={y(last) - 8} textAnchor="end">{fmt(last)}</text>
+        <text className="mx-end" x={x(points.at(-1)?.t ?? to) - 10} y={y(last) - 10} textAnchor="end">{fmt(last)}</text>
         {points.map((q, i) => (
           <g key={q.id} className={i === sel ? "mx-pt is-sel" : "mx-pt"} tabIndex={0} role="button"
             aria-label={`${shortDate(q.at)}, ${q.title}, ${q.points ? `${pts(q.points)}` : "took part, no points"}, total ${fmt(q.total)}`}

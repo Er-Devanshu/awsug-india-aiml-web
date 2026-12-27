@@ -49,8 +49,9 @@ export async function requireViewer(path: string, opts: { allowUnonboarded?: boo
   };
 }
 
-/** For server actions: the same checks without redirects. */
-export async function viewerForAction(): Promise<Viewer | null> {
+/** For server actions: the same checks without redirects. Like requireViewer, someone who hasn't finished the first
+    visit gets null, except where the action opts in (the first-visit form itself). */
+export async function viewerForAction(opts: { allowUnonboarded?: boolean } = {}): Promise<Viewer | null> {
   if (!loginEnabled()) return null;
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
@@ -61,5 +62,6 @@ export async function viewerForAction(): Promise<Viewer | null> {
     supabase.from("user_roles").select("role").eq("user_id", claims.sub).maybeSingle<{ role: Role }>(),
   ]);
   if (!profile) return null;
+  if (!profile.onboarded_at && !opts.allowUnonboarded) return null;
   return { supabase, userId: claims.sub, aal: claims.aal === "aal2" ? "aal2" : "aal1", freshSecondStep: hasFreshTotp(claims), profile, role: roleRow?.role ?? "member" };
 }

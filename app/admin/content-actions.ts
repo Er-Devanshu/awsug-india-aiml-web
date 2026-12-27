@@ -6,6 +6,7 @@
 import { refresh, updateTag } from "next/cache";
 import { viewerForAction, type Viewer } from "@/lib/auth";
 import { friendlyError } from "@/lib/auth-errors";
+import { isTeam } from "@/lib/leaders";
 import { checkAnnouncement, checkLearning, LEVELS, type FieldErrors, type LearningLevel } from "@/lib/content";
 import { MEMBER_SLUGS, SITE_PAGES_TAG } from "@/lib/pages";
 import { SUMMARY_MAX, TOPIC_MAX } from "@/components/admin/limits";
@@ -21,7 +22,7 @@ type Gate = { viewer: Viewer } | { error: string };
 async function staff(): Promise<Gate> {
   const viewer = await viewerForAction();
   if (!viewer) return { error: friendlyError("not_signed_in") };
-  if (viewer.role !== "admin" && viewer.role !== "leader") return { error: friendlyError("not_allowed") };
+  if (!isTeam(viewer.role)) return { error: friendlyError("not_allowed") };
   if (!viewer.freshSecondStep) return { error: STALE_STEP };
   return { viewer };
 }

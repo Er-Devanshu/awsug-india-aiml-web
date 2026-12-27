@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   describeActivity, errorHasCode, isRemoveReason, likePattern, listHref, memberSearchFilter, pageInfo, parseMemberQuery,
-  roleChangeBlocked, showingText, type Activity,
+  roleChangeBlocked, showingText, type Activity, assignableRoles, canLead, isTeam,
 } from "./leaders.ts";
 
 const act = (over: Partial<Activity>): Activity =>
@@ -10,10 +10,18 @@ const act = (over: Partial<Activity>): Activity =>
 const names = { "u-lead": "Asha Rao", "u-ravi": "Ravi Kumar" };
 
 test("roles: the last Community Leader can't step down; same role is refused", () => {
-  assert.match(roleChangeBlocked("leader", "admin", 1)!, /at least one Community Leader/);
-  assert.equal(roleChangeBlocked("leader", "member", 2), null);
-  assert.equal(roleChangeBlocked("member", "admin", 1), null);
-  assert.match(roleChangeBlocked("admin", "admin", 3)!, /already/);
+  assert.match(roleChangeBlocked("admin", "admin", "leader", 1)!, /already/);
+  assert.equal(roleChangeBlocked("member", "admin", "leader", 1), null);
+  assert.equal(roleChangeBlocked("admin", "member", "leader", 1), null);
+  // Community Leaders can't touch Community Leader or Super admin, either way.
+  assert.match(roleChangeBlocked("member", "leader", "leader", 1)!, /Only a Super admin/);
+  assert.match(roleChangeBlocked("leader", "admin", "leader", 1)!, /Only a Super admin/);
+  assert.match(roleChangeBlocked("super_admin", "leader", "leader", 2)!, /Only a Super admin/);
+  // Super admins can do all of it, but never leave the community without one.
+  assert.equal(roleChangeBlocked("member", "leader", "super_admin", 1), null);
+  assert.equal(roleChangeBlocked("leader", "super_admin", "super_admin", 1), null);
+  assert.match(roleChangeBlocked("super_admin", "leader", "super_admin", 1)!, /at least one Super admin/);
+  assert.equal(roleChangeBlocked("super_admin", "leader", "super_admin", 2), null);
 });
 
 test("error codes are found in message, details or hint", () => {
@@ -63,4 +71,14 @@ test("activity lines are plain sentences with names", () => {
   assert.equal(describeActivity(act({ action: "account_removed", targetId: "u-ravi", details: { reason: "fake_account" } }), names), "Asha Rao removed Ravi Kumar's account (reason: fake account).");
   assert.equal(describeActivity(act({ action: "account_deleted_by_owner", actorId: null, targetId: "u-x", details: {} }), names), "A member deleted their own account.");
   assert.equal(describeActivity(act({ action: "role_changed", actorId: null, targetId: "u-ravi", details: { from: "admin", to: "member" } }), names), "A deleted account changed Ravi Kumar's role from Admin to Member.");
+});
+
+test("super admin: who may lead, who is on the team, which roles each may give", () => {
+  assert.deepEqual([canLead("member"), canLead("admin"), canLead("leader"), canLead("super_admin")], [false, false, true, true]);
+  assert.deepEqual([isTeam("member"), isTeam("admin"), isTeam("leader"), isTeam("super_admin")], [false, true, true, true]);
+  assert.deepEqual(assignableRoles("leader", "member"), ["member", "admin"]);
+  assert.deepEqual(assignableRoles("leader", "leader"), []);
+  assert.deepEqual(assignableRoles("leader", "super_admin"), []);
+  assert.deepEqual(assignableRoles("super_admin", "member"), ["member", "admin", "leader", "super_admin"]);
+  assert.deepEqual(assignableRoles("admin", "member"), []);
 });

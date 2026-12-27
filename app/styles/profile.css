@@ -57,7 +57,7 @@
 .pf-hex polygon { fill: none; stroke: var(--md-line); stroke-width: 2.5; stroke-linejoin: round; transition: fill .4s, stroke .4s; }
 .pf-hex path { fill: none; stroke: var(--md-accent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .pf-hex-on polygon { fill: var(--md-soft); stroke: var(--md-accent); animation: pfLight .5s ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
-.pf-hex-label { font-size: .75rem; line-height: 1.25; color: var(--md-muted); overflow-wrap: anywhere; }
+.pf-hex-label { font-size: .75rem; line-height: 1.25; color: var(--md-muted); overflow-wrap: normal; hyphens: auto; text-align: center; }
 .pf-hex-on .pf-hex-label { color: var(--md-ink); font-weight: 700; }
 @keyframes pfLight { from { fill: transparent; stroke: var(--md-line); } }
 .pf-missing { margin-top: 16px; }
@@ -196,3 +196,5 @@
   .pf-hex polygon, .pf-switch i::after, .pf-btn { transition: none; }
   .pf-hex-on polygon { animation: none; }
 }
+.pf-team-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 10px; }
+.pf-team-links .btn { min-height: 44px; }

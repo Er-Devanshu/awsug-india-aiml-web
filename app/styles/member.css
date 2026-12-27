@@ -32,8 +32,8 @@
 .md-banner p { margin: 0; font-size: 1rem; line-height: 1.45; }
 .md-banner ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
 .md .md-banner a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--md-line); background: var(--md-card); color: var(--md-ink); font-size: .875rem; font-weight: 700; text-decoration: none; }
-.md .md-banner a[aria-current="page"] { background: var(--md-accent-ink); border-color: var(--md-accent-ink); color: #fff; }
-:where([data-theme="dark"]) .md .md-banner a[aria-current="page"] { background: #7638D6; border-color: #7638D6; }
+.md .md-banner a[aria-current="page"][href] { background: var(--md-accent-ink); border-color: var(--md-accent-ink); color: #fff; }
+:where([data-theme="dark"]) .md .md-banner a[aria-current="page"][href] { background: #7638D6; border-color: #7638D6; }
 
 /* Notices (load failure, promo) */
 .md-notice { margin: 0; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--md-line); border-left: 4px solid var(--md-accent); background: var(--md-card); font-size: 1rem; line-height: 1.5; }

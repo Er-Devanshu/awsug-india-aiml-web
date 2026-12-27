@@ -3,7 +3,8 @@
    A block with no data is left out, never shown empty. */
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Role } from "@/lib/leaders";
+import { canLead, isTeam, ROLE_LABEL, type Role } from "@/lib/leaders";
+import { ACCESS } from "@/lib/team";
 import {
   around, buildHistory, bySource, eventWhen, facts, fmt, levelProgress, pickNextUp, shortDate, SOURCE_LABEL, thresholds, windowStart,
   type DashAnnouncement, type Dashboard, type DashEvent, type LedgerRow, type LevelRow, type ProfileStep,
@@ -14,6 +15,8 @@ export type DashProps = {
   name: string; role: Role; data: Dashboard; ledger: LedgerRow[]; levels: LevelRow[]; open: string[];
   announcements: DashAnnouncement[]; event: DashEvent | null; steps: ProfileStep[]; now: number;
   loadFailed?: boolean; promoFailed?: boolean; banner?: ReactNode;
+  /** Team account (Admin, Community Leader, Super admin) with no authenticator app yet: the one step that opens their team pages. */
+  needsAuthenticator?: boolean;
 };
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -58,6 +61,21 @@ function Card({ id, title, aside, children, wide }: { id: string; title: string;
   );
 }
 
+/** For team accounts: where their team pages are and what they can do there (the same rules as the Access tab). */
+function TeamCard({ role }: { role: Role }) {
+  const can = ACCESS.filter((a) => (a.who as Role[]).includes(role) && !(a.who as Role[]).includes("member")).map((a) => a.what);
+  return (
+    <section className="mx-next" aria-labelledby="mx-next-h">
+      <h2 id="mx-next-h">Your team pages</h2>
+      <p className="mx-next-meta">As {role === "admin" ? "an Admin" : role === "super_admin" ? "a Super admin" : "a Community Leader"} you can: {can.map((c, i) => (i === 0 ? c : c.charAt(0).toLowerCase() + c.slice(1))).join("; ")}.</p>
+      <div className="mx-team-links">
+        <Link className="btn btn-hero mx-next-btn" href="/admin">Open Admin</Link>
+        {canLead(role) && <Link className="btn btn-ghost mx-next-btn" href="/leaders">Open Leaders</Link>}
+      </div>
+    </section>
+  );
+}
+
 const Shape = ({ source }: { source: string }) => (
   <svg className="mx-shape" viewBox="0 0 12 12" aria-hidden="true">
     {source === "challenge" ? <rect className={`mx-mk mx-mk-challenge`} x="1" y="1" width="10" height="10" />
@@ -71,18 +89,20 @@ export function MemberDashboard(p: DashProps) {
   const has = (slug: string) => open.includes(slug);
   const ranked = data.ranking_status === "ranked";
   const next = pickNextUp({ learningsOpen: has("learnings"), learning: data.learning, event: p.event, steps: p.steps });
-  const strip = facts(data, p.ledger, p.now, has("learnings"));
+  /* Team accounts (Admin, Community Leader, Super admin) aren't ranked: no level, points, streak or ranking blocks. */
+  const team = isTeam(p.role);
+  const strip = team ? [] : facts(data, p.ledger, p.now, has("learnings"));
 
   const from = windowStart(data.periods, p.now);
   const history = buildHistory(data.overall.points, p.ledger, from);
-  const showHistory = history.points.length >= 2;
-  const sources = bySource(p.ledger);
-  const near = ranked ? around(data.ranking_overall) : [];
-  const streakOn = data.streak && data.periods.some((x) => x.active);
+  const showHistory = !team && history.points.length >= 2;
+  const sources = team ? [] : bySource(p.ledger);
+  const near = ranked && !team ? around(data.ranking_overall) : [];
+  const streakOn = !team && data.streak && data.periods.some((x) => x.active);
   const learnNext = has("learnings") ? data.learning.next.filter((n) => !(next?.kind === "learning" && next.item.id === n.id)).slice(0, 2) : [];
   const anns = has("announcements") ? p.announcements.slice(0, 2) : [];
-  const recent = data.recent.slice(0, 5);
-  const lvl = data.overall.points > 0 ? levelProgress(data.overall) : null;
+  const recent = team ? [] : data.recent.slice(0, 5);
+  const lvl = !team && data.overall.points > 0 ? levelProgress(data.overall) : null;
   const blocks = [showHistory, sources.length >= 2, near.length > 0, streakOn, learnNext.length > 0, anns.length > 0, recent.length > 0].filter(Boolean).length;
   const profileCard = next?.kind !== "profile" && p.steps.length > 0;
 
@@ -93,13 +113,23 @@ export function MemberDashboard(p: DashProps) {
         <header className="mx-head">
           <h1>Hello, {p.name}</h1>
           {lvl && <p className="mx-head-sub">Level {data.overall.level} · {lvl.text}</p>}
-          {data.ranking_status === "team" && <p className="mx-head-sub">You&rsquo;re on the community team, so you&rsquo;re not in the rankings.</p>}
+          {team && <p className="mx-head-sub">{ROLE_LABEL[p.role]} · on the community team, so not in the rankings</p>}
         </header>
 
         {p.loadFailed && <p className="mx-note" role="status">We couldn&rsquo;t load your points just now. Refresh the page to try again.</p>}
         {p.promoFailed && <p className="mx-note" role="status">We couldn&rsquo;t save your news emails choice. You can turn it on in <Link href="/dashboard/profile">your profile</Link>.</p>}
 
-        <NextUp next={next} />
+        {p.needsAuthenticator ? (
+          <section className="mx-next" aria-labelledby="mx-next-h">
+            <h2 id="mx-next-h">Set up the authenticator app to open {p.role === "admin" ? "Admin" : "Admin and Leaders"}</h2>
+            <p className="mx-next-meta">You&rsquo;re {p.role === "admin" ? "an Admin" : p.role === "super_admin" ? "a Super admin" : "a Community Leader"}. Those pages ask for a 6-digit code from an app such as Google Authenticator or Microsoft Authenticator. It takes about two minutes.</p>
+            <Link className="btn btn-hero mx-next-btn" href="/dashboard/profile#authenticator">Set up the authenticator app</Link>
+          </section>
+        ) : team ? (
+          <TeamCard role={p.role} />
+        ) : (
+          <NextUp next={next} />
+        )}
 
         {strip.length > 0 && (
           <dl className="mx-strip">

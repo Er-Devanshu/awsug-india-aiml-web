@@ -9,7 +9,7 @@ import { checkWelcome, type WelcomeField } from "@/lib/welcome";
 export type WelcomeState = { error: string | null; fields: Partial<Record<WelcomeField, string>> };
 
 export async function completeWelcome(_prev: WelcomeState, formData: FormData): Promise<WelcomeState> {
-  const viewer = await viewerForAction();
+  const viewer = await viewerForAction({ allowUnonboarded: true });
   if (!viewer) return { error: friendlyError("not_signed_in"), fields: {} };
   if (viewer.profile.onboarded_at) redirect("/dashboard");
 

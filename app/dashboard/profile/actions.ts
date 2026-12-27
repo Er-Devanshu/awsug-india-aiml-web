@@ -86,6 +86,9 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
   await clearUploads(viewer.supabase, viewer.userId);
   const { error } = await viewer.supabase.rpc("delete_my_account");
   if (error) {
+    if (/\blast_super_admin\b/.test(`${error.message} ${error.details ?? ""} ${error.hint ?? ""}`)) {
+      return { error: "You are the only Super admin, so your account can't be deleted yet. Make someone else a Super admin first." };
+    }
     if (/\blast_leader\b/.test(`${error.message} ${error.details ?? ""} ${error.hint ?? ""}`)) {
       return { error: "You are the only Community Leader, so your account can't be deleted yet. Make someone else a leader first." };
     }

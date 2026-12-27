@@ -23,10 +23,14 @@
 .ms-dot { position: absolute; top: -2px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ms-accent); box-shadow: 0 0 0 2px var(--ms-bg); }
 .ms-form { margin: 0; }
 
-/* Inside the member area the public header keeps only its logo (to Home) and the theme lamp; the big footer goes. */
-html:has(.ms-side) .site-header :is(.np-nav, .login-btn, [aria-controls="mobile-nav"]),
-html:has(.ms-side) #mobile-nav,
+/* Inside the member area the public header keeps its logo (to Home), the public links (About, Events, Contact) and the
+   theme lamp at the right end, as on the public pages; only the Log in / Dashboard button and the big footer go.
+   From 1024px the header spans the full width so the logo lines up with the sidebar below it. */
+html:has(.ms-side) .site-header .login-btn,
 html:has(.ms-side) .ft { display: none !important; }
+@media (min-width: 1024px) {
+  html:has(.ms-side) .site-header > .wrap { max-width: none; padding-inline: 22px 32px; }
+}
 
 /* ---------- Sidebar (1024px and up) ---------- */
 .ms-side { display: none; }

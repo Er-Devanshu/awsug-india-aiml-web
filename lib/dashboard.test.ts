@@ -108,11 +108,14 @@ test("isEmpty only for a member with nothing at all", () => {
   assert.equal(isEmpty({ ...zero, recent: [{ source: "quiz", title: "q", points: 0, at: "" }] }), false);
 });
 
-test("previewAllowed: on in development or with DASHBOARD_PREVIEW=1, off in production", () => {
+test("previewAllowed: on in development or with LOCAL_PREVIEW=true, off in production", () => {
   assert.equal(previewAllowed({ NODE_ENV: "development" }), true);
   assert.equal(previewAllowed({ NODE_ENV: "production" }), false);
   assert.equal(previewAllowed({ NODE_ENV: "test" }), false);
   assert.equal(previewAllowed({}), false);
-  assert.equal(previewAllowed({ NODE_ENV: "production", DASHBOARD_PREVIEW: "1" }), true);
-  assert.equal(previewAllowed({ NODE_ENV: "production", DASHBOARD_PREVIEW: "true" }), false);
+  assert.equal(previewAllowed({ NODE_ENV: "production", LOCAL_PREVIEW: "true" }), true);
+  assert.equal(previewAllowed({ NODE_ENV: "production", LOCAL_PREVIEW: "1" }), false);
+  assert.equal(previewAllowed({ NODE_ENV: "production", DASHBOARD_PREVIEW: "1" }), false);
+  assert.equal(previewAllowed({ NODE_ENV: "production", LOCAL_PREVIEW: "true", VERCEL: "1" }), false);
+  assert.equal(previewAllowed({ NODE_ENV: "development", VERCEL: "1" }), false);
 });

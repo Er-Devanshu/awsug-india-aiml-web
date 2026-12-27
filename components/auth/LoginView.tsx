@@ -2,12 +2,13 @@
    (components/auth/LoginScene.tsx: a laptop with our logo whose screen walks through the six focus areas), and the
    sign-in card, which is usable from the first moment and never waits for motion. */
 import Link from "next/link";
+import { EmailSignIn } from "./EmailSignIn";
 import { LoginButtons } from "./LoginButtons";
 import { LoginScene } from "./LoginScene";
 import type { ProviderState } from "@/lib/providers";
 
 export function LoginView({ next, error, providers }: { next: string; error: string | null; providers: ProviderState }) {
-  const noneOpen = !providers.google && !providers.linkedin_oidc && !providers.github;
+  const noneOpen = !providers.google && !providers.linkedin_oidc && !providers.github && !providers.email;
   return (
     <div className="au lg">
       <svg className="lg-contour lg-contour-a" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
@@ -34,6 +35,7 @@ export function LoginView({ next, error, providers }: { next: string; error: str
           {error && <p className="au-error" role="alert">{error}</p>}
           {noneOpen && <p className="au-note" role="status">Member sign-in opens soon. Thanks for your patience.</p>}
           <LoginButtons next={next} providers={providers} />
+          <EmailSignIn next={next} open={providers.email} />
           <p className="lg-fine">
             We never see your password. Read our <Link href="/privacy">Privacy notice</Link> and <Link href="/code-of-conduct">Code of Conduct</Link>.
           </p>

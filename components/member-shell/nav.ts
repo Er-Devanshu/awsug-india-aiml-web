@@ -1,6 +1,6 @@
 /* Shared, plain helpers for the member shell (sidebar, phone bar, More sheet). No React, no server imports. */
 import type { memberNav } from "@/lib/content";
-import type { Role } from "@/lib/leaders";
+import { canLead, isTeam, type Role } from "@/lib/leaders";
 
 export type ShellNav = ReturnType<typeof memberNav>;
 export type ShellUser = { name: string; username: string | null; avatarUrl: string | null; role: Role; level: number | null };
@@ -26,11 +26,11 @@ export function memberLinks(nav: ShellNav): ShellLink[] {
   ];
 }
 
-/** Team links by role: admins get Admin; Community Leaders get Admin and Leaders. */
+/** Team links by role: admins get Admin; Community Leaders and Super admins get Admin and Leaders. */
 export function teamLinks(role: Role): ShellLink[] {
-  if (role === "member") return [];
+  if (!isTeam(role)) return [];
   const out: ShellLink[] = [{ key: "admin", label: "Admin", href: "/admin", icon: ICON.admin, team: true }];
-  if (role === "leader") out.push({ key: "leaders", label: "Leaders", href: "/leaders", icon: ICON.leaders, team: true });
+  if (canLead(role)) out.push({ key: "leaders", label: "Leaders", href: "/leaders", icon: ICON.leaders, team: true });
   return out;
 }
 

@@ -2,6 +2,7 @@
 /* Desktop (1024px and up) sidebar: user block, member links, Team group, Sign out. Collapsible to icons; the choice
    is kept per browser (localStorage "md-sidebar") and applied before paint by ShellFrame's inline script, via
    data-md-sidebar on <html>. Collapsed labels show as a tooltip on hover and keyboard focus. */
+import { ROLE_LABEL } from "@/lib/leaders";
 import { useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NavItem, SignOut } from "./NavItem";
@@ -56,7 +57,9 @@ export function Sidebar({ user, nav, latestAnnouncementAt, preview = false }: {
           <div className="ms-user-text ms-fold">
             <p className="ms-user-name">{user.name}</p>
             {user.username && <p className="ms-user-handle">@{user.username}</p>}
-            {user.level !== null && <p className="ms-level"><span aria-hidden="true" className="ms-level-hex" />Level {user.level}</p>}
+            {user.role !== "member"
+              ? <p className="ms-level ms-role">{ROLE_LABEL[user.role]}</p>
+              : user.level !== null && <p className="ms-level"><span aria-hidden="true" className="ms-level-hex" />Level {user.level}</p>}
           </div>
         </div>
 

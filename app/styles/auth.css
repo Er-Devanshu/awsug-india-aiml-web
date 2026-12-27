@@ -301,3 +301,18 @@
 .au-mark.is-lit .m-fil { stroke: var(--lg-accent); }
 .au-mark .m-wire { fill: none; stroke: var(--lg-line); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 8; }
 @media (prefers-reduced-motion: reduce) { .au-mark * { transition: none !important; } }
+
+/* Email sign-in on /login (components/auth/EmailSignIn.tsx) */
+.au-email { display: grid; gap: 8px; margin-top: 4px; }
+.au-email label { font-weight: 700; font-size: .9375rem; }
+.au-email input { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--lg-line, #D9CBB8); background: var(--lg-screen, #FFF8EE); color: inherit; font: inherit; }
+.au-email input:focus-visible { outline: 3px solid var(--lg-accent, #EA580C); outline-offset: 2px; }
+.au-email .au-email-btn, .au-email .au-email-again { min-height: 48px; width: 100%; justify-content: center; }
+.au-email-sent p { margin: 0; line-height: 1.5; }
+.au-or { display: flex; align-items: center; gap: 12px; margin: 6px 0 2px; font-size: .875rem; color: var(--lg-muted, #6B6157); }
+.au-or::before, .au-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+.au-code { letter-spacing: .35em; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.au-email-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.au-linkbtn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--lg-accent-strong, #C2410C); font: inherit; font-size: .9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.au-linkbtn:disabled { color: var(--lg-muted, #6B6157); text-decoration: none; cursor: default; }
+.au-linkbtn:focus-visible { outline: 3px solid var(--lg-accent, #EA580C); outline-offset: 2px; border-radius: 4px; }

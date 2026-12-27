@@ -9,9 +9,21 @@ const PAGES = [
   { href: "/dashboard/preview/learnings", label: "Learnings" },
   { href: "/dashboard/preview/ranking", label: "Ranking" },
   { href: "/dashboard/preview/profile", label: "Profile" },
+  { href: "/dashboard/preview/admin", label: "Admin" },
+  { href: "/dashboard/preview/leaders", label: "Leaders" },
+  { href: "/dashboard/preview/authenticator", label: "Authenticator" },
 ];
 
-export function PreviewBanner({ current, persona }: { current: string; persona?: Persona }) {
+/** A row of sample switches (e.g. Admin / Community Leader / Super admin) under the page links. */
+export function SampleSwitch({ label, items, current }: { label: string; items: { key: string; label: string; href: string }[]; current: string }) {
+  return (
+    <nav aria-label={label}>
+      <ul>{items.map((i) => <li key={i.key}><Link href={i.href} aria-current={i.key === current ? "page" : undefined}>{i.label}</Link></li>)}</ul>
+    </nav>
+  );
+}
+
+export function PreviewBanner({ current, persona, children }: { current: string; persona?: Persona; children?: React.ReactNode }) {
   return (
     <div className="md-banner" role="note">
       <p><strong>Preview with sample data.</strong> These numbers are not real.</p>
@@ -33,6 +45,7 @@ export function PreviewBanner({ current, persona }: { current: string; persona?:
           </ul>
         </nav>
       )}
+      {children}
     </div>
   );
 }

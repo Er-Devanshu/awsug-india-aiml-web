@@ -4,9 +4,24 @@
    signed-in person's own client. */
 import type { Viewer } from "./auth";
 
-export type Role = "member" | "admin" | "leader";
-export const ROLES: Role[] = ["member", "admin", "leader"];
-export const ROLE_LABEL: Record<Role, string> = { member: "Member", admin: "Admin", leader: "Community Leader" };
+export type Role = "member" | "admin" | "leader" | "super_admin";
+export const ROLES: Role[] = ["member", "admin", "leader", "super_admin"];
+export const ROLE_LABEL: Record<Role, string> = { member: "Member", admin: "Admin", leader: "Community Leader", super_admin: "Super admin" };
+
+/* One place for "who may do what" on screen. The database checks the same rules again. */
+/** Admin, Community Leader or Super admin: opens /admin, stays out of the ranking. */
+export const isTeam = (r: Role) => r !== "member";
+/** Community Leader or Super admin: opens /leaders, changes roles, removes member accounts, switches pages. */
+export const canLead = (r: Role) => r === "leader" || r === "super_admin";
+/** Only a Super admin gives or takes away Community Leader and Super admin. */
+export const SUPER_ONLY: Role[] = ["leader", "super_admin"];
+
+/** The roles this viewer may give someone who has `target` now (empty: they can't change this person's role). */
+export function assignableRoles(viewer: Role, target: Role): Role[] {
+  if (viewer === "super_admin") return ROLES;
+  if (viewer === "leader") return SUPER_ONLY.includes(target) ? [] : ["member", "admin"];
+  return [];
+}
 export const isRole = (v: unknown): v is Role => typeof v === "string" && (ROLES as string[]).includes(v);
 
 export type Member = {
@@ -32,7 +47,7 @@ export type Activity = {
   details: Record<string, unknown> | null;
 };
 
-export type Overview = { members: number; admins: number; leaders: number; joined30: number; onboarded: number; promo: number };
+export type Overview = { members: number; admins: number; leaders: number; superAdmins: number; joined30: number; onboarded: number; promo: number };
 
 export const REMOVE_REASONS = [
   { value: "spam", label: "Spam" },
@@ -48,10 +63,11 @@ export const PAGE_SIZE = 25;
 
 /* ---------- role changes ---------- */
 
-/** Why a role change can't be offered, or null when it can. The database checks again (last_leader). */
-export function roleChangeBlocked(current: Role, to: Role, leaderCount: number): string | null {
+/** Why a role change can't be offered, or null when it can. The database checks again (super_admin_only, last_super_admin). */
+export function roleChangeBlocked(current: Role, to: Role, viewer: Role, superCount: number): string | null {
   if (current === to) return "They already have this role.";
-  if (current === "leader" && leaderCount <= 1) return "There must always be at least one Community Leader.";
+  if (!assignableRoles(viewer, current).includes(to)) return "Only a Super admin can give or take away this role.";
+  if (current === "super_admin" && superCount <= 1) return "There must always be at least one Super admin.";
   return null;
 }
 
@@ -104,8 +120,8 @@ export const showingText = (i: PageInfo) =>
   i.total ? `Showing ${i.from}–${i.to} of ${i.total}` : "Showing 0 of 0";
 
 /** A link to the same list with the search, filter and page kept. Page 1 and empty values are left out. */
-export function listHref(base: string, q: MemberQuery): string {
-  const sp = new URLSearchParams();
+export function listHref(base: string, q: MemberQuery, keep: Record<string, string> = {}): string {
+  const sp = new URLSearchParams(keep);
   if (q.q) sp.set("q", q.q);
   if (q.role) sp.set("role", q.role);
   if (q.page > 1) sp.set("page", String(q.page));
@@ -164,19 +180,20 @@ const n = (c: number | null) => c ?? 0;
 export async function loadOverview(supabase: Supa, now = Date.now()): Promise<Overview | null> {
   const since = new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString();
   const head = { count: "exact" as const, head: true };
-  const [all, admins, leaders, joined, onboarded, promo] = await Promise.all([
+  const [all, admins, leaders, supers, joined, onboarded, promo] = await Promise.all([
     supabase.from("profiles").select("id", head),
     supabase.from("user_roles").select("user_id", head).eq("role", "admin"),
     supabase.from("user_roles").select("user_id", head).eq("role", "leader"),
+    supabase.from("user_roles").select("user_id", head).eq("role", "super_admin"),
     supabase.from("profiles").select("id", head).gte("created_at", since),
     supabase.from("profiles").select("id", head).not("onboarded_at", "is", null),
     supabase.from("profiles").select("id", head).eq("promo_opt_in", true),
   ]);
-  if ([all, admins, leaders, joined, onboarded, promo].some((r) => r.error)) return null;
-  /* People without an Admin or Community Leader role are Members, whether or not they have a user_roles row. */
+  if ([all, admins, leaders, supers, joined, onboarded, promo].some((r) => r.error)) return null;
+  /* People without a team role are Members, whether or not they have a user_roles row. */
   return {
-    members: Math.max(0, n(all.count) - n(admins.count) - n(leaders.count)),
-    admins: n(admins.count), leaders: n(leaders.count), joined30: n(joined.count), onboarded: n(onboarded.count), promo: n(promo.count),
+    members: Math.max(0, n(all.count) - n(admins.count) - n(leaders.count) - n(supers.count)),
+    admins: n(admins.count), leaders: n(leaders.count), superAdmins: n(supers.count), joined30: n(joined.count), onboarded: n(onboarded.count), promo: n(promo.count),
   };
 }
 

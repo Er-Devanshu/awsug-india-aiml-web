@@ -7,6 +7,7 @@ export function Overview({ counts }: { counts: Counts | null }) {
     ["Members", counts.members],
     ["Admins", counts.admins],
     ["Community Leaders", counts.leaders],
+    ["Super admins", counts.superAdmins],
     ["Joined in the last 30 days", counts.joined30],
     ["Finished the first visit", counts.onboarded],
     ["Said yes to news emails", counts.promo],

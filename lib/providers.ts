@@ -4,15 +4,16 @@
 import { supabaseEnv } from "./auth-config.ts";
 
 export type Provider = "google" | "linkedin_oidc" | "github";
-export type ProviderState = Record<Provider, boolean>;
-export const ALL_ON: ProviderState = { google: true, linkedin_oidc: true, github: true };
+/** The three sign-in services plus "email" (a one-time sign-in link, no password). */
+export type ProviderState = Record<Provider | "email", boolean>;
+export const ALL_ON: ProviderState = { google: true, linkedin_oidc: true, github: true, email: true };
 
 /** Reads the `external` block of the settings reply. Anything unexpected counts as "unknown" (null). */
 export function parseProviders(body: unknown): ProviderState | null {
   const ext = (body as { external?: Record<string, unknown> } | null)?.external;
   if (!ext || typeof ext !== "object") return null;
-  const on = (k: Provider) => ext[k] === true;
-  return { google: on("google"), linkedin_oidc: on("linkedin_oidc"), github: on("github") };
+  const on = (k: Provider | "email") => ext[k] === true;
+  return { google: on("google"), linkedin_oidc: on("linkedin_oidc"), github: on("github"), email: on("email") };
 }
 
 type Fetcher = (url: string, init: RequestInit & { next?: { revalidate: number } }) => Promise<Response>;
