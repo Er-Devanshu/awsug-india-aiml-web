@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { isVisible } from "@/lib/pages";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
@@ -76,7 +78,8 @@ function Person({ l, i, lead = false }: { l: (typeof leaders)[number]; i: number
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  if (!(await isVisible("about"))) notFound(); // switched off by a Community Leader
   return (
     <div className="av">
       {/* 1. Header */}

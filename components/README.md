@@ -71,6 +71,10 @@ In the tables below:
 | [`likes/StoryLoader.tsx`](likes/StoryLoader.tsx) | client | Loads the story only when it is near the screen; until then a same-sized frame with the chapter and quality names holds its place. Passes on the AWS logo path when its file exists |
 | [`likes/EventStory.tsx`](likes/EventStory.tsx) | client | The story as an endless loop, no play or pause: guests arrive, check in, listen, ask, mingle, eat, pose for the photo and leave with a thank-you gift, then the next evening begins. Visitors can jump to a chapter or do the one thing each chapter offers (open the door, scan a badge, change the slide, raise a hand, say hello, pour a chai, take the photo, hand over a gift); the loop carries on. Each walker's steps match the distance covered. Holds still off screen, in hidden tabs and after Escape; a still picture with reduced motion; one chapter per screen with swipe on phones |
 | [`likes/StoryArt.tsx`](likes/StoryArt.tsx) | shared | The drawing: the room, its effects, and ten people (Indian skin tones light to deep; shirts, kurtas, kurtis, a turban, a hijab, a wheelchair user) with where each stands or sits in every chapter. The stage screen is an opening slide with our logo and the AWS logo, which move to the top corners during the talk. No real people |
+| [`auth/`](auth/) | mixed | Sign-in screens: `LoginView` and `LoginButtons` (Google, LinkedIn, GitHub), `WelcomeForm` (first visit), `SecondStep` (authenticator code for admin and leader areas) |
+| [`dashboard/`](dashboard/) | mixed | Member home (`MemberHome`, `NotificationsList`) and profile (`ProfileScreen`, `DetailsForm`, `PhotoSection`, `RankingSwitch`, `Authenticator`, `DeleteAccount`) |
+| [`leaders/`](leaders/) | mixed | Community Leader dashboard: `Overview`, `MembersTable` with `MemberActions` (change role, remove account), `PageSwitches`, `ActivityLog`. Helpers in [`lib/leaders.ts`](../lib/leaders.ts) |
+| [`admin/AdminHome.tsx`](admin/AdminHome.tsx) | server | Admin area start: read-only member list and what comes next |
 | [`Voices.tsx`](Voices.tsx) | client | Not shown while `site.showTestimonials` is false. The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen or with the pause button before the dots. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
 
 <details>
@@ -103,7 +107,7 @@ The `/events` page is built from [`events-v2/`](events-v2/README.md): the redesi
 | [`IndiaMap.tsx`](IndiaMap.tsx) | server | India's outline with 12 glowing city dots |
 | [`about/GoalArt.tsx`](about/GoalArt.tsx) | server | The five small line illustrations beside the About goals, each looping its own small story (decorative, theme colours and `avg-*` keyframes in `about.css`, static under reduced motion) |
 | [`about/GoalMotion.tsx`](about/GoalMotion.tsx) | client | Pauses the goal drawings' loops while the list is off screen or the tab is hidden |
-| [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text, its jump chips and the "Copy email" button |
+| [`contact/`](contact/README.md) | mixed | The Contact page's FAQ text and its jump chips |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 

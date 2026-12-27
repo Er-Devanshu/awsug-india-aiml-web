@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { jsonLd, siteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { loginEnabled } from "@/lib/auth-config";
+import { PAGE_HREF, visiblePages } from "@/lib/pages";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
@@ -15,7 +17,10 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#FBF6EF" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Pages a Community Leader switched off leave the menu and footer (read without cookies, cached 5 minutes).
+  const visible = await visiblePages();
+  const on = (href: string) => visible.some((slug) => PAGE_HREF[slug] === href);
   return (
     <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
       <body>
@@ -23,9 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteSchema)} />
         <a href="#main" className="skip">Skip to content</a>
-        <SiteHeader />
+        <SiteHeader nav={site.nav.filter((n) => on(n.href))} login={loginEnabled()} />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteFooter coc={on("/code-of-conduct")} />
       </body>
     </html>
   );

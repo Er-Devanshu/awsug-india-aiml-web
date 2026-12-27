@@ -1,4 +1,6 @@
 import { fetchMeetupEvents } from "@/lib/meetup";
+import { notFound } from "next/navigation";
+import { isVisible } from "@/lib/pages";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
 import { getPastEvents } from "@/lib/meetup-page";
 import { coverFor, goingFor } from "@/lib/event-images";
@@ -56,6 +58,7 @@ const JS_FLAG = `document.documentElement.classList.add("evx2-js")`;
  * footer. Everything it adds is scoped to the root .evx2, so no other page changes.
  */
 export default async function EventsPage() {
+  if (!(await isVisible("events"))) notFound(); // switched off by a Community Leader
   const [raw, pastList] = await Promise.all([fetchMeetupEvents(), getPastEvents()]);
   // Feed events carry their Meetup "going" count as attendees (like components/StatsBar.tsx), so one that ends keeps its
   // RSVPs in Past. Upcoming sessions never show it (components/events-v2/EventRow.tsx).

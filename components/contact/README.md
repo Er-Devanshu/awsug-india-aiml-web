@@ -27,7 +27,6 @@
 |---|---|---|
 | [`topics.ts`](topics.ts) | data | `FAQ_GROUPS` (the three groups, in order) and `FAQ` (15 questions, each naming its group). Answers are lists of text and links. `faqText()` and `FAQ_PLAIN` give the plain text for the FAQ structured data |
 | [`FaqJump.tsx`](FaqJump.tsx) | client | The jump chips, one per group with its question count. Plain anchor links; the chip of the group in view is marked `aria-current` |
-| [`CopyEmail.tsx`](CopyEmail.tsx) | client | A button that copies the contact email and says "Copied" for two seconds. It appears only when `contactEmail` is set in [`lib/site.ts`](../../lib/site.ts) |
 
 ## 🧰 Editing the FAQ
 

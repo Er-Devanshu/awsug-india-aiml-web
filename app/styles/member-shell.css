@@ -1,0 +1,145 @@
+/* Member shell (/dashboard, /admin, /leaders and the local preview): a fixed left sidebar from 1024px, collapsible
+   to icons (data-md-sidebar="collapsed" on <html>, set before paint), and a bottom bar with a More sheet below 1024px.
+   Both themes: every rule whose colours change at night has its :where([data-theme="dark"]) twin. Motion: only the
+   collapse slides, only after a click, and never with reduced motion. Print shows the page alone. Prefix .ms-. */
+.ms-frame {
+  --ms-w: 256px;
+  --ms-bg: #FFFDF9; --ms-line: #E6DCD0; --ms-ink: #17130F; --ms-muted: #5B5249;
+  --ms-accent: #EA580C; --ms-accent-ink: #C2410C; --ms-soft: #FFF1E3; --ms-hover: #F6EDE2; --ms-on-accent: #fff;
+  --ms-bar-h: 64px;
+}
+:where([data-theme="dark"]) .ms-frame {
+  --ms-bg: #13213F; --ms-line: #2C4070; --ms-ink: #F5F5F7; --ms-muted: #B9C4DC;
+  --ms-accent: #CB8CFF; --ms-accent-ink: #D3A6FF; --ms-soft: #1F3360; --ms-hover: #1A2B52; --ms-on-accent: #0F1C35;
+}
+:root[data-md-sidebar="collapsed"] .ms-frame { --ms-w: 76px; }
+/* A preview page inside the dashboard layout draws its own frame; the outer one adds no room. */
+.ms-frame:has(.ms-frame) > .ms-main { padding-left: 0; padding-bottom: 0; }
+
+.ms-sr, .ms-frame .ms-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ms-main { min-width: 0; }
+.ms-ic { width: 22px; height: 22px; flex: none; }
+.ms-ic-wrap { position: relative; display: inline-flex; flex: none; }
+.ms-dot { position: absolute; top: -2px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ms-accent); box-shadow: 0 0 0 2px var(--ms-bg); }
+.ms-form { margin: 0; }
+
+/* Inside the member area the public header keeps only its logo (to Home) and the theme lamp; the big footer goes. */
+html:has(.ms-side) .site-header :is(.np-nav, .login-btn, [aria-controls="mobile-nav"]),
+html:has(.ms-side) #mobile-nav,
+html:has(.ms-side) .ft { display: none !important; }
+
+/* ---------- Sidebar (1024px and up) ---------- */
+.ms-side { display: none; }
+@media (min-width: 1024px) {
+  .ms-main { padding-left: var(--ms-w); }
+  :root[data-ms-anim] .ms-main { transition: padding-left .22s var(--ease-brand); }
+  .ms-side {
+    display: block; position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: var(--ms-w);
+    padding-top: 76px; background: var(--ms-bg); border-right: 1px solid var(--ms-line); color: var(--ms-ink);
+  }
+  :root[data-ms-anim] .ms-side { transition: width .22s var(--ease-brand); }
+  .ms-side-in { height: 100%; display: flex; flex-direction: column; gap: 18px; padding: 22px 14px 16px; overflow-y: auto; overscroll-behavior: contain; }
+
+  .ms-user { display: flex; align-items: center; gap: 12px; padding: 4px 6px 14px; border-bottom: 1px solid var(--ms-line); min-width: 0; }
+  .ms-user-text { min-width: 0; }
+  .ms-av { flex: none; width: 46px; aspect-ratio: .866; padding: 2px; background: linear-gradient(160deg, #FFB066, var(--ms-accent)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  :where([data-theme="dark"]) .ms-av { background: linear-gradient(160deg, #E5CAFF, var(--ms-accent)); }
+  .ms-av-in { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; background: var(--ms-soft); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .ms-av-in img { width: 100%; height: 100%; object-fit: cover; }
+  .ms-av-in span { font-size: 1.25rem; font-weight: 800; color: var(--ms-accent-ink); }
+  .ms-user-name { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .ms-user-handle { margin: 2px 0 0; font-size: .8125rem; color: var(--ms-muted); overflow-wrap: anywhere; }
+  .ms-level { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 3px 10px 3px 6px; border-radius: 999px; background: var(--ms-soft); color: var(--ms-accent-ink); font-size: .8125rem; font-weight: 800; }
+  .ms-level-hex { width: 12px; height: 14px; background: var(--ms-accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+
+  .ms-nav { display: grid; gap: 18px; }
+  .ms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .ms-group { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--ms-line); }
+  .ms-group-h { margin: 0; padding: 0 12px; font-size: .875rem; font-weight: 700; color: var(--ms-muted); }
+  .ms-foot { margin-top: auto; display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--ms-line); }
+
+  .ms-link {
+    position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px;
+    border: 0; border-radius: 12px; background: none; color: var(--ms-ink); font: inherit; font-size: .9375rem; font-weight: 600;
+    text-align: left; text-decoration: none; cursor: pointer;
+  }
+  .ms-link:hover { background: var(--ms-hover); }
+  .ms-link[aria-current="page"] { background: var(--ms-soft); color: var(--ms-accent-ink); font-weight: 800; }
+  .ms-link[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: var(--ms-accent); }
+  .ms-link:focus-visible { outline: 3px solid var(--ms-accent); outline-offset: 1px; }
+  .ms-link-off { color: var(--ms-muted); cursor: default; }
+  .ms-link-off:hover { background: none; }
+  .ms-label { min-width: 0; overflow-wrap: anywhere; }
+  .ms-toggle { color: var(--ms-muted); }
+  .ms-toggle .ms-ic { transition: none; }
+
+  /* Collapsed: icons only; the name and group title stay for screen readers; labels appear as a tooltip. */
+  :root[data-md-sidebar="collapsed"] .ms-side-in { padding-inline: 12px; overflow: visible; }
+  :root[data-md-sidebar="collapsed"] .ms-user { justify-content: center; padding-inline: 0; }
+  :root[data-md-sidebar="collapsed"] .ms-fold { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :root[data-md-sidebar="collapsed"] .ms-group-h { padding: 0; }
+  :root[data-md-sidebar="collapsed"] .ms-link { justify-content: center; padding-inline: 0; }
+  :root[data-md-sidebar="collapsed"] .ms-toggle .ms-ic { transform: scaleX(-1); }
+  :root[data-md-sidebar="collapsed"] .ms-link .ms-label {
+    position: absolute; left: calc(100% + 12px); top: 50%; z-index: 2; translate: 0 -50%; padding: 7px 12px; border-radius: 10px;
+    background: var(--ms-ink); color: var(--ms-bg); font-size: .875rem; font-weight: 700; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  :root[data-md-sidebar="collapsed"] .ms-link:is(:hover, :focus-visible) .ms-label { opacity: 1; }
+}
+
+/* ---------- Bottom bar and More sheet (below 1024px) ---------- */
+.ms-bar { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; background: var(--ms-bg); border-top: 1px solid var(--ms-line); padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left)); }
+.ms-bar-list { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.ms-bar-list > li { min-width: 0; display: flex; }
+.ms-bar-list .ms-form { display: flex; flex: 1; }
+.ms-bar-link {
+  flex: 1; min-width: 0; min-height: var(--ms-bar-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 4px; border: 0; background: none; color: var(--ms-muted); font: inherit; font-size: .75rem; font-weight: 700; line-height: 1.2;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.ms-bar-link .ms-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-bar-link .ms-ic-wrap { padding: 3px 14px; border-radius: 999px; }
+.ms-bar-link:is([aria-current="page"], [data-current]) { color: var(--ms-accent-ink); }
+.ms-bar-link:is([aria-current="page"], [data-current]) .ms-ic-wrap { background: var(--ms-soft); }
+.ms-bar-link:focus-visible { outline: 3px solid var(--ms-accent); outline-offset: -3px; border-radius: 12px; }
+.ms-bar-link.ms-link-off { opacity: .7; cursor: default; }
+@media (max-width: 1023.98px) {
+  .ms-main { padding-bottom: calc(var(--ms-bar-h) + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) { .ms-bar { display: none; } }
+
+.ms-sheet {
+  margin: auto 0 0; width: 100%; max-width: 100%; max-height: min(85dvh, 640px); padding: 0; border: 0; border-radius: 22px 22px 0 0;
+  background: var(--ms-bg); color: var(--ms-ink); box-shadow: 0 -10px 40px rgb(23 19 15 / .18);
+}
+.ms-sheet::backdrop { background: rgb(23 19 15 / .45); }
+:where([data-theme="dark"]) .ms-sheet { box-shadow: 0 -10px 40px rgb(5 10 25 / .5); }
+:where([data-theme="dark"]) .ms-sheet::backdrop { background: rgb(5 10 25 / .6); }
+@media (min-width: 640px) { .ms-sheet { left: 0; right: 0; max-width: 560px; margin-inline: auto; } }
+.ms-sheet-in { display: grid; gap: 14px; padding: 14px max(16px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.ms-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ms-sheet-h { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.ms-sheet-x { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--ms-line); border-radius: 12px; background: none; color: var(--ms-ink); cursor: pointer; }
+.ms-sheet-x:focus-visible { outline: 3px solid var(--ms-accent); outline-offset: 2px; }
+.ms-sheet .ms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ms-sheet .ms-group { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--ms-line); }
+.ms-sheet .ms-group-h { margin: 0; padding: 0 12px; font-size: .875rem; font-weight: 700; color: var(--ms-muted); }
+.ms-sheet-foot { padding-top: 12px; border-top: 1px solid var(--ms-line); }
+.ms-sheet-link {
+  position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 10px 12px;
+  border: 0; border-radius: 12px; background: none; color: var(--ms-ink); font: inherit; font-size: 1rem; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer;
+}
+.ms-sheet-link:hover { background: var(--ms-hover); }
+.ms-sheet-link[aria-current="page"] { background: var(--ms-soft); color: var(--ms-accent-ink); font-weight: 800; }
+.ms-sheet-link:focus-visible { outline: 3px solid var(--ms-accent); outline-offset: 1px; }
+.ms-sheet-link.ms-link-off { color: var(--ms-muted); cursor: default; }
+
+/* ---------- Reduced motion and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ms-main, .ms-side, .ms-link .ms-label { transition: none !important; }
+}
+@media print {
+  .ms-side, .ms-bar, .ms-sheet { display: none !important; }
+  .ms-main { padding: 0 !important; }
+}

@@ -9,8 +9,10 @@ export const site = {
   contactEmail: "awsusergroupindiaaiml@gmail.com",
   /* The Meetup Pro network the group belongs to (our Meetup page links to it; checked 10 Dec 2026). */
   network: { name: "Global AWS User Group Community", url: "https://www.meetup.com/pro/global-aws-user-group-community/" },
-  /** Header "Log in" button. Stays hidden while href is empty; set it (e.g. "/login") when the login page exists. */
-  login: { label: "Log in", href: "" as string },
+  /* The footer's community link: AWS's own page listing User Groups worldwide. */
+  awsCommunity: { name: "Part of the Global AWS Community", url: "https://builder.aws.com/community/user-groups" },
+  /** Header "Log in" button text. It shows only while member sign-in is on (lib/auth-config.ts). */
+  login: { label: "Log in", href: "/login" },
   nav: [
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },

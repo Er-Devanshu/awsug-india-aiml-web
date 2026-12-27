@@ -8,10 +8,17 @@ import { AnimatedLogo } from "./AnimatedLogo";
 import { ThemeLamp } from "./ThemeLamp";
 import { NavPill, isCurrentPath } from "./header-nav/NavPill";
 
-export function SiteHeader() {
+type NavItem = { label: string; href: string };
+
+/** `nav` is the menu after page switches (app/layout.tsx); `login` is false while member sign-in is off. */
+export function SiteHeader({ nav = site.nav, login = false }: { nav?: readonly NavItem[]; login?: boolean }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Signed in? A Supabase session cookie is enough to swap "Log in" for "Your dashboard"; the pages themselves check properly.
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => { if (login) setSignedIn(/(?:^|;\s*)sb-[^=]+-auth-token/.test(document.cookie)); }, [login, path]);
+  const account = signedIn ? { label: "Your dashboard", href: "/dashboard" } : site.login;
   const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -47,10 +54,10 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <NavPill items={site.nav} path={path} />
+        <NavPill items={nav} path={path} />
         <div className="flex h-full items-center justify-self-end gap-3">
           <ThemeLamp />
-          {site.login.href && <Link href={site.login.href} className="login-btn login-bar">{site.login.label}</Link>}
+          {login && <Link href={account.href} className="login-btn login-bar">{account.label}</Link>}
           <button ref={menuButton} type="button" className="inline-flex size-11 items-center justify-center rounded-[10px] border border-sand text-ink md:hidden"
             aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <Icon name={open ? "close" : "menu"} className="size-[22px]" />
@@ -60,10 +67,10 @@ export function SiteHeader() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-sand bg-cream px-4 pb-5 pt-2 md:hidden">
-          {site.nav.map((n) => (
+          {nav.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={isCurrentPath(path, n.href) ? "page" : undefined} className="np-sheet-link block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
           ))}
-          {site.login.href && <Link href={site.login.href} onClick={() => setOpen(false)} className="login-btn mt-3 w-full">{site.login.label}</Link>}
+          {login && <Link href={account.href} onClick={() => setOpen(false)} className="login-btn mt-3 w-full">{account.label}</Link>}
         </nav>
       )}
     </header>

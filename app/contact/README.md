@@ -49,10 +49,7 @@ Only the image for the current theme is shown and downloaded. The other one load
 
 ## 🧰 Turning on the email
 
-Set `contactEmail` in [`lib/site.ts`](../../lib/site.ts). Then:
-
-- the Email button becomes a real link. Until then it shows "soon";
-- the address appears under the buttons with a "Copy email" button ([`CopyEmail`](../../components/contact/CopyEmail.tsx)).
+Set `contactEmail` in [`lib/site.ts`](../../lib/site.ts). The Email button then becomes a real "email us" link; until then it shows "soon". The address itself is never shown as text.
 
 > [!NOTE]
 > The Meetup, LinkedIn and Instagram hover colours are the one place blue and purple appear in the light theme. The Product Owner asked for them.

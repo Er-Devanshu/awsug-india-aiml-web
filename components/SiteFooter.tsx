@@ -3,30 +3,57 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { AnimatedLogo } from "./AnimatedLogo";
-import { SocialButtons } from "./SocialButtons";
+import { BrandIcon } from "./BrandIcon";
 import { NewTab } from "@/components/NewTab";
+import { Icon } from "./Icon";
 
-/** Compact footer, one row: logo; centred copyright, network and "developed and maintained by our team" line; Code of Conduct and social icons (icons left out on /contact, which shows them big). */
-export function SiteFooter() {
-  const onContact = usePathname() === "/contact";
+const FOLLOW = ["Meetup", "Instagram", "LinkedIn"];
+
+/** Compact footer. Top row: logo and the Global AWS Community link | Code of Conduct and "Follow us" with Meetup,
+ *  Instagram and LinkedIn in a row (left out on /contact, which shows them big). Then one slim credit line.
+ *  The Code of Conduct link follows its page switch (coc comes from app/layout.tsx). */
+export function SiteFooter({ coc = true }: { coc?: boolean }) {
+  const path = usePathname();
+  const onContact = path === "/contact";
+  const socials = [...site.socials].sort((a, b) => FOLLOW.indexOf(a.label) - FOLLOW.indexOf(b.label));
   return (
     <footer className="ft">
       <div className="wrap">
-        <div className="ft-row">
-          <Link href="/" className="ft-logo" aria-label={`${site.name}, home`}>
-            <AnimatedLogo className="logo-bold logo-on-dark h-[40px] w-[36px]" />
-            <span><b>AWS User Group</b> <span>India · AI/ML</span></span>
-          </Link>
-          <p className="ft-line" suppressHydrationWarning>
-            © {new Date().getFullYear()} AWS User Group India AI/ML · Part of the{" "}
-            <a href={site.network.url} target="_blank" rel="noopener">{site.network.name}<NewTab /></a>
-            <span>Developed and maintained by our team.</span>
-          </p>
+        <div className="ft-top">
+          <div className="ft-brand">
+            <Link href="/" className="ft-logo" aria-label={`${site.name}, home`}>
+              <AnimatedLogo className="logo-bold logo-on-dark h-[36px] w-[32px]" />
+              <span><b>AWS User Group</b> <span>India · AI/ML</span></span>
+            </Link>
+            <a className="ft-aws" href={site.awsCommunity.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="globe" className="ft-aws-ic" />
+              <span>{site.awsCommunity.name}</span>
+              <Icon name="arrow" className="ft-aws-go" />
+              <NewTab />
+            </a>
+          </div>
           <div className="ft-end">
-            <Link href="/code-of-conduct" className="ft-coc">Code of Conduct</Link>
-            {!onContact && <SocialButtons iconOnly tone="dark" className="ft-soc" />}
+            {coc && <Link href="/code-of-conduct" className="ft-coc" aria-current={path === "/code-of-conduct" ? "page" : undefined}>Code of Conduct</Link>}
+            {!onContact && (
+              <div className="ft-follow">
+                <h2 id="ft-follow-h" className="ft-follow-h">Follow us</h2>
+                <ul className="ft-soc" aria-labelledby="ft-follow-h">
+                  {socials.map((s) => (
+                    <li key={s.label}>
+                      <a className={`ft-soc-a ft-soc-${s.icon}`} href={s.href} target="_blank" rel="noopener noreferrer">
+                        <span className="ft-soc-ic"><BrandIcon name={s.icon} className="size-[15px]" /></span>
+                        <span className="ft-soc-name">{s.label}</span><NewTab />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
+        <p className="ft-base" suppressHydrationWarning>
+          © {new Date().getFullYear()} · Developed and maintained by the <span className="ft-nb">AWS User Group India AI/ML</span> team
+        </p>
       </div>
     </footer>
   );

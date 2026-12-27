@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { isVisible } from "@/lib/pages";
 import Link from "next/link";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
-import { CopyEmail } from "@/components/contact/CopyEmail";
 import { FAQ, FAQ_GROUPS, FAQ_PLAIN, type FaqSegment } from "@/components/contact/topics";
 import { FaqJump } from "@/components/contact/FaqJump";
 import { SocialButtons } from "@/components/SocialButtons";
@@ -23,7 +24,8 @@ export const metadata = pageMeta("/contact", "Contact and FAQ: join or speak · 
  * the water and a "community inbox" chat card whose messages arrive one by one. Everything holds still under reduced motion. Then the FAQ:
  * a sticky side (title, one line, jump chips per group, a Meetup link) and the questions as cards, grouped as in topics.ts.
  */
-export default function ContactPage() {
+export default async function ContactPage() {
+  if (!(await isVisible("contact"))) notFound(); // switched off by a Community Leader
   return (
     <div className="cx">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(FAQ_PLAIN))} />
@@ -36,9 +38,6 @@ export default function ContactPage() {
               write to us about a talk, a venue, a partnership or anything else.
             </p>
             <SocialButtons email className="cx-soc" />
-            {site.contactEmail && (
-              <p className="cx-mail"><CopyEmail email={site.contactEmail} /></p>
-            )}
           </div>
         </div>
         <div className="cx-art">

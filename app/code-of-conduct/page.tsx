@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { notFound } from "next/navigation";
+import { isVisible } from "@/lib/pages";
 import { join } from "node:path";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
@@ -97,7 +99,8 @@ function Body({ s }: { s: Section }) {
   }
 }
 
-export default function CodeOfConductPage() {
+export default async function CodeOfConductPage() {
+  if (!(await isVisible("code-of-conduct"))) notFound(); // switched off by a Community Leader
   const { meta, sections } = load();
   return (
     <div className="cc">

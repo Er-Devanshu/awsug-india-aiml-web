@@ -45,12 +45,6 @@
 :where([data-theme="dark"]) .cx-soc .soc { box-shadow: 0 14px 30px -20px rgba(3,8,20,.45); }
 .cx-soc .soc-ic { width: 21px; height: 21px; }
 .soc-list.cx-soc { gap: 8px; }
-.cx-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 0; }
-.cx-mail a { font-size: clamp(1.125rem, 1.5vw, 1.5rem); font-weight: 700; color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; overflow-wrap: anywhere; }
-.cx-copy { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--color-ink); background: rgba(255,253,249,.7); font: inherit; font-size: .9375rem; font-weight: 700; color: var(--color-ink); cursor: pointer; }
-:where([data-theme="dark"]) .cx-copy { background: rgba(22,38,74,.7); }
-.cx-copy:hover { background: #fff; }
-:where([data-theme="dark"]) .cx-copy:hover { background: #2C4070; }
 /* FAQ: a sticky side (title, line, jump chips, Meetup link) beside the questions, grouped, as raised cards.
    Open card: accent bar on the left and a plus that becomes a minus (the vertical stroke shrinks; nothing rotates).
    Opening animates height where ::details-content and interpolate-size exist; elsewhere it opens at once. */

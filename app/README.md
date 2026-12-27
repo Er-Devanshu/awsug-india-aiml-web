@@ -43,6 +43,14 @@
 | `/events` | [`events/page.tsx`](events/page.tsx) | Title beside a changing stack of past banners, the next session as a ticket with a live countdown, upcoming and past sessions with tabs, search and a format filter, then "What to expect" on stock photos. [Details](events/README.md) |
 | `/contact` | [`contact/page.tsx`](contact/page.tsx) | "Let's talk.", four contact buttons, skyline image and FAQ. [Details](contact/README.md) |
 | `/challenges` | [`challenges/page.tsx`](challenges/page.tsx) | Hidden for now: not in the menu, and the address leads to Home. [Details](challenges/README.md) |
+| `/login` | [`login/page.tsx`](login/page.tsx) | Sign in with Google, LinkedIn or GitHub. Callback and sign-out live in [`auth/`](auth/) |
+| `/welcome` | [`welcome/page.tsx`](welcome/page.tsx) | First visit: confirm name, pick a username, 18-or-over answer, agree to the Code of Conduct and Privacy notice |
+| `/dashboard` | [`dashboard/page.tsx`](dashboard/page.tsx) | Member home and [`/dashboard/profile`](dashboard/profile/page.tsx) (details, photo, rankings, authenticator app, delete account) |
+| `/admin` | [`admin/page.tsx`](admin/page.tsx) | Admins and leaders, with an authenticator code from the last 12 hours: read-only member list |
+| `/leaders` | [`leaders/page.tsx`](leaders/page.tsx) | Community Leaders, with an authenticator code from the last 12 hours: overview, members and roles, page switches, activity log |
+| `/privacy` | [`privacy/page.tsx`](privacy/page.tsx) | Draft privacy notice. Not in the menu; linked from sign-in and the first visit |
+
+The signed-in pages above (all but `/privacy`) answer "page not found" unless member sign-in is on: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_LOGIN_ENABLED=true` (see [`.env.example`](../.env.example)). [`../proxy.ts`](../proxy.ts) refreshes the session on those routes only, so the public pages stay static.
 | `/code-of-conduct` | [`code-of-conduct/page.tsx`](code-of-conduct/page.tsx) | The community rules, read from [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md). [Details](code-of-conduct/README.md) |
 | Any broken link | [`not-found.tsx`](not-found.tsx) | "Page not found", with buttons to Meetup and home |
 | `/robots.txt` | [`robots.ts`](robots.ts) | Allows all crawlers and points to the sitemap |

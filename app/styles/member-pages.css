@@ -1,0 +1,77 @@
+/* Member pages (/dashboard/announcements, /dashboard/learnings, /dashboard/ranking and their previews), prefix .mp-.
+   Colours come from the --md-* variables on .md (member.css, light then dark), so both themes follow; any colour
+   that isn't a variable has its :where([data-theme="dark"]) twin. Nothing moves except what member.css already
+   does (the progress bar grows once); reduced motion is static there. */
+
+.mp-wrap { max-width: 1080px; }
+.mp-head { display: grid; gap: 8px; }
+.mp-title { margin: 0; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; overflow-wrap: anywhere; }
+.mp-intro { margin: 0; max-width: 46rem; font-size: 1.0625rem; line-height: 1.55; color: var(--md-muted); }
+
+/* Empty states */
+.mp-empty { margin: 0; }
+.mp-empty-hex { flex: none; width: 28px; height: 32px; }
+.mp-empty-hex polygon { fill: var(--md-soft); stroke: var(--md-accent); stroke-width: 2; stroke-linejoin: round; }
+
+/* ---------- Announcements ---------- */
+.mp-anns { display: grid; gap: 16px; }
+.mp-ann { display: grid; gap: 10px; }
+.mp-ann-pinned { border-color: var(--md-accent); box-shadow: inset 4px 0 0 var(--md-accent); }
+.mp-ann-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .9375rem; color: var(--md-muted); }
+.mp-ann-h { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.mp-ann-body { max-width: 46rem; }
+.mp-ann-body p { margin: 0 0 .75em; font-size: 1.0625rem; line-height: 1.65; overflow-wrap: anywhere; }
+.mp-ann-body p:last-child { margin-bottom: 0; }
+.mp-ann-actions { margin-top: 4px; }
+.mp-pin { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: var(--md-soft); color: var(--md-accent-ink); font-size: .8125rem; font-weight: 800; }
+.mp-pin polygon { fill: var(--md-accent); }
+.md a.mp-btn { color: #FFFDF9; }
+:where([data-theme="dark"]) .md a.mp-btn { color: var(--md-card); }
+.mp-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Learnings ---------- */
+.mp-lsum .md-bar { max-width: 40rem; }
+.mp-lcounts { margin-top: 16px; max-width: 22rem; }
+.mp-filters { display: grid; gap: 12px; }
+.mp-filter { display: grid; gap: 6px; }
+.mp-filter-l { font-size: .9375rem; font-weight: 700; color: var(--md-muted); }
+.mp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mp-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--md-line); background: var(--md-card); color: var(--md-ink); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; }
+.mp-chip:hover { border-color: var(--md-accent); }
+.mp-chip[aria-pressed="true"] { background: var(--md-accent-ink); border-color: var(--md-accent-ink); color: #FFFDF9; }
+:where([data-theme="dark"]) .mp-chip[aria-pressed="true"] { background: var(--md-accent); border-color: var(--md-accent); color: var(--md-card); }
+.mp-chip:focus-visible, .mp-textbtn:focus-visible { outline: 3px solid var(--md-accent); outline-offset: 2px; }
+.mp-count { margin: 0; font-size: .9375rem; color: var(--md-muted); }
+.mp-llist { margin: 0; }
+.mp-litem { background: var(--md-card); padding: 18px; }
+.mp-ltitle { font-size: 1.0625rem; }
+.mp-lsummary { margin: 10px 0 0; font-size: .9375rem; line-height: 1.55; color: var(--md-muted); }
+.mp-lstate { margin: 10px 0 0; font-size: .875rem; font-weight: 800; color: var(--md-accent-ink); }
+.mp-textbtn { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--md-accent-ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (min-width: 768px) { .mp-llist { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); } }
+
+/* ---------- Ranking ---------- */
+.mp-board-sub { margin-top: 0; font-size: 1rem; }
+.mp-rank { width: 100%; border-collapse: separate; border-spacing: 0 2px; font-variant-numeric: tabular-nums; }
+.mp-rank thead th { padding: 0 12px 6px; font-size: .8125rem; font-weight: 700; color: var(--md-muted); text-align: left; }
+.mp-rank thead th:first-child { width: 56px; }
+.mp-rank thead th:last-child, .mp-rank-pts { text-align: right; }
+.mp-rank td, .mp-rank tbody th { padding: 6px 12px; height: 48px; text-align: left; font-weight: 400; border-block: 1px solid transparent; }
+.mp-rank tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--md-line) 28%, transparent); }
+.mp-rank tbody > tr > :first-child { border-radius: 12px 0 0 12px; border-left: 1px solid transparent; }
+.mp-rank tbody > tr > :last-child { border-radius: 0 12px 12px 0; border-right: 1px solid transparent; }
+.mp-rank .mp-me > *, .mp-rank tbody tr.mp-me:nth-child(even) > * { background: var(--md-soft); border-color: var(--md-accent); }
+.mp-rank-pts { font-weight: 800; white-space: nowrap; }
+.mp-rank-own::before { content: "…"; display: table-row; line-height: 1.6; padding-left: 22px; color: var(--md-muted); }
+
+@media (max-width: 480px) {
+  .mp-rank td, .mp-rank tbody th { padding: 6px 8px; }
+  .mp-rank thead th { padding: 0 8px 6px; }
+}
+
+/* Fixes over shared rules: right-aligned bold points; usernames wrap only when they must; the current preview
+   banner link keeps readable text (the general .md link colour rule is more specific than the banner's). */
+.mp-rank .mp-rank-pts { text-align: right; font-weight: 800; }
+.mp-rank .mdr-user { overflow-wrap: break-word; word-break: normal; }
+.mp-rank tbody th { width: 100%; }
+.md .md-banner a[aria-current="page"]:not(.btn) { color: #fff; }
