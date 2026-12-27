@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="skip">Skip to content</a>
         <SiteHeader nav={site.nav.filter((n) => on(n.href))} login={loginEnabled()} />
         <main id="main">{children}</main>
-        <SiteFooter coc={on("/code-of-conduct")} />
+        <SiteFooter coc={on("/code-of-conduct")} privacy={on("/privacy")} />
       </body>
     </html>
   );

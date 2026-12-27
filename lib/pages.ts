@@ -9,6 +9,7 @@ export const TODAY_PAGES = ["home", "about", "events", "contact", "code-of-condu
 /** Public pages only (used by the header menu and the sitemap). Member pages are never listed here. */
 export const PAGE_HREF: Record<string, string> = {
   home: "/", about: "/about", events: "/events", contact: "/contact", "code-of-conduct": "/code-of-conduct",
+  privacy: "/privacy", // footer link and sitemap only when switched on; the header menu lists site.nav, which has no /privacy
 };
 
 /** Page-switch slugs of the signed-in member pages, exactly as in site_pages. Each lives at /dashboard/<slug>. */

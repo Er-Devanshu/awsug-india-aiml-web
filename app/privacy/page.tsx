@@ -6,17 +6,20 @@ import { site } from "@/lib/site";
    member sign-in is switched on, because it is only words. */
 export const metadata: Metadata = {
   title: "Privacy notice · AWS User Group India AI/ML",
-  description: "What we save when you sign in as a member, why, who can see it, where it is kept and how to delete it.",
+  description: "What we save when you sign in as a member, why, who can see it, and how to delete it.",
   robots: { index: false, follow: false },
 };
 
 const SAVED = [
-  "Your email address, and your full name as your sign-in service (Google, LinkedIn or GitHub) shares it or as you type it on your first visit, and your photo: the one from your sign-in service or one you upload. You can change or remove it at any time",
+  "Your email address",
+  "Your full name, as your sign-in service shares it or as you type it on your first visit",
+  "Your photo: the one from your sign-in service or one you upload. You can change or remove it at any time.",
   "The username you pick",
   "The dates you agreed to the Code of Conduct and to this notice",
   "Your role in the community",
   "When you joined and when you were last active",
   "Whether you said yes to news and offers by email, and when you last changed that",
+  "Courses you start or finish, and any points you earn",
 ];
 const OPTIONAL = ["Your city", "Whether you are a student, a professional or something else", "How much AWS experience you have", "Topics you are interested in", "A link to your LinkedIn profile"];
 
@@ -55,7 +58,7 @@ export default function PrivacyPage() {
             <ul className="au-pv-list">{SAVED.map((t) => <li key={t}>{t}</li>)}</ul>
             <h3 className="au-pv-h3">Only if you choose to add them</h3>
             <ul className="au-pv-list is-optional">{OPTIONAL.map((t) => <li key={t}>{t}</li>)}</ul>
-            <p>We never see your password. You sign in with Google, LinkedIn or GitHub, or with a one-time code we email you.</p>
+            <p>We never see your password. You sign in with another service, such as GitHub, or with a code or sign-in link we email you.</p>
             <p>
               When you sign in, our login service also keeps which of these you used and the basic details it shares (your
               name, email, photo and username there), when you signed in, and, for each device you are signed in on, its IP
@@ -74,7 +77,7 @@ export default function PrivacyPage() {
 
           <Sec n={2}>
             <div className="au-pv-cards">
-              <div className="au-pv-card"><b>Everyone</b><p>Sees only your username, on rankings and blogs.</p></div>
+              <div className="au-pv-card"><b>Other members</b><p>Only your username and points, on rankings, and only if you choose to appear.</p></div>
               <div className="au-pv-card"><b>Our community team</b><p>Only our small community team can use your details, and only to run the community.</p></div>
             </div>
           </Sec>
@@ -88,7 +91,7 @@ export default function PrivacyPage() {
           </Sec>
 
           <Sec n={5}>
-            <p>You can change your details at any time in <b>Profile</b>. To leave, go to <b>Profile → Delete account</b>: this deletes your login, your profile and your notifications.</p>
+            <p>You can change your details at any time in <b>My profile</b>. To leave, go to <b>My profile</b>, then <b>Leave the community</b>: this deletes your login, your profile, your team role if you have one, your points and your course progress. It deletes your account on this website only and doesn&rsquo;t remove you from our Meetup group.</p>
           </Sec>
 
           <Sec n={6}>

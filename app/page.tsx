@@ -11,7 +11,7 @@ import { formatKpi } from "@/lib/format";
 export async function generateMetadata() {
   const members = formatKpi((await getCommunity()).members, "members").full;
   return pageMeta("/", "AWS User Group India AI/ML: free AI/ML meetups on AWS",
-    `A free, official AWS User Group of ${members} members learning AI, ML and generative AI on AWS, led by the community. Join online sessions and in-person meetups across India.`);
+    `${site.tagline} A free, official AWS User Group of ${members} members, with virtual and in-person AI/ML events across India.`);
 }
 
 // Events come live from Meetup, re-read every 5 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).

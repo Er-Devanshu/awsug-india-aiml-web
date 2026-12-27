@@ -43,7 +43,8 @@ The site serves an identical copy from [`public/images/brand/aws-logo-for-light.
 ## 📍 Where it appears
 
 - Home, "What our events feel like": on the stage screen of the event story, beside our own logo (ours larger), and in the screen's top-right corner during the talk. The screen is a light projected slide in both themes, because this file is the version for light backgrounds.
-- Nowhere else. Swag in the same drawing carries only our own emblem.
+- Log in (/login): the logo is drawn in points of light, as one of the pictures the member lights form, at Devanshu's request (27 Dec 2026). The shape is taken from this file unchanged; the letters are white and the smile AWS orange (#FF9900), as on the AWS logo for dark backgrounds.
+- Nowhere else. Swag in the event story drawing carries only our own emblem.
 
 ## 📜 Background
 

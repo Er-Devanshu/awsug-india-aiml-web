@@ -7,12 +7,12 @@
    - every class below is unique to this page (.evx-, .evq, .evc, .evd, .evk, .evv-, .ui-btn, .ui-input, .g-swash);
      the shared cover and calendar classes use .evv-*;
    - element rules (headings, focus ring, .mono) are written under .evx2.
-   The fonts (Bricolage Grotesque, JetBrains Mono, Caveat) come from components/events-v2/fonts.ts, loaded only here.
+   The fonts (JetBrains Mono, Caveat; headings use the site's Inter) come from components/events-v2/fonts.ts, loaded only here.
    The page colour stays the original's (--color-cream: cream by day, navy at night) so the header and footer meet it. */
 
 /* ---------- Tokens ---------- */
 .evx2 {
-  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif; /* the site's own heading face, as on every other page */
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease-brand: cubic-bezier(.2,.7,.2,1);
   --ease-snap: cubic-bezier(.3,1.3,.5,1);
@@ -121,6 +121,17 @@
 .ui-btn--ghost { color: var(--text); background: transparent; }
 .ui-btn--ghost:hover { background: color-mix(in oklab, var(--text) 7%, transparent); }
 .ui-btn--ghost:active { transform: translateY(1px); }
+/* Same as the rest of the site (base.css .btn, hero.css .btn-hero / .btn-outline-light): flat primary in the brand
+   colour with a soft glow, a light outline secondary, 12px corners and the site's Inter headings (--font-display). */
+.ui-btn--lg { border-radius: 12px; padding: 16px 28px; }
+.ui-btn--primary, .ui-btn--primary:active { color: #fff; background: var(--color-orange-700); box-shadow: 0 14px 30px -12px rgba(242,122,26,.75); }
+.ui-btn--primary:hover { background: #A93A0B; transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(242,122,26,.75); }
+:where([data-theme="dark"]) .ui-btn--primary, :where([data-theme="dark"]) .ui-btn--primary:active { box-shadow: 0 14px 30px -12px rgba(162,90,245,.75); }
+:where([data-theme="dark"]) .ui-btn--primary:hover { background: #6429C0; box-shadow: 0 14px 30px -12px rgba(162,90,245,.75); }
+.ui-btn--primary:active { transform: translateY(1px); }
+.ui-btn--secondary, .ui-btn--secondary:active { color: var(--color-ink); background: #fff; border-color: #E6DCD0; box-shadow: none; }
+.ui-btn--secondary:hover { color: var(--color-ink); border-color: var(--color-orange-500); transform: translateY(-2px); box-shadow: none; }
+:where([data-theme="dark"]) .ui-btn--secondary, :where([data-theme="dark"]) .ui-btn--secondary:active { background: #16264A; border-color: #2C4070; }
 .ui-input { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--r-control); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: inherit; }
 .ui-input:hover { border-color: var(--text-2); }
 .ui-input::placeholder { color: var(--text-3); }
@@ -137,6 +148,7 @@
 /* ---------- The page (cover and calendar classes are .evv-*) ---------- */
 .evx { overflow-x: clip; }
 .evx-h2 { margin: 0; overflow-wrap: break-word; font-family: var(--font-display); font-size: clamp(2.25rem, 1.3rem + 3vw, 4.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -.04em; color: var(--text); text-wrap: balance; }
+.evx-intro-n { font-weight: 700; color: var(--text); white-space: nowrap; }
 .evx-intro { margin: 12px 0 0; max-width: 46ch; font-size: clamp(1.0625rem, .95rem + .35vw, 1.375rem); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .evx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px, 2.4vw, 40px); }
 
@@ -272,6 +284,7 @@
 .evc-chips svg { flex: none; color: var(--accent); }
 .evc-chips b { color: var(--text); }
 .evc-chips .evc-where { color: var(--text); }
+.evc-chips .evc-held { color: var(--text); }
 .evc-chips .evc-lv { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
 .evc-cal { position: relative; z-index: 2; margin-top: auto; padding-top: 6px; }
 
@@ -314,6 +327,11 @@
   .evk--talks .evk-plate { position: absolute; left: var(--inset); bottom: var(--inset); width: fit-content; max-width: min(31rem, calc(100% - 2 * var(--inset))); padding: 3.25rem clamp(1.5rem, 2vw, 2rem) clamp(1.375rem, 1.8vw, 1.875rem); border-radius: calc(var(--r-game) - 6px); box-shadow: var(--elev-3); }
 }
 .evk-note { margin: 1rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--text-2); }
+.evk-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 1.25rem 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--text); }
+.evk-next-a { display: inline-flex; align-items: center; gap: 6px; min-height: 2.75rem; font-weight: 700; color: var(--accent); }
+.evk-next-ic { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-brand); }
+.evk-next-a:hover .evk-next-ic { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .evk-next-ic { transition: none; } .evk-next-a:hover .evk-next-ic { transform: none; } }
 /* One response: the photo leans in a little on hover. One reveal: the three rise in, in turn, on entering view. */
 @media (prefers-reduced-motion: no-preference) {
   .evk { transition: opacity .6s var(--ease-brand), translate .7s var(--ease-brand); transition-delay: calc(var(--i, 0) * 110ms); }

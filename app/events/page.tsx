@@ -1,6 +1,8 @@
 import { fetchMeetupEvents } from "@/lib/meetup";
 import { notFound } from "next/navigation";
-import { isVisible } from "@/lib/pages";
+import { visiblePages } from "@/lib/pages";
+import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { fromMeetup, fromPast, splitEvents, type EventItem } from "@/lib/events";
 import { getPastEvents } from "@/lib/meetup-page";
 import { coverFor, goingFor } from "@/lib/event-images";
@@ -19,8 +21,8 @@ import { BrushSwash } from "@/components/events-v2/art";
 import { eventsFonts } from "@/components/events-v2/fonts";
 import "../styles/events-v2.css";
 
-export const metadata = pageMeta("/events", "AWS AI/ML events and meetups in India, online and in person",
-  "Upcoming and past AWS User Group India AI/ML events: online sessions and meetups on generative AI, agents, ML and data on AWS. See dates and RSVP.");
+export const metadata = pageMeta("/events", "AWS AI/ML events in India, virtual and in-person",
+  "Upcoming and past AWS User Group India AI/ML events: virtual and in-person events on generative AI, agents, ML and data on AWS. See dates and RSVP.");
 
 // Upcoming events come live from Meetup, re-read every 5 minutes (REFRESH.events in lib/refresh.ts; keep the two equal).
 export const revalidate = 300;
@@ -38,7 +40,7 @@ const formats = [
     sizes: "(min-width: 1024px) 60vw, (min-width: 768px) 92vw, 100vw",
   },
   {
-    id: "build", title: "Hands-on sessions", text: "Build along on your own laptop, step by step.", icon: "laptop",
+    id: "build", title: "Hands-on sessions", text: "Build along on your laptop, or just follow along.", icon: "laptop",
     photo: { src: "/images/v3/hands-on-photo.webp", width: 1600, height: 1067, alt: "People working on laptops around a shared table" },
     sizes: "(min-width: 1024px) 40vw, (min-width: 768px) 46vw, 9rem",
   },
@@ -58,7 +60,8 @@ const JS_FLAG = `document.documentElement.classList.add("evx2-js")`;
  * footer. Everything it adds is scoped to the root .evx2, so no other page changes.
  */
 export default async function EventsPage() {
-  if (!(await isVisible("events"))) notFound(); // switched off by a Community Leader
+  const visible = await visiblePages();
+  if (!visible.includes("events")) notFound(); // switched off by a Community Leader
   const [raw, pastList] = await Promise.all([fetchMeetupEvents(), getPastEvents()]);
   // Feed events carry their Meetup "going" count as attendees (like components/StatsBar.tsx), so one that ends keeps its
   // RSVPs in Past. Upcoming sessions never show it (components/events-v2/EventRow.tsx).
@@ -85,7 +88,7 @@ export default async function EventsPage() {
         <div className="wrap evx-hero-row">
           <section className="evx-hero-copy" aria-labelledby="evx-title">
             <h1 id="evx-title" className="evx-h1"><span className="evx-h1-word">Events<BrushSwash className="evx-h1-paint" /></span></h1>
-            <p className="evx-lede">Talks, hands-on builds and the occasional in-person meetup, open to anyone in India.</p>
+            <p className="evx-lede">Talks, hands-on builds and meetups, virtual and in-person, open to anyone in India.</p>
           </section>
           <div className="evx-hero-more">
             {deck.length > 0 && <HeroDeck cards={deck} />}
@@ -113,7 +116,7 @@ export default async function EventsPage() {
         <div className="wrap">
           <div className="evk-head">
             <h2 id="evx-kinds-title" className="evx-h2 evx-kinds-h">What to expect</h2>
-            <p className="evk-intro"><span>Three kinds of session.</span> <span>Most so far have been online.</span></p>
+            <p className="evk-intro"><span>Three kinds of session.</span> <span>Virtual and in-person, across India.</span></p>
           </div>
           <InView as="ul" className="evk-grid">
             {formats.map((f, i) => (
@@ -130,6 +133,9 @@ export default async function EventsPage() {
             ))}
           </InView>
           <p className="evk-note">Stock photos, not from our sessions.</p>
+          {visible.includes("contact") && (
+            <p className="evk-next">Have something to share? <Link href="/contact#faq-taking-part" className="evk-next-a">Apply to speak <Icon name="arrow" className="evk-next-ic" /></Link></p>
+          )}
         </div>
       </section>
     </div>

@@ -22,12 +22,15 @@
 .mx-strip b { color: var(--md-ink); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 
 /* Blocks */
-.mx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+/* Cards in a row share its height (stretch), so uneven cards leave no holes. */
+.mx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: stretch; }
 .mx-card { min-width: 0; padding: clamp(18px, 2.4vw, 24px); border-radius: 18px; background: var(--md-card); border: 1px solid var(--md-line); scroll-margin-top: 120px; }
 .mx-card.is-wide { grid-column: 1 / -1; }
 .mx-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .mx-card h2 { margin: 0; font-weight: 800; font-size: 1.125rem; line-height: 1.3; }
-.md .mx-more { font-size: .9375rem; display: inline-flex; align-items: center; min-height: 44px; }
+.md .mx-more { font-size: .9375rem; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+/* The chart's screen-reader table is a real <table>, which cannot shrink to 1px, so it widened the page on small phones. Anchor it off the left edge instead. */
+.mx-chart table.sr-only { left: auto; right: 100%; }
 .mx-text { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; }
 .mx-small { margin: 8px 0 0; font-size: .875rem; color: var(--md-muted); }
 
@@ -35,11 +38,11 @@
 .mx-chart { margin-top: 12px; }
 .mx-chart svg { display: block; width: 100%; height: 240px; overflow: visible; }
 .mx-gl { stroke: var(--mx-grid); stroke-width: 1; }
-.mx-axis { fill: var(--md-muted); font-size: 12px; }
+.mx-axis { fill: var(--md-muted); font-size: .75rem; }
 .mx-thr { stroke: var(--md-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
-.mx-thr-t { fill: var(--md-muted); font-size: 12px; }
+.mx-thr-t { fill: var(--md-muted); font-size: .75rem; }
 .mx-line { fill: none; stroke: var(--md-ink); stroke-width: 2.25; stroke-linejoin: round; }
-.mx-end { fill: var(--md-ink); font-size: 13px; font-weight: 800; }
+.mx-end { fill: var(--md-ink); font-size: .8125rem; font-weight: 800; }
 .mx-mk { stroke: var(--md-card); stroke-width: 1.5; }
 .mx-mk-quiz { fill: var(--mx-quiz); } .mx-mk-challenge { fill: var(--mx-challenge); } .mx-mk-blog { fill: var(--mx-blog); } .mx-mk-other { fill: var(--md-muted); }
 .mx-mk.is-hollow { fill: var(--md-card); stroke-width: 2; }
@@ -51,7 +54,8 @@
 .mx-readout b { color: var(--md-ink); }
 .mx-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 10px 0 0; font-size: .8125rem; color: var(--md-muted); }
 .mx-shape { width: 12px; height: 12px; flex: none; }
-.mx-key .mx-shape:not(:first-child) { margin-left: 8px; }
+.mx-key > span { display: inline-flex; align-items: center; gap: 4px; }
+.mx-key > span + span { margin-left: 8px; }
 
 /* Around you */
 .mx-rank { list-style: none; margin: 8px 0 0; padding: 0; }

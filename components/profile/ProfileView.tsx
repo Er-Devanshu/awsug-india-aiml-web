@@ -29,7 +29,7 @@ import { friendlyError } from "@/lib/auth-errors";
 import { pts } from "@/lib/dashboard";
 import { canLead, type Role } from "@/lib/leaders";
 import {
-  CITY_MAX, EXPERIENCE_LABEL, MAX_TOPICS, NAME_MAX, OCCUPATION_LABEL, TOPICS, completeness as countDetails,
+  CITY_MAX, EXPERIENCE_LABEL, MAX_TOPICS, NAME_MAX, OCCUPATION_LABEL, TOPICS, profileDetails, type DetailKey,
   validateDetails, type DetailsField, type Experience, type Occupation,
 } from "@/lib/profile";
 import { USERNAME_RULE } from "@/lib/welcome";
@@ -62,6 +62,10 @@ type Errors = Partial<Record<DetailsField, string>>;
 const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
 const PREVIEW_SAVED = "Saved (preview only)";
 const CHECK = "Please check the fields marked above.";
+/** Where each detail's "Still to add" link jumps to. */
+const TARGET: Record<DetailKey, string> = {
+  city: "pf-city", occupation: "pf-occ", aws_experience: "pf-exp", topics: "pf-topics", linkedin_url: "pf-li", avatar_url: "pf-upload",
+};
 
 /** Scrolls to a field and puts the cursor in it; for a group (topics) its first choice. */
 function jumpTo(id: string) {
@@ -109,23 +113,12 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
 
   const check = useUsernameCheck(about.username, aboutSaved.username, preview);
 
-  /* The six details counted by completeness() in lib/profile.ts, same order, counted from saved values so a hexagon
-     lights when the detail is really kept. */
-  const steps: Step[] = useMemo(() => {
-    const saved = {
-      city: aboutSaved.city || null, occupation: learnSaved.occupation || null, aws_experience: learnSaved.aws_experience || null,
-      topics: learnSaved.topics, linkedin_url: learnSaved.linkedin_url || null, avatar_url: avatar,
-    };
-    const one = (k: keyof typeof saved) => countDetails({ city: null, occupation: null, aws_experience: null, topics: [], linkedin_url: null, avatar_url: null, [k]: saved[k] }).filled === 1;
-    return [
-      { key: "city", label: "City", done: one("city"), target: "pf-city" },
-      { key: "occupation", label: "What you do", done: one("occupation"), target: "pf-occ" },
-      { key: "aws_experience", label: "AWS experience", done: one("aws_experience"), target: "pf-exp" },
-      { key: "topics", label: "Topics", done: one("topics"), target: "pf-topics" },
-      { key: "linkedin_url", label: "LinkedIn", done: one("linkedin_url"), target: "pf-li" },
-      { key: "avatar_url", label: "Photo", done: one("avatar_url"), target: "pf-upload" },
-    ];
-  }, [aboutSaved.city, learnSaved, avatar]);
+  /* The six details from profileDetails() in lib/profile.ts (the same list the dashboard counts), from saved values
+     so a hexagon lights when the detail is really kept. */
+  const steps: Step[] = useMemo(() => profileDetails({
+    city: aboutSaved.city || null, occupation: learnSaved.occupation || null, aws_experience: learnSaved.aws_experience || null,
+    topics: learnSaved.topics, linkedin_url: learnSaved.linkedin_url || null, avatar_url: avatar,
+  }).map((d) => ({ ...d, target: TARGET[d.key] })), [aboutSaved.city, learnSaved, avatar]);
 
   const say = (k: Key, s: Status) => setStatus((cur) => ({ ...cur, [k]: s }));
   const start = (k: Key) => { setBusy((b) => ({ ...b, [k]: true })); say(k, null); };
@@ -182,7 +175,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
     const on = k === "seen" ? show : promo;
     const okText = k === "seen"
       ? (on ? "Your username will be shown on rankings." : "Your username won't be shown on rankings.")
-      : (on ? "We'll email you about events, quizzes, challenges and offers." : "We won't email you news and offers.");
+      : (on ? "We'll email you about events, news and offers." : "We won't email you news and offers.");
     const commit = () => (k === "seen" ? setShowSaved(on) : setPromoSaved(on));
     if (preview) { commit(); say(k, { kind: "ok", text: PREVIEW_SAVED }); return; }
     start(k);
@@ -210,7 +203,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           <HexSteps steps={steps} onJump={jumpTo} />
         </header>
 
-        <Section id="pf-about" title="About you" sub="Your full name stays private. Others see your username."
+        <Section id="pf-about" title="About you" sub="Other members see your username, never your full name."
           dirty={dirty.about} saving={busy.about} status={status.about} onSave={saveAboutSection}>
           <div className="pf-field">
             <label htmlFor="pf-name">Full name</label>
@@ -220,7 +213,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </div>
           <div className="pf-field">
             <label htmlFor="pf-username">Username</label>
-            <p id="pf-username-rule" className="pf-hint">{USERNAME_RULE} Shown next to your progress on public rankings and blogs.</p>
+            <p id="pf-username-rule" className="pf-hint">{USERNAME_RULE} Shown next to your points on rankings, if you choose to appear.</p>
             <div className="pf-at">
               <span aria-hidden="true">@</span>
               <input id="pf-username" value={about.username}
@@ -250,7 +243,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </div>
         </Section>
 
-        <Section id="pf-learn" title="Your learning" sub="Helps the team plan events, quizzes and learning picks that suit you."
+        <Section id="pf-learn" title="Your learning" sub="Helps the team plan events and courses that suit you."
           dirty={dirty.learn} saving={busy.learn} status={status.learn} onSave={saveLearnSection}>
           <div className="pf-row">
             <div className="pf-field">
@@ -299,7 +292,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
         {team && (
           <section className="pf-card" aria-labelledby="pf-team-h">
             <h2 id="pf-team-h" className="pf-h2">Your team role</h2>
-            <p className="pf-sub">You&rsquo;re {role === "admin" ? "an Admin" : role === "super_admin" ? "a Super admin" : "a Community Leader"}. Team accounts aren&rsquo;t ranked, because the team writes the quizzes and challenges.</p>
+            <p className="pf-sub">You&rsquo;re {role === "admin" ? "an Admin" : role === "super_admin" ? "a Super admin" : "a Community Leader"}. Team accounts aren&rsquo;t ranked.</p>
             <div className="pf-team-links">
               <Link className="btn btn-hero" href={preview ? "/dashboard/preview/admin" : "/admin"}>Open Admin</Link>
               {canLead(role) && <Link className="btn btn-ghost" href={preview ? "/dashboard/preview/leaders" : "/leaders"}>Open Leaders</Link>}
@@ -318,13 +311,13 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
               <span className="pf-rank-pts">{pts(points)}</span>
             </div>
           </div>
-          <Switch id="pf-show" checked={show} onChange={setShow} disabled={busy.seen} label="Show my username on public rankings"
+          <Switch id="pf-show" checked={show} onChange={setShow} disabled={busy.seen} label="Show my username on member rankings"
             hint="When this is off, you still see your own progress, but others won't see you on rankings." />
         </Section>}
 
         <Section id="pf-email" title="Emails" dirty={dirty.email} saving={busy.email} status={status.email} onSave={() => saveSwitch("email")}>
           <Switch id="pf-promo" checked={promo} onChange={setPromo} disabled={busy.email}
-            label="Email me about events, quizzes, challenges and offers" hint="You can turn this off whenever you like." />
+            label="Email me about events, news and offers" hint="You can turn this off whenever you like." />
         </Section>
 
         <PhotoSection avatarUrl={avatar} name={about.full_name} loginPhoto={loginPhoto} userId={userId} preview={preview} onChange={setAvatar} />

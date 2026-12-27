@@ -1,5 +1,6 @@
 "use client";
-/* The first-visit form. Hints show as people type; the server checks everything again on save. */
+/* The first-visit form: full name, username, the two agreements and the optional news and offers box.
+   The username hint updates as people type; the server checks everything again on save. */
 import { AuthMark } from "./AuthMark";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
@@ -46,7 +47,7 @@ export function WelcomeForm({ fullName, username }: { fullName: string; username
   const userError = f.username ?? (check.state === "invalid" || check.state === "taken" ? check.text : null);
 
   return (
-    <form action={formAction} className="au-card au-welcome" noValidate>
+    <form action={formAction} className="lg-card au-welcome wl-card" noValidate>
       <AuthMark steps={3} done={[name.trim() !== "", check.state === "free" || (user !== "" && user === username), coc && privacy].filter(Boolean).length} />
       {state.error && <p className="au-error" role="alert">{state.error}</p>}
 
@@ -59,7 +60,7 @@ export function WelcomeForm({ fullName, username }: { fullName: string; username
 
       <div className="au-field">
         <label htmlFor="au-user">Username</label>
-        <p id="au-user-rule" className="au-muted au-small">{USERNAME_RULE} Shown next to your progress on public rankings and blogs.</p>
+        <p id="au-user-rule" className="au-muted au-small">{USERNAME_RULE} Shown next to your points on rankings, if you choose to appear.</p>
         <input id="au-user" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={20}
           value={user} onChange={(e) => setUser(e.target.value.toLowerCase())}
           aria-invalid={!!userError} aria-describedby={`au-user-rule au-user-live${f.username ? " au-user-err" : ""}`} />
@@ -78,11 +79,11 @@ export function WelcomeForm({ fullName, username }: { fullName: string; username
 
       <fieldset className="au-field au-choice au-optional">
         <legend>News and offers <span className="au-muted">(optional)</span></legend>
-        <label className="au-tick"><input type="checkbox" name="promo" checked={promo} onChange={(e) => setPromo(e.target.checked)} /> <span>Yes, email me about events, quizzes, challenges and offers from the community. I can change this at any time.</span></label>
+        <label className="au-tick"><input type="checkbox" name="promo" checked={promo} onChange={(e) => setPromo(e.target.checked)} /> <span>Email me about events, news and offers. I can change this at any time.</span></label>
       </fieldset>
 
       <div className="au-actions">
-        <button type="submit" className="btn btn-hero" disabled={pending}>{pending ? "Saving…" : "Finish and go to my dashboard"}</button>
+        <button type="submit" className="btn wl-submit" disabled={pending}>{pending ? "Saving…" : "Finish and go to my dashboard"}</button>
       </div>
     </form>
   );

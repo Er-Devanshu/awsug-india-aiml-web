@@ -1,6 +1,8 @@
 // Site content for Release 1. Facts are Confirmed unless marked otherwise.
 export const site = {
   name: "AWS User Group India AI/ML",
+  /** The group's tagline, approved by Devanshu on 27 Dec 2026 for use across the site. */
+  tagline: "Come curious. Build AI on AWS. Pass it on.",
   meetupUrl: "https://www.meetup.com/awsaimlindia/",
   /* The live address, used by robots.txt, sitemap.xml and link previews. Set NEXT_PUBLIC_SITE_URL in Vercel's
      environment variables (e.g. https://awsug-india-aiml-web.vercel.app); until then it's the local dev address. */
@@ -25,9 +27,9 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/aws_ug_india_aiml/", icon: "instagram" },
   ],
   /* Home KPI strip fallback: members and rating are read hourly from the Meetup group page (lib/meetup-page.ts);
-     these hand-entered values (checked 2026-12-25) show only if that page can't be read.
+     these hand-entered values (checked 2026-12-27) show only if that page can't be read.
      lib/format.ts rounds members for display (3,121 -> 3,100+ / 3.1K+; 3,195 -> 3,200+). */
-  community: { members: 3329, rating: 4.6, ratings: 87 },
+  community: { members: 3369, rating: 4.6, ratings: 87 },
   /* Home testimonials ("In their words"). Off until real quotes are collected with members' permission;
      while off, the section, its quotes and its images are not on the page at all. */
   showTestimonials: false,

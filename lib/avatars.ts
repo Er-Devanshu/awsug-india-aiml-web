@@ -20,3 +20,15 @@ export async function emptyAvatarFolder(bucket: AvatarBucket, userId: string): P
     return false;
   }
 }
+
+/** Self-delete order: the account first, the photos only once that worked. If the account can't be deleted (for
+ *  example the last Super admin), every photo stays. `photosCleared` is false when files may be left behind. */
+export async function deleteAccountThenPhotos<E>(
+  deleteAccount: () => PromiseLike<{ error: E | null }>,
+  bucket: AvatarBucket,
+  userId: string,
+): Promise<{ error: E | null; photosCleared: boolean }> {
+  const { error } = await deleteAccount();
+  if (error) return { error, photosCleared: false };
+  return { error: null, photosCleared: await emptyAvatarFolder(bucket, userId) };
+}

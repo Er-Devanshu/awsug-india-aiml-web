@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isVisible } from "@/lib/pages";
+import { visiblePages } from "@/lib/pages";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
@@ -30,7 +31,7 @@ const GOALS = [
 /* What makes us different. "Others" describes AWS User Groups in general, fairly. */
 const COMPARE = [
   { icon: "target", label: "Primary focus", us: "AI, ML, GenAI and data on AWS", them: "The full range of AWS topics" },
-  { icon: "globe", label: "Reach", us: "All of India, mostly online", them: "Usually one city or region" },
+  { icon: "globe", label: "Reach", us: "All of India, virtual and in person", them: "Usually one city or region" },
   { icon: "code", label: "Content format", us: "Hands-on demos and real use cases", them: "Talks across many AWS services" },
   { icon: "users", label: "Community profile", us: "Builders, data scientists, ML engineers and students", them: "AWS developers of every kind" },
   { icon: "layers", label: "Approach", us: "Practitioner-led, with members teaching members", them: "Varies from group to group" },
@@ -38,7 +39,7 @@ const COMPARE = [
 ];
 
 const PRESENCE = [
-  { icon: "calendar", title: "Events across India", text: "Online sessions that anyone in India can join" },
+  { icon: "calendar", title: "Events across India", text: "Virtual and in-person events that anyone in India can join" },
   { icon: "users", title: "Diverse community", text: "Students, career changers, researchers and engineers" },
   { icon: "handshake", title: "Collaborations", text: "Companies and colleges can host or support a session" },
   { icon: "pin", title: "Expanding presence", text: "More in-person meetups where members gather" },
@@ -79,7 +80,8 @@ function Person({ l, i, lead = false }: { l: (typeof leaders)[number]; i: number
 }
 
 export default async function AboutPage() {
-  if (!(await isVisible("about"))) notFound(); // switched off by a Community Leader
+  const visible = await visiblePages();
+  if (!visible.includes("about")) notFound(); // switched off by a Community Leader
   return (
     <div className="av">
       {/* 1. Header */}
@@ -89,7 +91,7 @@ export default async function AboutPage() {
             <h1 className="av-h1">AWS User Group <span>India – AI/ML</span></h1>
             <p className="av-lede">
               AWS User Group India AI/ML is a free, official AWS User Group for AI and machine learning, led by the community and supported by AWS. Builders, learners
-              and practitioners from across India meet here, mostly online, to learn from each other and share what they build.
+              and practitioners from across India meet here, at virtual and in-person events, to learn from each other and share what they build.
             </p>
           </div>
           <Reveal className="av-head-art" delay={120}><AboutSkyline /></Reveal>
@@ -138,6 +140,9 @@ export default async function AboutPage() {
               </ol>
               </GoalMotion>
               </Reveal>
+              {visible.includes("contact") && (
+                <p className="av-next">Want to speak or host? <Link href="/contact#faq-taking-part" className="link-arrow link-tap">Talk to us <Icon name="arrow" className="arrow size-4" /></Link></p>
+              )}
             </div>
           </Reveal>
         </div>
@@ -173,7 +178,8 @@ export default async function AboutPage() {
         <div className="wrap av-pres">
           <Reveal className="av-pres-copy">
             <h2 id="av-presence" className="av-h2">A growing community <em>across India</em></h2>
-            <p className="av-body">Most sessions are online, so you can join from any city in India.</p>
+            <p className="av-body">Join our virtual events from any city in India, or meet us in person.</p>
+            {visible.includes("events") && <p className="av-next"><Link href="/events" className="link-arrow link-tap">See our sessions <Icon name="arrow" className="arrow size-4" /></Link></p>}
           </Reveal>
           <Reveal className="av-map" delay={100}>
             <IndiaMap />

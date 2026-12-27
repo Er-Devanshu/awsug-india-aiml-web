@@ -3,6 +3,8 @@
    pure helpers that decide what the dashboard shows, and clearly labelled SAMPLE data for the local-only preview.
    Pure: no Supabase imports, so it can be tested with node. */
 
+import { profileDetails, type DetailsSource } from "./profile.ts";
+
 export type Level = { points: number; level: number; level_starts_at: number; next_level_at: number | null };
 export type Period = { starts_on: string; quiz: number; challenge: number; blog: number; active: boolean };
 export type Streak = { current: number; best: number; done_this_period: boolean; period_ends_on: string };
@@ -222,15 +224,9 @@ export function gapText(r: Ranking): string | null {
   return null;
 }
 
-/** Profile details still missing that the member can add. The photo comes from the sign-in account, so it is not a step. */
-export function profileSteps(p: { city: string | null; occupation: string | null; aws_experience: string | null; topics: string[] | null; linkedin_url: string | null }): ProfileStep[] {
-  const steps: ProfileStep[] = [];
-  if (!p.city?.trim()) steps.push({ key: "city", label: "Your city" });
-  if (!p.occupation) steps.push({ key: "occupation", label: "What you do" });
-  if (!p.aws_experience) steps.push({ key: "aws", label: "Your AWS experience" });
-  if (!(p.topics?.length)) steps.push({ key: "topics", label: "Topics you like" });
-  if (!p.linkedin_url) steps.push({ key: "linkedin", label: "Your LinkedIn" });
-  return steps;
+/** Profile details still missing, from the same list the profile page counts (photo included). */
+export function profileSteps(p: DetailsSource): ProfileStep[] {
+  return profileDetails(p).filter((d) => !d.done).map(({ key, label }) => ({ key, label }));
 }
 
 export type Fact = { key: string; value: string; context?: string };
@@ -255,7 +251,7 @@ export function facts(d: Dashboard, ledger: LedgerRow[], now: number, learningsO
     out.push({ key: "challenge", value: `${ordinal(d.ranking_challenge.my_place)} of ${fmt(d.ranking_challenge.ranked_members)}`, context: "in challenges" });
   }
   if (learningsOpen && d.learning.done > 0) {
-    out.push({ key: "learning", value: `${fmt(d.learning.done)} of ${fmt(d.learning.published)}`, context: "learnings done" });
+    out.push({ key: "learning", value: `${fmt(d.learning.done)} of ${fmt(d.learning.published)}`, context: "courses done" });
   }
   return out;
 }
@@ -400,9 +396,9 @@ export const SAMPLES: Record<Persona, Dashboard> = { newToday: zeroDash(), month
 /** The rest of what each persona's dashboard needs (ledger, levels, open sections, announcements, event, profile steps). */
 export const SAMPLE_EXTRAS: Record<Persona, SampleExtras> = {
   newToday: { ledger: [], levels: SAMPLE_LEVELS, open: [], announcements: [], event: SAMPLE_EVENT, now: SAMPLE_NOW,
-    steps: profileSteps({ city: null, occupation: null, aws_experience: null, topics: null, linkedin_url: null }) },
+    steps: profileSteps({ city: null, occupation: null, aws_experience: null, topics: null, linkedin_url: null, avatar_url: null }) },
   month: { ledger: MONTH_LEDGER, levels: SAMPLE_LEVELS, open: ["announcements", "learnings", "ranking"], announcements: SAMPLE_ANN, event: SAMPLE_EVENT, now: SAMPLE_NOW,
-    steps: profileSteps({ city: "Sample city", occupation: "student", aws_experience: null, topics: null, linkedin_url: null }) },
+    steps: profileSteps({ city: "Sample city", occupation: "student", aws_experience: null, topics: null, linkedin_url: null, avatar_url: null }) },
   active: { ledger: ACTIVE_LEDGER, levels: SAMPLE_LEVELS, open: ["announcements", "learnings", "ranking"], announcements: SAMPLE_ANN, event: SAMPLE_EVENT, now: SAMPLE_NOW, steps: [] },
   admin: { ledger: [], levels: SAMPLE_LEVELS, open: ["announcements", "learnings", "ranking"], announcements: SAMPLE_ANN, event: SAMPLE_EVENT, now: SAMPLE_NOW, steps: [] },
 };

@@ -54,7 +54,7 @@
 .md-level { display: flex; align-items: center; gap: 16px; max-width: 640px; }
 .md-level-hex { flex: none; width: 52px; height: 58px; overflow: visible; }
 .md-level-hex polygon { fill: var(--md-soft); stroke: var(--md-accent); stroke-width: 3; stroke-linejoin: round; }
-.md-level-hex text { fill: var(--md-accent-ink); font-size: 28px; font-weight: 800; }
+.md-level-hex text { fill: var(--md-accent-ink); font-size: 1.75rem; font-weight: 800; }
 .md-level-body { flex: 1 1 auto; min-width: 0; }
 .md-level-line { margin: 0; font-size: 1rem; }
 .md-level-line span { color: var(--md-muted); }

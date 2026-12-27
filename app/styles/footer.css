@@ -38,6 +38,7 @@ a.soc:hover .soc-ic, a.soc:focus-visible .soc-ic { color: #fff; }
 .ft-aws:hover { color: #fff; border-color: #FFB066; background: rgba(255,176,102,.08); }
 :where([data-theme="dark"]) .ft-aws:hover { border-color: #CB8CFF; background: rgba(203,140,255,.1); }
 .ft-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.ft-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
 .ft-coc { display: inline-flex; align-items: center; min-height: 36px; font-size: .875rem; font-weight: 600; color: #EDE4DA; transition: color .2s; }
 :where([data-theme="dark"]) .ft-coc { color: #CBD4E8; }
 .ft-coc:hover, .ft-coc[aria-current="page"] { color: #FFB066; }
@@ -74,3 +75,5 @@ a.soc:hover .soc-ic, a.soc:focus-visible .soc-ic { color: #fff; }
   .soc, .soc::before, .ft-aws, .ft-coc, .ft-soc-a, .ft-soc-ic { transition: none; }
   a.soc:hover { transform: none; }
 }
+.ft-tagline { margin: 10px 0 0; font-size: .9375rem; font-weight: 600; color: #F3EBE2; }
+:where([data-theme="dark"]) .ft-tagline { color: #E4E7F2; }

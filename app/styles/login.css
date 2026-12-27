@@ -1,0 +1,84 @@
+/* /login: a full-width stage of lights (one per member) with the sign-in card on it. Light theme: charcoal and embers.
+   Dark theme: deep navy and violet. The card keeps each theme's own paper colour. */
+.lf {
+  --lf-stage: #17110C; --lf-warm: #4A230C; --lf-text: #FFF6EA; --lf-soft: #D9C9B8; --lf-word: #B5A08C; --lf-hot: #FFA24D;
+  --lf-dot-1: #FFE2BD; --lf-dot-2: #FFA04A; --lf-dot-3: #F27A1A; --lf-you: #FFFFFF;
+  --lf-paper: #FFFDF9; --lf-ink: #17130F; --lf-muted: #5B5249; --lf-line: #DCCDBB; --lf-field: #FFF8EE; --lf-btn: #C2410C;
+  /* names used by the shared email form */
+  --lg-line: #C9B7A2; --lg-screen: var(--lf-field); --lg-accent: #EA580C; --lg-accent-strong: #C2410C; --lg-muted: var(--lf-muted);
+  position: relative; isolation: isolate; overflow: hidden; margin-top: 76px; min-height: calc(100svh - 76px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 27rem); align-items: center; column-gap: clamp(48px, 7vw, 150px);
+  padding: clamp(20px, 3.4vh, 56px) clamp(24px, 6vw, 150px);
+  color: var(--lf-text); background: radial-gradient(60% 75% at 34% 42%, var(--lf-warm), transparent 72%), var(--lf-stage);
+}
+:where([data-theme="dark"]) .lf {
+  --lf-stage: #081027; --lf-warm: #2A1B66; --lf-text: #F5F5FA; --lf-soft: #C3CCE6; --lf-word: #93A1C9; --lf-hot: #C79BFF;
+  --lf-dot-1: #F0E2FF; --lf-dot-2: #BC7BFF; --lf-dot-3: #8F55F0;
+  --lf-paper: #14234A; --lf-ink: #F5F5FA; --lf-muted: #C0CAE4; --lf-line: #3B4F85; --lf-field: #0B1633; --lf-btn: #7638D6;
+  --lg-line: #6377B0; --lg-accent: #BC6BFC; --lg-accent-strong: #D3A6FF;
+}
+.lf-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+
+.lf-left { align-self: stretch; display: flex; flex-direction: column; min-width: 0; padding-bottom: clamp(6px, 1.4vh, 18px); container-type: inline-size; }
+.lf-scene { flex: 1 1 0; min-height: 280px; margin-bottom: clamp(14px, 2.6vh, 32px); }
+.lf-title { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .26em; margin: 0; font-size: clamp(2rem, 9.2cqi, 6.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; }
+.lf-word { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--lf-word); cursor: pointer; transition: color .7s var(--ease-brand); }
+.lf-word[data-lit="true"] { color: var(--lf-hot); }
+.lf-word:focus-visible { outline: 3px solid var(--lf-hot); outline-offset: 4px; }
+@media (hover: hover) { .lf-word:not([data-lit="true"]):hover { color: var(--lf-text); } }
+.lf-lede { margin: clamp(10px, 1.6vh, 18px) auto 0; max-width: 62ch; text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.3125rem); line-height: 1.5; color: var(--lf-soft); }
+
+.lf-card { padding: clamp(24px, 2.3vw, 38px); border-radius: 26px; color: var(--lf-ink); background: var(--lf-paper); box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
+.lf-card-h { margin: 0; font-size: clamp(1.75rem, 2.2vw, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.lf-card-sub { margin: 6px 0 18px; color: var(--lf-muted); }
+.lf-card > .au-error { margin: 0 0 14px; }
+.lf .au-providers { gap: 8px; }
+.lf .au-provider { justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 13px; font-size: 1rem; color: var(--lf-ink); background: transparent; border: 1.5px solid var(--lf-ink); }
+.lf .au-provider > span { text-align: left; }
+.lf .au-provider-ic { width: 21px; height: 21px; color: currentColor; }
+.lf .au-provider.is-off { min-height: 44px; border: 1px solid var(--lf-line); color: var(--lf-muted); opacity: 1; font-size: .9375rem; font-weight: 600; }
+.lf .au-provider-off { margin-left: auto; white-space: nowrap; }
+@media (hover: hover) { .lf .au-provider:not(.is-off):hover { color: var(--lf-paper); background: var(--lf-ink); } }
+.lf .au-email { gap: 8px; margin-top: 2px; }
+.lf .au-email input { min-height: 48px; width: 100%; max-width: none; }
+.lf .au-email .btn-hero { min-height: 50px; justify-content: center; color: #fff; background: var(--lf-btn); border-color: var(--lf-btn); box-shadow: none; }
+.lf .au-email .au-muted { margin: 0; color: var(--lf-muted); font-size: .875rem; line-height: 1.45; }
+.lf-fine { margin: 14px 0 0; font-size: .875rem; line-height: 1.5; color: var(--lf-muted); }
+.lf-fine a { color: var(--lg-accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* The code step: "Send a new code" and "Use a different email" as two equal outlined buttons */
+.lf .au-email-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+.lf .au-email-row .au-linkbtn { min-height: 44px; padding: 4px 6px; border: 1px solid var(--lf-line); border-radius: 12px; background: transparent; color: var(--lf-ink); font-size: .8125rem; font-weight: 600; text-decoration: none; text-align: center; }
+.lf .au-email-row .au-linkbtn:disabled { color: var(--lf-muted); border-style: dashed; }
+@media (hover: hover) { .lf .au-email-row .au-linkbtn:not(:disabled):hover { border-color: var(--lf-ink); } }
+.lf .au-email-row .au-linkbtn:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 2px; }
+@media (max-width: 359px) { .lf .au-email-row { grid-template-columns: 1fr; } }
+@media (min-width: 961px) { .lf .au-email-row .au-linkbtn { white-space: nowrap; } }
+
+@media (max-width: 960px) {
+  .lf { display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding: 12px clamp(12px, 5vw, 56px) 32px; }
+  .lf-left { flex: none; }
+  .lf-scene { flex: none; min-height: 0; height: clamp(190px, 30svh, 380px); margin-bottom: 10px; }
+  .lf-title { font-size: clamp(1.625rem, 9.2cqi, 4.25rem); column-gap: .2em; }
+  .lf-lede { margin-top: 8px; font-size: 1rem; line-height: 1.45; max-width: 34ch; }
+  .lf-card { width: 100%; max-width: 30rem; margin-inline: auto; padding: 22px 18px; border-radius: 22px; }
+  .lf-left { padding-bottom: 0; }
+  .lf .au-provider { gap: 8px; padding: 0 12px; }
+}
+/* Short laptop screens: everything still fits in one view */
+@media (min-width: 961px) and (max-height: 760px) {
+  .lf { padding-block: 14px; }
+  .lf-card { padding-block: 16px; }
+  .lf-card-h { font-size: 1.625rem; }
+  .lf-card-sub { margin: 2px 0 10px; font-size: .9375rem; }
+  .lf .au-providers { gap: 6px; }
+  .lf .au-provider { min-height: 44px; }
+  .lf-fine { margin-top: 10px; font-size: .8125rem; }
+  .lf-title { font-size: clamp(2rem, 8.6cqi, 5rem); }
+  .lf .au-email-sent { font-size: .875rem; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) { .lf-word { transition: none; } }
+/* Signed in but no profile: one clear way out */
+.lf-signout { margin: 0 0 14px; }
+.lf-signout-btn { width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--lf-ink); border-radius: 12px; background: transparent; color: var(--lf-ink); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; }
+.lf-signout-btn:focus-visible { outline: 3px solid var(--lf-ink); outline-offset: 2px; }

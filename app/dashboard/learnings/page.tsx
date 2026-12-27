@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v.slice(0, 60) : null);
 
-/* Learning picks from our admins, with the member's own progress. Open only when the section is open; else 404. */
+/* Courses picked by our admins, with the member's own progress. Open only when the section is open; else 404. */
 export default async function LearningsPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[]; level?: string | string[] }> }) {
   const { supabase } = await requireViewer("/dashboard/learnings");
   if (!(await sectionOpen(supabase, "learnings"))) notFound();
@@ -24,7 +24,7 @@ export default async function LearningsPage({ searchParams }: { searchParams: Pr
   return (
     <PageFrame title="Learnings" intro="Short courses picked by our admins, to learn at your own pace.">
       {failed
-        ? <p className="md-notice" role="status">We couldn&apos;t load the learning picks just now. Please refresh in a moment.</p>
+        ? <p className="md-notice" role="status">We couldn&apos;t load the courses just now. Please refresh in a moment.</p>
         : <LearningsBrowser items={items} initialTopic={one(sp.topic)} initialLevel={one(sp.level)} />}
     </PageFrame>
   );

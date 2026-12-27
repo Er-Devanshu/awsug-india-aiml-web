@@ -77,13 +77,30 @@ export function validateDetails(input: {
   };
 }
 
-/** The six optional details counted on the dashboard. */
-export function completeness(p: {
+export type DetailKey = "city" | "occupation" | "aws_experience" | "topics" | "linkedin_url" | "avatar_url";
+export type ProfileDetail = { key: DetailKey; label: string; done: boolean };
+export type DetailsSource = {
   city: string | null; occupation: string | null; aws_experience: string | null;
   topics: string[] | null; linkedin_url: string | null; avatar_url: string | null;
-}): { filled: number; total: number } {
-  const checks = [!!p.city?.trim(), !!p.occupation, !!p.aws_experience, (p.topics?.length ?? 0) > 0, !!p.linkedin_url, !!p.avatar_url];
-  return { filled: checks.filter(Boolean).length, total: checks.length };
+};
+
+/** The six optional details, in the order shown. The one list both the dashboard ("details left") and the profile
+ *  (hexagons, "x of 6 details added") count from, so the two always agree. The photo is included. */
+export function profileDetails(p: DetailsSource): ProfileDetail[] {
+  return [
+    { key: "city", label: "City", done: !!p.city?.trim() },
+    { key: "occupation", label: "What you do", done: !!p.occupation },
+    { key: "aws_experience", label: "AWS experience", done: !!p.aws_experience },
+    { key: "topics", label: "Topics", done: (p.topics?.length ?? 0) > 0 },
+    { key: "linkedin_url", label: "LinkedIn", done: !!p.linkedin_url?.trim() },
+    { key: "avatar_url", label: "Photo", done: !!p.avatar_url?.trim() },
+  ];
+}
+
+/** How many of the six details are filled. */
+export function completeness(p: DetailsSource): { filled: number; total: number } {
+  const d = profileDetails(p);
+  return { filled: d.filter((x) => x.done).length, total: d.length };
 }
 
 export const firstName = (fullName: string | null | undefined) => (fullName ?? "").trim().split(/\s+/)[0] || "there";

@@ -1,9 +1,11 @@
 "use client";
-/* Sign in or sign up with email and a 6-digit code typed on this page (no password, no link to open elsewhere).
+/* Sign in or sign up with email (no password). The email holds a 6-digit code to type here and/or a link that comes
+   back through /auth/callback, so the sent step speaks to both. The link only works in this same browser (PKCE).
    New addresses get an account the same way and then go through the usual first visit (/welcome). We never say
    whether an address already has an account. Shown as "Not open yet" while Email is off in Supabase. */
 import { useEffect, useRef, useState } from "react";
 import { safeNext } from "@/lib/safe-next";
+import { emailSentText, resendLabel } from "@/lib/email-step";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESEND_S = 60;
@@ -33,20 +35,25 @@ export function EmailSignIn({ next, open }: { next: string; open: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [wait, setWait] = useState(0);
   const codeRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const backRef = useRef(false); // true after "Use a different email", so only then the email field takes focus
 
   useEffect(() => {
     if (wait <= 0) return;
     const t = setTimeout(() => setWait((w) => w - 1), 1000);
     return () => clearTimeout(t);
   }, [wait]);
-  useEffect(() => { if (step === "code") codeRef.current?.focus(); }, [step]);
+  useEffect(() => {
+    if (step === "code") codeRef.current?.focus();
+    else if (backRef.current) { backRef.current = false; emailRef.current?.focus(); emailRef.current?.select(); }
+  }, [step]);
 
   async function send(e?: React.FormEvent) {
     e?.preventDefault();
     const address = email.trim();
     if (!EMAIL.test(address)) { setError("Please enter an email address like name@example.com."); return; }
     setBusy(true); setError(null);
-    const { error: err } = await (await client()).auth.signInWithOtp({ email: address, options: { shouldCreateUser: true } });
+    const { error: err } = await (await client()).auth.signInWithOtp({ email: address, options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext(next))}` } });
     setBusy(false);
     if (err) { setError(emailErrorText(err, "send")); return; }
     setStep("code"); setCode(""); setWait(RESEND_S);
@@ -74,10 +81,11 @@ export function EmailSignIn({ next, open }: { next: string; open: boolean }) {
   }
 
   if (step === "code") {
+    const sent = emailSentText();
     return (
       <form className="au-email" onSubmit={verify} noValidate>
         <p className="au-or" aria-hidden="true"><span>or</span></p>
-        <p className="au-email-sent" role="status">We sent a 6-digit code to <b>{email.trim()}</b>. If it isn&rsquo;t there in a minute, look in spam.</p>
+        <p className="au-email-sent" role="status">{sent.lead} <b>{email.trim()}</b>{sent.after} <span className="au-muted">{sent.spam}</span></p>
         <label htmlFor="au-code-in">Code from the email</label>
         <input id="au-code-in" ref={codeRef} name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={12}
           value={code} onChange={(e) => setCode(e.target.value.replace(/[^\d\s]/g, ""))} className="au-code"
@@ -86,9 +94,9 @@ export function EmailSignIn({ next, open }: { next: string; open: boolean }) {
         <button type="submit" className="btn btn-hero au-email-btn" disabled={busy}>{busy ? "Checking…" : "Sign in"}</button>
         <div className="au-email-row">
           <button type="button" className="au-linkbtn" onClick={() => send()} disabled={busy || wait > 0}>
-            {wait > 0 ? `Send a new code in ${wait} s` : "Send a new code"}
+            {resendLabel(wait)}
           </button>
-          <button type="button" className="au-linkbtn" onClick={() => { setStep("email"); setError(null); setCode(""); }}>Use a different email</button>
+          <button type="button" className="au-linkbtn" onClick={() => { backRef.current = true; setStep("email"); setError(null); setCode(""); }} disabled={busy}>Use a different email</button>
         </div>
       </form>
     );
@@ -98,9 +106,9 @@ export function EmailSignIn({ next, open }: { next: string; open: boolean }) {
     <form className="au-email" onSubmit={send} noValidate>
       <p className="au-or" aria-hidden="true"><span>or</span></p>
       <label htmlFor="au-email-in">Email address</label>
-      <input id="au-email-in" type="email" name="email" autoComplete="email" inputMode="email" spellCheck={false} required
+      <input id="au-email-in" ref={emailRef} type="email" name="email" autoComplete="email" inputMode="email" spellCheck={false} required
         value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? "au-email-err au-email-help" : "au-email-help"} />
-      <p id="au-email-help" className="au-muted au-small">We&rsquo;ll email you a 6-digit code. No password needed, for new and returning members alike.</p>
+      <p id="au-email-help" className="au-muted au-small">We&rsquo;ll email you a 6-digit code or a sign-in link. No password needed, for new and returning members alike.</p>
       {error && <p id="au-email-err" className="au-error" role="alert">{error}</p>}
       <button type="submit" className="btn btn-hero au-email-btn" disabled={busy}>{busy ? "Sending…" : "Email me a code"}</button>
     </form>

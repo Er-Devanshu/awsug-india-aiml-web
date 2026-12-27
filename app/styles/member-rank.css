@@ -83,7 +83,7 @@
 :where([data-theme="dark"]) .md .mdl-btn-main, :where([data-theme="dark"]) .mdl-btn-main { --mdl-main: var(--md-accent, #CB8CFF); color: var(--md-card, #0B1530); }
 .mdl-btn-main:hover { border-color: var(--md-ink, #1F1B16); }
 .mdl-btn-quiet { background: transparent; }
-.mdl-state { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 0 0; min-height: 44px; font-weight: 800; color: var(--md-accent, #EA580C); }
+.mdl-state { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 0 0; min-height: 44px; font-weight: 800; color: var(--md-accent-ink, #C2410C); }
 .mdl-state path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .mdl-error { margin: 10px 0 0; font-size: .875rem; font-weight: 600; color: #B42318; }
 :where([data-theme="dark"]) .mdl-error { color: #FF8FA3; }

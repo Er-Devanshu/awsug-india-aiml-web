@@ -37,7 +37,7 @@
 .cx-soc li { animation: cxRise .6s cubic-bezier(.2,.7,.2,1) both; }
 .cx-soc li:nth-child(1) { animation-delay: .25s; } .cx-soc li:nth-child(2) { animation-delay: .33s; } .cx-soc li:nth-child(3) { animation-delay: .41s; } .cx-soc li:nth-child(4) { animation-delay: .49s; }
 @keyframes cxRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.cx-title { margin: 0; font-size: clamp(3.75rem, 7vw, 7.75rem); line-height: .92; letter-spacing: -.05em; font-weight: 800; }
+.cx-title { margin: 0; font-size: var(--title-page); line-height: .92; letter-spacing: -.05em; font-weight: 800; }
 .cx-lede { max-width: 600px; margin: 22px 0 0; font-size: clamp(1.0625rem, 1.4vw, 1.375rem); line-height: 1.55; color: #2A231D; }
 :where([data-theme="dark"]) .cx-lede { color: #F5F5F7; }
 .soc-list.cx-soc { margin-top: 30px; }
@@ -59,14 +59,14 @@
 @media (min-width: 1024px) { .cx-faq-jump a { display: flex; justify-content: space-between; max-width: 20rem; } }
 :where([data-theme="dark"]) .cx-faq-jump a { border: 1.5px solid #2C4070; background: #16264A; }
 .cx-faq-jump a:hover, .cx-faq-jump a[aria-current] { border-color: var(--color-orange-600); }
-.cx-faq-jump a[aria-current] .cx-faq-n { background: var(--color-orange-600); color: #fff; }
+.cx-faq-jump a[aria-current] .cx-faq-n { background: var(--color-orange-700); color: #fff; }
 :where([data-theme="dark"]) .cx-faq-jump a[aria-current] .cx-faq-n { background: var(--logo-primary); color: #fff; }
-.cx-faq-n { flex: none; display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .375rem; border-radius: 999px; background: #FFE7CF; font-size: .8125rem; color: var(--color-orange-700); }
+.cx-faq-n { flex: none; display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 .375rem; border-radius: 999px; background: #FFE7CF; font-size: .8125rem; color: #B03A0A; }
 :where([data-theme="dark"]) .cx-faq-n { background: #2C4070; color: var(--color-orange-300); }
 .cx-faq-more { margin: 1.75rem 0 0; font-size: 1rem; line-height: 1.5; color: #3A3129; }
 :where([data-theme="dark"]) .cx-faq-more { color: var(--color-stone-300); }
 .cx-faq-more a, .cx-faq p a { color: var(--color-orange-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-:where([data-theme="dark"]) .cx-faq-more a, :where([data-theme="dark"]) .cx-faq p a { color: var(--color-orange-600); }
+:where([data-theme="dark"]) .cx-faq-more a, :where([data-theme="dark"]) .cx-faq p a { color: #D3A6FF; }
 .cx-faq-groups { display: grid; gap: clamp(2.5rem, 4vw, 3.5rem); padding-top: .5rem; }
 .cx-faq-more-end { display: none; }
 .cx-faq-group { scroll-margin-top: 7rem; }
@@ -102,6 +102,11 @@
 .cx-faq details[open]::details-content { block-size: auto; }
 .cx-faq p { max-width: 42rem; margin: 0; padding: 0 1.5rem 1.375rem; font-size: 1.0625rem; line-height: 1.65; color: #3A3129; }
 :where([data-theme="dark"]) .cx-faq p { color: var(--color-stone-300); }
+/* 1024–1599px: the intro text ends before the skyline drawing fades in, so every line stays readable */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .cx-intro { max-width: 44%; }
+  .cx-art { width: 62%; }
+}
 @media (max-width: 1023px) {
   .cx-faq-grid { grid-template-columns: minmax(0, 1fr); }
   .cx-faq-side { position: static; }
@@ -121,7 +126,7 @@
 @media (max-width: 639px) {
       .cx-soc .soc { min-height: 50px; padding: 0 16px 0 14px; font-size: 1rem; }
   .cx-faq summary { padding: 1rem .875rem 1rem 1.125rem; }
-  .cx-faq-jump a { min-height: 2.5rem; padding-left: .875rem; font-size: .9375rem; }
+  .cx-faq-jump a { min-height: 2.75rem; padding-left: .875rem; font-size: .9375rem; }
   .cx-faq-jump ul { margin-top: 1.25rem; }
   .cx-faq p { padding: 0 1.125rem 1.25rem; font-size: 1rem; }
   .cx-faq details, .cx-faq summary { border-radius: 1rem; }

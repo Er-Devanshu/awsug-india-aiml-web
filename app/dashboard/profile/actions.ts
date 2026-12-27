@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { viewerForAction, type Viewer } from "@/lib/auth";
 import { friendlyError } from "@/lib/auth-errors";
 import { deleteConfirmed, validateDetails, type DetailsField } from "@/lib/profile";
+import { deleteAccountThenPhotos, type AvatarBucket } from "@/lib/avatars";
 
 export type FormState = {
   ok?: string; error?: string; fieldErrors?: Partial<Record<DetailsField, string>>;
@@ -82,9 +83,14 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
   if (!deleteConfirmed(String(formData.get("confirm") ?? ""), viewer.profile.username)) {
     return { error: "Please type the word shown to confirm." };
   }
-  // Uploaded photos go first, while the person is still signed in and allowed to remove their own files.
-  await clearUploads(viewer.supabase, viewer.userId);
-  const { error } = await viewer.supabase.rpc("delete_my_account");
+  // The account goes first; uploaded photos only once that worked, so a refused delete (last Super admin or leader)
+  // keeps them. The session is still valid at that point, so the member may still remove their own files. A failed
+  // clean-up never blocks the deletion (lib/avatars.ts, tested).
+  const { error } = await deleteAccountThenPhotos(
+    () => viewer.supabase.rpc("delete_my_account"),
+    viewer.supabase.storage.from("avatars") as unknown as AvatarBucket,
+    viewer.userId,
+  );
   if (error) {
     if (/\blast_super_admin\b/.test(`${error.message} ${error.details ?? ""} ${error.hint ?? ""}`)) {
       return { error: "You are the only Super admin, so your account can't be deleted yet. Make someone else a Super admin first." };

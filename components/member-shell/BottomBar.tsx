@@ -9,6 +9,9 @@ import { ShellIcon } from "./ShellIcon";
 import { isCurrent, linkHref, memberLinks, onPreviewPath, splitForBar, teamLinks, type ShellNav, type ShellUser } from "./nav";
 import { useAnnouncementDot } from "./useAnnouncementDot";
 
+/** Labels too long for a phone-bar slot: shown short here only; the full name stays the accessible name. */
+const BAR_SHORT: Record<string, string> = { announcements: "News" };
+
 export function BottomBar({ user, nav, latestAnnouncementAt, preview = false }: {
   user: ShellUser; nav: ShellNav; latestAnnouncementAt: string | null; preview?: boolean;
 }) {
@@ -32,7 +35,7 @@ export function BottomBar({ user, nav, latestAnnouncementAt, preview = false }: 
           return (
             <li key={l.key}>
               <NavItem link={l} href={href} current={href !== null && isCurrent(path, href, preview)}
-                dot={l.key === "announcements" && dot} className="ms-bar-link" />
+                dot={l.key === "announcements" && dot} className="ms-bar-link" short={BAR_SHORT[l.key]} />
             </li>
           );
         })}

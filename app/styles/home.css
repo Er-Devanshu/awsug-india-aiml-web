@@ -11,11 +11,10 @@
 /* shimmer border on hover */
 .kb-tile::before { content: ""; position: absolute; inset: 0; z-index: 2; padding: 1.5px; border-radius: inherit; background: conic-gradient(from var(--kb-a, 0deg), transparent 0 60%, #FFB066 75%, #F27A1A 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
 :where([data-theme="dark"]) .kb-tile::before { background: conic-gradient(from var(--kb-a, 0deg), transparent 0 60%, #CB8CFF 75%, #A25AF5 85%, transparent 100%); }
-.kb-tile:hover::before { opacity: 1; animation: kbSweep 2.4s linear infinite; }
+.kb-tile:hover::before { opacity: 1; --kb-a: 200deg; } /* house rule: nothing rotates, so the border highlight holds still */
 @media (min-width: 640px) and (max-width: 1100px) { .kb { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1023px) { .kpi-band { margin-top: 0; } }
 @property --kb-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes kbSweep { to { --kb-a: 360deg; } }
 .kb-head { grid-area: head; display: flex; align-items: center; gap: 12px; margin: 0; }
 .kb-tile > .kb-value { grid-area: value; align-self: center; margin-top: 6px; }
 .kb-tile > .kb-viz { align-self: center; height: clamp(70px, 5vw, 92px); margin-top: 6px; }
@@ -28,9 +27,9 @@
 .kb-ic-ticket { --kpi-a: kpiTilt; --kpi-d: 3s; }
 .kb-ic-ticket::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%); transform: translateX(-120%); animation: kpiShine 3s ease-in-out infinite; }
 @keyframes kpiBob { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } 55% { transform: translateY(1px); } }
-@keyframes kpiTwinkle { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.18) rotate(12deg); } 60% { transform: scale(.92) rotate(-4deg); } }
-@keyframes kpiPage { 0%, 60%, 100% { transform: perspective(120px) rotateX(0); } 75% { transform: perspective(120px) rotateX(-55deg); } 88% { transform: perspective(120px) rotateX(8deg); } }
-@keyframes kpiTilt { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg) translateY(-2px); } }
+@keyframes kpiTwinkle { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.18); } 60% { transform: scale(.92); } }
+@keyframes kpiPage { 0%, 60%, 100% { transform: scaleY(1); } 75% { transform: scaleY(.55); } 88% { transform: scaleY(1.06); } }
+@keyframes kpiTilt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes kpiShine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 .kb-label { position: relative; min-width: 0; padding-bottom: 7px; font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
 .kb-label::after { content: ""; position: absolute; left: 0; bottom: 0; width: 24px; height: 3px; border-radius: 2px; background: var(--color-orange-500); }
@@ -82,7 +81,7 @@
 :where([data-theme="dark"]) .kb-star-fill svg { fill: #C175FD; filter: drop-shadow(0 0 5px rgba(162,90,245,.55)); }
 .kpi-band.in .kb-star-fill { width: var(--f); }
 .kpi-band.in .kb-star { animation: kbStarGlint 4.8s ease-in-out calc(2.6s + var(--d) * .35s) infinite; }
-@keyframes kbStarGlint { 0%, 80%, 100% { transform: scale(1); } 88% { transform: scale(1.15) rotate(8deg); } }
+@keyframes kbStarGlint { 0%, 80%, 100% { transform: scale(1); } 88% { transform: scale(1.15); } }
 /* Sessions: held vs coming-up ring */
 .kb-sr { display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 100%; max-width: 250px; }
 .kb-sr-ring { flex: none; width: clamp(50px, 3.6vw, 72px); height: auto; fill: none; stroke-width: 7; stroke-linecap: round; }
@@ -294,12 +293,16 @@
   .ev-card-lg { width: 72%; }
 }
 @media (max-width: 767px) {
-  .kb { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
-  .kb-tile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "value" "viz"; grid-template-rows: auto auto auto; }
-  .kb-bars { height: 80px; max-height: none; }
-  .kb-tile > .kb-viz { height: auto; min-height: 56px; margin-top: 16px; }
-  .kb-tile > .kb-viz-world { grid-area: viz; z-index: auto; width: 100%; height: auto; justify-content: center; }
-  .kb-world { -webkit-mask: none; mask: none; }
+  /* Phones: the four figures as a compact 2 × 2 grid, label and number only (the charts are decoration), so the next section comes sooner */
+  .kb { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .kb-tile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "value"; grid-template-rows: auto 1fr; align-items: start; padding: 12px; border-radius: 14px; }
+  .kb-tile > .kb-viz { display: none; }
+  .kb-head { gap: 8px; align-items: flex-start; }
+  .kb-ic { width: 30px; height: 30px; border-radius: 11px; }
+  .kb-ic-svg { width: 16px; height: 16px; }
+  .kb-label { padding-bottom: 5px; font-size: .9375rem; }
+  .kb-tile > .kb-value { align-self: end; margin-top: 10px; font-size: clamp(1.75rem, 17cqi, 2.5rem); }
+  .kb-mark { width: 64px; height: 64px; }
   .sec-h { gap: 10px; }
   .sec-head { margin-bottom: 26px; }
 
@@ -330,7 +333,7 @@
 
 /* Simple inner pages */
 .page-sec { padding: 150px 0 72px; background: var(--color-cream); }
-.page-title { margin: 0; font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--color-ink); }
+.page-title { margin: 0; font-size: var(--title-page); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--color-ink); }
 .page-lede { max-width: 620px; margin: 18px 0 0; font-size: 1.125rem; line-height: 1.6; color: #2A231D; }
 :where([data-theme="dark"]) .page-lede { color: #F5F5F7; }
 .page-lede a { color: var(--color-orange-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

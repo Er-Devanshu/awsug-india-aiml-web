@@ -1,7 +1,7 @@
 "use client";
-/* /dashboard/learnings body: every published learning pick with the member's own progress, a progress summary,
+/* /dashboard/learnings body: every published course with the member's own progress, a progress summary,
    topic and level filters (kept in the address as ?topic=&level= so a filtered list can be shared or reloaded),
-   and Start / Mark as done / Undo on each pick. In preview everything changes locally; the server is never called. */
+   and Start / Mark as done / Undo on each course. In preview everything changes locally; the server is never called. */
 import { useMemo, useState, useTransition } from "react";
 import { setLearningProgress } from "@/app/dashboard/learning-actions";
 import { friendlyError } from "@/lib/auth-errors";
@@ -41,7 +41,7 @@ function LearningItemCard({ item, preview, onChange }: { item: LearningWithProgr
     <li className={`mdl-item mp-litem${done ? " mdl-done" : ""}`}>
       <h2 id={titleId} className="mdl-title mp-ltitle">{item.title}</h2>
       {(item.topic || item.level) && (
-        <ul className="mdl-chips" aria-label="About this pick">
+        <ul className="mdl-chips" aria-label="About this course">
           {item.topic && <li className="mdl-chip">{item.topic}</li>}
           {item.level && <li className="mdl-chip mdl-chip-level">{LEVEL_LABEL[item.level]}</li>}
         </ul>
@@ -108,7 +108,7 @@ export function LearningsBrowser({ items: initial, initialTopic = null, initialL
   const pickLevel = (l: LearningLevel | null) => { setLevel(l); sync(topic, l); };
 
   if (initial.length === 0) {
-    return <p className="md-empty mp-empty"><EmptyHex />Learning picks from our admins are on the way.</p>;
+    return <p className="md-empty mp-empty"><EmptyHex />Courses picked by our admins are on the way.</p>;
   }
 
   const sum = progressSummary(items);
@@ -119,8 +119,8 @@ export function LearningsBrowser({ items: initial, initialTopic = null, initialL
     <>
       <section className="md-card mp-lsum" aria-labelledby="mp-lsum-h">
         <h2 id="mp-lsum-h" className="md-card-h">Your progress</h2>
-        <p className="md-card-sub">{fmt(sum.done)} of {fmt(sum.total)} {sum.total === 1 ? "pick" : "picks"} done</p>
-        <div className="md-bar md-bar-thin" role="progressbar" aria-label="Learning picks done" aria-valuemin={0} aria-valuemax={sum.total} aria-valuenow={sum.done} aria-valuetext={`${sum.done} of ${sum.total} done`}>
+        <p className="md-card-sub">{fmt(sum.done)} of {fmt(sum.total)} {sum.total === 1 ? "course" : "courses"} done</p>
+        <div className="md-bar md-bar-thin" role="progressbar" aria-label="Courses done" aria-valuemin={0} aria-valuemax={sum.total} aria-valuenow={sum.done} aria-valuetext={`${sum.done} of ${sum.total} courses done`}>
           <span style={{ width: `${pct}%` }} />
         </div>
         <dl className="mdl-counts mp-lcounts">
@@ -143,7 +143,7 @@ export function LearningsBrowser({ items: initial, initialTopic = null, initialL
         </div>
       )}
       <p className="mp-count" role="status">
-        {shown.length === items.length ? `${fmt(items.length)} ${items.length === 1 ? "pick" : "picks"}` : `Showing ${fmt(shown.length)} of ${fmt(items.length)} picks`}
+        {shown.length === items.length ? `${fmt(items.length)} ${items.length === 1 ? "course" : "courses"}` : `Showing ${fmt(shown.length)} of ${fmt(items.length)} courses`}
       </p>
 
       {shown.length > 0 ? (
@@ -153,8 +153,8 @@ export function LearningsBrowser({ items: initial, initialTopic = null, initialL
       ) : (
         <div className="md-empty mp-empty">
           <EmptyHex />
-          <span>No picks match these filters.{" "}
-            <button type="button" className="mp-textbtn" onClick={() => { setTopic(null); setLevel(null); sync(null, null); }}>Show all picks</button>
+          <span>No courses match these filters.{" "}
+            <button type="button" className="mp-textbtn" onClick={() => { setTopic(null); setLevel(null); sync(null, null); }}>Show all courses</button>
           </span>
         </div>
       )}

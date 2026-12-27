@@ -1,6 +1,7 @@
 /* Refreshes the sign-in session on the signed-in routes (proxy.ts). Nothing may run between creating the
    client and getClaims(). Redirects people who aren't signed in to /login, keeping where they were going. */
 import { createServerClient } from "@supabase/ssr";
+import { timedFetch } from "./timed-fetch";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_AUTH = ["/login", "/auth"];
@@ -8,6 +9,7 @@ const PUBLIC_AUTH = ["/login", "/auth"];
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    global: { fetch: timedFetch },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet, headers) {

@@ -15,6 +15,13 @@ export function placeName(e: { online: boolean; location: string }): string {
   return (parts.length > 3 ? [parts[0], parts[1], parts[parts.length - 1]] : parts).join(", ");
 }
 
+/** The place line on event cards: "Online", or "In person · " and the venue with its city (never a made-up place). */
+export function whereLabel(e: { online: boolean; location: string }): string {
+  if (e.online) return "Online";
+  const place = placeName(e);
+  return place && !/^in person$/i.test(place) ? `In person · ${place}` : "In person";
+}
+
 /** `when` (lib/when.ts) with three-letter months everywhere: en-IN writes "Sept", the Events page shows "Sep". */
 export function when3(iso: string) {
   const w = when(iso);

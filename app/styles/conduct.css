@@ -7,7 +7,7 @@
 .cc-top::before { content: ""; position: absolute; left: -12vw; top: -14vw; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,176,102,.28), transparent); pointer-events: none; }
 :where([data-theme="dark"]) .cc-top::before { background: radial-gradient(closest-side, rgba(164,91,247,.16), transparent); }
 .cc-top-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 5vw, 88px); align-items: end; }
-.cc-title { margin: 0; font-size: clamp(3rem, 6.6vw, 7rem); line-height: .95; letter-spacing: -.045em; font-weight: 800; }
+.cc-title { margin: 0; font-size: var(--title-page); line-height: .95; letter-spacing: -.045em; font-weight: 800; }
 .cc-lede { max-width: 620px; margin: 24px 0 0; font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); line-height: 1.55; color: #2A231D; }
 :where([data-theme="dark"]) .cc-lede { color: #F5F5F7; }
 .cc-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; }

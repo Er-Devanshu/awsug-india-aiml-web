@@ -135,6 +135,11 @@
 .sk-svc-name { font-size: clamp(.9375rem, .85rem + .15vw, 1.125rem); font-weight: 700; color: var(--sk-text); overflow-wrap: anywhere; }
 .sk-svc-note { font-size: clamp(.8125rem, .75rem + .1vw, .9375rem); line-height: 1.35; color: var(--sk-text-3); }
 .sk-more { margin: 10px 0 0; padding: 0; font-size: .875rem; color: var(--sk-text-3); }
+.sk-talks { display: grid; gap: 4px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sk-talk { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 2.75rem; padding: 4px 0; font-size: .9375rem; font-weight: 650; line-height: 1.35; color: var(--sk-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sk-talk:hover { text-decoration-thickness: 2px; }
+.sk-talk:focus-visible { outline: 3px solid var(--sk-ring); outline-offset: 3px; border-radius: 4px; }
+.sk-talk-up { padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; text-decoration: none; color: var(--sk-text-2); background: var(--sk-accent-soft); }
 .sk-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--sk-rim); }
 .sk-more { margin-bottom: 18px; }
 .is-touring .sk-foot { padding-right: 7rem; }

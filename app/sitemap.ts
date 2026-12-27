@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about", changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
     { path: "/code-of-conduct", changeFrequency: "monthly", priority: 0.4 },
+    { path: "/privacy", changeFrequency: "monthly", priority: 0.3 },
   ];
   return pages.filter((p) => visible.has(p.path)).map((p) => ({ url: `${site.url}${p.path === "/" ? "" : p.path}`, changeFrequency: p.changeFrequency, priority: p.priority }));
 }

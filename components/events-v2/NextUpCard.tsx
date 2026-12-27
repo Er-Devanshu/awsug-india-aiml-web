@@ -1,5 +1,5 @@
 import type { EventItem } from "@/lib/events";
-import { placeName, when3 as when } from "@/lib/events-v2";
+import { whereLabel, when3 as when } from "@/lib/events-v2";
 import { Countdown } from "./Countdown";
 import { AddToCalendar } from "./AddToCalendar";
 import { EventCover } from "./EventCover";
@@ -16,7 +16,7 @@ export function speakerFrom(description: string): string | undefined {
 
 /**
  * The next session on /events as a ticket: the Meetup banner large on the left (laid
- * out at most 720 CSS px wide) with a taped handwritten note ("Next up!", "On now!"), a perforated tear line, then the
+ * out at most 720 CSS px wide) with a taped handwritten note ("Next up", "On now"), a perforated tear line, then the
  * title, the facts as icon chips (when, where, speaker; the date appears once, in "when"), the summary, a
  * "Starts" panel with the live countdown and the actions. While the session runs the note, the countdown and the actions change (no "Add to
  * calendar"). On phones the banner is hidden
@@ -31,14 +31,14 @@ export function NextUpCard({ e, speaker }: { e: EventItem; speaker?: string }) {
       <div className="evq-media">
         <EventCover e={e} sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1199px) 720px, (max-width: 1599px) 52vw, 720px" />
         <span className={`evq-note ${hand.className}`} aria-hidden="true">
-          <PhaseSwitch e={e} soon="Next up!" live="On now!" />
+          <PhaseSwitch e={e} soon="Next up" live="On now" />
         </span>
       </div>
       <div className="evq-body">
         <h2 id={tid} className="evq-title">{e.title}</h2>
         <dl className="evq-facts">
           <div><dt><Icon name="calendar" className="size-4" /><span className="sr-only">When</span></dt><dd><time dateTime={e.startsAt}>{w.wd}, {w.dnum} {w.mon} {w.year}</time>, {w.time}{end ? `–${end}` : ""} IST</dd></div>
-          <div><dt><Icon name={e.online ? "laptop" : "pin"} className="size-4" /><span className="sr-only">Where</span></dt><dd>{placeName(e)}</dd></div>
+          <div><dt><Icon name={e.online ? "laptop" : "pin"} className="size-4" /><span className="sr-only">Where</span></dt><dd>{whereLabel(e)}</dd></div>
           {speaker && <div><dt><Icon name="mic" className="size-4" /><span className="sr-only">Speaker</span></dt><dd>{speaker}</dd></div>}
         </dl>
         {e.summary && e.summary !== e.title && <p className="evq-sum">{e.summary}</p>}

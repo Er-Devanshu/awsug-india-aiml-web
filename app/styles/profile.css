@@ -13,7 +13,8 @@
   --md-accent: #CB8CFF; --md-accent-2: #E5CAFF; --md-accent-ink: #D3A6FF; --md-soft: #1F3360;
   --pf-btn: #7638D6; --pf-btn-hover: #6429C0; --pf-field: #0F1C35; --pf-err: #FF8FA3; --pf-ok: #8FE3A8; --pf-danger: #C2334A;
 }
-.pf-wrap { display: grid; gap: 20px; max-width: 880px; margin: 0 auto; }
+/* Side margins match the other member pages (.wrap in base.css: clamp(16px, 4.5vw, 96px) each side). */
+.pf-wrap { display: grid; gap: 20px; width: min(880px, 100% - 2 * clamp(16px, 4.5vw, 96px)); margin: 0 auto; }
 .pf-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Cards */

@@ -24,3 +24,23 @@ test("when3 writes three-letter months (en-IN says Sept)", () => {
   assert.equal(w.MON, "SEP");
   assert.equal(w.dnum, "5");
 });
+
+test("whereLabel marks in-person events and keeps online ones as Meetup gives them (sample data)", async () => {
+  const { whereLabel } = await import("./events-v2.ts");
+  assert.equal(whereLabel({ online: true, location: "Online" }), "Online");
+  assert.equal(whereLabel({ online: false, location: "Sample Hall (12 Sample Rd), Sampletown, XX, in" }), "In person · Sample Hall, Sampletown");
+  assert.equal(whereLabel({ online: false, location: "In person" }), "In person");
+});
+
+test("eventsSchema follows each event's attendance mode (sample data)", async () => {
+  const { eventsSchema } = await import("./seo.ts");
+  const base = { summary: "", topics: [], url: "https://www.meetup.com/example/events/1/", startsAt: "2027-01-01T18:00:00+05:30" };
+  const g = eventsSchema([
+    { ...base, id: "a", title: "Sample online", online: true, location: "Online" },
+    { ...base, id: "b", title: "Sample in person", online: false, location: "Sample Hall, Sampletown" },
+  ] as never)["@graph"];
+  assert.equal(g[0].eventAttendanceMode, "https://schema.org/OnlineEventAttendanceMode");
+  assert.equal(g[0].location["@type"], "VirtualLocation");
+  assert.equal(g[1].eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
+  assert.deepEqual(g[1].location, { "@type": "Place", name: "Sample Hall, Sampletown", address: "Sample Hall, Sampletown" });
+});

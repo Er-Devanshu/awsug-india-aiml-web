@@ -1,5 +1,5 @@
 "use client";
-/* How complete the profile is: one hexagon per detail counted by completeness() in lib/profile.ts, lit when saved.
+/* How complete the profile is: one hexagon per detail from profileDetails() in lib/profile.ts (the dashboard counts the same list), lit when saved.
    What is still missing is listed as links that jump to the field and put the cursor in it. Hexagons light in turn
    once; with reduced motion they are simply shown. */
 import { hexPoints } from "./parts";

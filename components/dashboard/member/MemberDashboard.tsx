@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { canLead, isTeam, ROLE_LABEL, type Role } from "@/lib/leaders";
 import { ACCESS } from "@/lib/team";
+import { whereLabel } from "@/lib/events-v2";
 import {
   around, buildHistory, bySource, eventWhen, facts, fmt, levelProgress, pickNextUp, shortDate, SOURCE_LABEL, thresholds, windowStart,
   type DashAnnouncement, type Dashboard, type DashEvent, type LedgerRow, type LevelRow, type ProfileStep,
@@ -23,7 +24,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 function NextUp({ next }: { next: ReturnType<typeof pickNextUp> }) {
-  if (!next) return null;
+  if (!next) {
+    return (
+      <section className="mx-next" aria-labelledby="mx-next-h">
+        <h2 id="mx-next-h">You&rsquo;re all set</h2>
+        <p className="mx-next-meta">New events are announced on Meetup first, and your next one will show here.</p>
+        <Link className="btn btn-ghost mx-next-btn" href="/events">See past sessions</Link>
+      </section>
+    );
+  }
   if (next.kind === "learning") {
     return (
       <section className="mx-next" aria-labelledby="mx-next-h">
@@ -38,7 +47,7 @@ function NextUp({ next }: { next: ReturnType<typeof pickNextUp> }) {
     return (
       <section className="mx-next" aria-labelledby="mx-next-h">
         <h2 id="mx-next-h">{e.title}</h2>
-        <p className="mx-next-meta">Our next event · {eventWhen(e.startsAt)} · {e.online ? "Online" : e.location}</p>
+        <p className="mx-next-meta">Our next event · {eventWhen(e.startsAt)} · {whereLabel(e)}</p>
         <a className="btn btn-hero mx-next-btn" href={e.url} {...ext}>RSVP on Meetup<NewTab /></a>
       </section>
     );
@@ -102,6 +111,8 @@ export function MemberDashboard(p: DashProps) {
   const learnNext = has("learnings") ? data.learning.next.filter((n) => !(next?.kind === "learning" && next.item.id === n.id)).slice(0, 2) : [];
   const anns = has("announcements") ? p.announcements.slice(0, 2) : [];
   const recent = team ? [] : data.recent.slice(0, 5);
+  /* The chart key names only the kinds of result this member actually has. */
+  const keySources = Object.keys(SOURCE_LABEL).filter((k) => p.ledger.some((r) => r.source === k));
   const lvl = !team && data.overall.points > 0 ? levelProgress(data.overall) : null;
   const blocks = [showHistory, sources.length >= 2, near.length > 0, streakOn, learnNext.length > 0, anns.length > 0, recent.length > 0].filter(Boolean).length;
   const profileCard = next?.kind !== "profile" && p.steps.length > 0;
@@ -148,7 +159,7 @@ export function MemberDashboard(p: DashProps) {
           {showHistory && (
             <Card id="mx-history" wide title="Your points over time">
               <HistoryChart start={history.start} points={history.points} from={from} to={p.now} levels={thresholds(p.levels, "overall", data.overall)} />
-              <p className="mx-key"><Shape source="quiz" /> Quiz <Shape source="challenge" /> Challenge <Shape source="blog" /> Blog post · hollow: took part, no points</p>
+              <p className="mx-key">{keySources.map((k) => <span key={k}><Shape source={k} /> {SOURCE_LABEL[k]} </span>)}· hollow: took part, no points</p>
             </Card>
           )}
 
@@ -181,11 +192,11 @@ export function MemberDashboard(p: DashProps) {
           )}
 
           {streakOn && data.streak && (
-            <Card id="mx-streak" title={`Streak: ${data.streak.current} ${data.streak.current === 1 ? "period" : "periods"}`}>
+            <Card id="mx-streak" title={`Taken part ${data.streak.current} ${data.streak.current === 1 ? "period" : "periods"} in a row`}>
               <p className="mx-text">
                 {data.streak.done_this_period
                   ? `You've taken part this period. The next one starts after ${shortDate(data.streak.period_ends_on)}.`
-                  : `Take part in anything by ${shortDate(data.streak.period_ends_on)} to keep it.`}
+                  : `Take part in anything by ${shortDate(data.streak.period_ends_on)} to keep it going.`}
                 {data.streak.best > data.streak.current ? ` Your best is ${data.streak.best}.` : ""}
               </p>
               <ol className="mx-weeks" aria-label="The last 12 two-week periods">
@@ -203,7 +214,7 @@ export function MemberDashboard(p: DashProps) {
           )}
 
           {learnNext.length > 0 && (
-            <Card id="mx-learn" title="Learning" aside={<Link href="/dashboard/learnings" className="mx-more">All learnings</Link>}>
+            <Card id="mx-learn" title="Learnings" aside={<Link href="/dashboard/learnings" className="mx-more">All learnings</Link>}>
               <ul className="mx-list">
                 {learnNext.map((n) => (
                   <li key={n.id}>
@@ -212,7 +223,7 @@ export function MemberDashboard(p: DashProps) {
                   </li>
                 ))}
               </ul>
-              {data.learning.published > 0 && <p className="mx-small">{fmt(data.learning.done)} of {fmt(data.learning.published)} done</p>}
+              {data.learning.published > 0 && <p className="mx-small">{fmt(data.learning.done)} of {fmt(data.learning.published)} {data.learning.published === 1 ? "course" : "courses"} done</p>}
             </Card>
           )}
 

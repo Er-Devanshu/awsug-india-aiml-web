@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import type { EventItem } from "@/lib/events";
 import { splitEvents } from "@/lib/events";
+import { sessionCount } from "@/lib/session-links";
 import { Icon } from "@/components/Icon";
 import { EventRow } from "./EventRow";
 import { useNow } from "./useNow";
@@ -55,7 +56,7 @@ export function EventsBrowser({ feed, past, renderedAt }: { feed: EventItem[]; p
       <div className="evx-head">
         <div>
           <h2 id="evx-browse-title" className="evx-h2">All sessions</h2>
-          <p className="evx-intro">Every session so far, and the ones coming up.</p>
+          <p className="evx-intro">Every session so far, and the ones coming up.{split.past.length > 0 && <> Past: <b className="evx-intro-n">{sessionCount(split.past)}</b>.</>}</p>
         </div>
         {later.length > 0 && <div className="evx-tabs" role="group" aria-label="Which sessions to show">
           {tabs.map((t) => (

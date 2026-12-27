@@ -25,7 +25,8 @@
 
 .ld-search { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--color-sand); background: var(--color-cream); color: var(--color-stone-600); flex: 1 1 220px; max-width: 320px; }
 .ld-search input { width: 100%; border: 0; background: transparent; color: var(--color-ink); font-size: 1rem; outline: none; }
-.ld-search:focus-within { border-color: var(--color-orange-500); }
+.ld-search:focus-within { border-color: var(--color-orange-500); outline: 3px solid var(--color-orange-700); outline-offset: 2px; }
+:where([data-theme="dark"]) .ld-search:focus-within { outline-color: #CB8CFF; }
 
 .ld-table-wrap { position: relative; overflow-x: auto; margin-top: 14px; } /* relative: keeps sr-only text inside the scroller */
 .ld-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }

@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Icon } from "@/components/Icon";
+import { NewTab } from "@/components/NewTab";
+import type { SessionLink } from "@/lib/session-links";
 import { HexBadge } from "./HexBadge";
 import { Glyph } from "./ServiceGlyphs";
 import { BOTTOM_TICKS, CHEVRONS, H, NODES, SEGMENTS, SIGNAL, TOP_TICKS, W, servicePoints, type MapNode } from "./nodes";
@@ -23,12 +25,14 @@ import { BOTTOM_TICKS, CHEVRONS, H, NODES, SEGMENTS, SIGNAL, TOP_TICKS, W, servi
  * Guided run: the first time the map is on screen it steps through the six areas once (2.6 s each) and comes back
  * to step 1. A Pause button shows while it runs; it waits while the map is off screen, stops for good at the first
  * click, tap or key press in the map, and never starts with reduced motion. Without JavaScript every entry is listed.
+ * `sessions`: per area id, up to two real sessions whose title names that topic (lib/session-links.ts, strict keywords);
+ * an area with none shows nothing extra.
  * Styles: app/styles/services-map.css (classes .sk-*).
  */
 const TOUR = ["data", "ml", "gen", "agents", "guard", "ops", "data"];
 const TOUR_MS = 2600;
 
-export function ServicesMap({ label = "AWS service areas", more = "and more as AWS releases them" }: { label?: string; more?: string }) {
+export function ServicesMap({ label = "AWS service areas", more = "and more as AWS releases them", sessions = {} }: { label?: string; more?: string; sessions?: Record<string, SessionLink[]> }) {
   const [sel, setSel] = useState(NODES[0].id);
   const [said, setSaid] = useState("");
   const [tour, setTour] = useState<"off" | "run" | "paused" | "done">("off");
@@ -154,6 +158,20 @@ export function ServicesMap({ label = "AWS service areas", more = "and more as A
                   ))}
                 </ul>
                 <p className="sk-more">{more}</p>
+                {(sessions[n.id]?.length ?? 0) > 0 && (
+                  <>
+                    <h4 className="sk-svc-title">Our sessions on this</h4>
+                    <ul className="sk-talks">
+                      {sessions[n.id].map((t) => (
+                        <li key={t.url}>
+                          <a className="sk-talk" href={t.url} target="_blank" rel="noopener">
+                            <span>{t.title}</span>{t.upcoming && <span className="sk-talk-up">Upcoming</span>}<NewTab />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 {nx && (
                   <div className="sk-foot">
                     <button type="button" className="sk-next" onClick={() => document.getElementById(nodeId(nx.id))?.focus()}>

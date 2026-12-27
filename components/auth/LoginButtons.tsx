@@ -23,17 +23,15 @@ export function LoginButtons({ next, providers }: { next: string; providers: Pro
   const [busy, setBusy] = useState<Provider | null>(null);
   const [error, setError] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  /* Tell the scene (the .lg wrapper) which button is pointed at or pressed. Decoration only. */
-  const hot = (id: Provider | null) => { const lg = box.current?.closest(".lg"); if (lg) id ? lg.setAttribute("data-hot", id) : lg.removeAttribute("data-hot"); };
   const order = [...PROVIDERS].sort((a, b) => Number(providers[b.id]) - Number(providers[a.id]));
 
   async function go(provider: Provider) {
-    setBusy(provider); setError(null); box.current?.closest(".lg")?.setAttribute("data-busy", provider);
+    setBusy(provider); setError(null);
     const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(safeNext(next))}`;
     const { createClient } = await import("@/lib/supabase/client"); // loaded on press, not with the page
     const { error: err } = await createClient().auth.signInWithOAuth({ provider, options: { redirectTo } });
     // On success the browser is already leaving for the provider; only a failure lands here.
-    if (err) { box.current?.closest(".lg")?.removeAttribute("data-busy"); setBusy(null); setError("We couldn't reach that sign-in service just now. Please try again, or pick another one."); }
+    if (err) { setBusy(null); setError("We couldn't reach that sign-in service just now. Please try again, or pick another one."); }
   }
 
   return (
@@ -43,7 +41,6 @@ export function LoginButtons({ next, providers }: { next: string; providers: Pro
         const open = providers[p.id];
         return (
           <button key={p.id} type="button" className={`btn btn-ghost au-provider au-provider-${p.id}${open ? "" : " is-off"}`} onClick={() => go(p.id)}
-            onMouseEnter={() => open && hot(p.id)} onMouseLeave={() => hot(null)} onFocus={() => open && hot(p.id)} onBlur={() => hot(null)}
             disabled={busy !== null || !open} aria-busy={busy === p.id}>
             <svg viewBox="0 0 24 24" className="au-provider-ic" aria-hidden="true">{p.icon}</svg>
             <span>{busy === p.id ? `Opening ${p.label}…` : `Continue with ${p.label}`}</span>

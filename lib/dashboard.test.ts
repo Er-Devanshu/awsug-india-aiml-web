@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fmt, isEmpty, levelProgress, MAX_LEVEL, parseDashboard, placeText, previewAllowed, pts, SAMPLE, shortDate } from "./dashboard.ts";
+import { fmt, isEmpty, levelProgress, MAX_LEVEL, parseDashboard, placeText, previewAllowed, profileSteps, pts, SAMPLE, shortDate } from "./dashboard.ts";
+import { completeness, profileDetails } from "./profile.ts";
 
 test("parseDashboard(null) is the full zero state, never a crash", () => {
   for (const raw of [null, undefined, 42, "x", [], {}]) {
@@ -118,4 +119,22 @@ test("previewAllowed: on in development or with LOCAL_PREVIEW=true, off in produ
   assert.equal(previewAllowed({ NODE_ENV: "production", DASHBOARD_PREVIEW: "1" }), false);
   assert.equal(previewAllowed({ NODE_ENV: "production", LOCAL_PREVIEW: "true", VERCEL: "1" }), false);
   assert.equal(previewAllowed({ NODE_ENV: "development", VERCEL: "1" }), false);
+});
+
+test("the dashboard's details left and the profile's count use the same six details, photo included", () => {
+  const cases = [
+    { city: null, occupation: null, aws_experience: null, topics: null, linkedin_url: null, avatar_url: null },
+    { city: "Pune", occupation: "student", aws_experience: null, topics: ["Agents"], linkedin_url: null, avatar_url: "https://x/y.png" },
+    { city: " ", occupation: "other", aws_experience: "some", topics: [], linkedin_url: "https://www.linkedin.com/in/a", avatar_url: null },
+    { city: "Delhi", occupation: "professional", aws_experience: "new", topics: ["MLOps"], linkedin_url: "https://www.linkedin.com/in/b", avatar_url: "https://x/z.png" },
+  ];
+  for (const c of cases) {
+    const { filled, total } = completeness(c);
+    const left = profileSteps(c);
+    assert.equal(total, 6);
+    assert.equal(left.length, total - filled);
+    assert.deepEqual(left.map((s) => s.key), profileDetails(c).filter((d) => !d.done).map((d) => d.key));
+  }
+  assert.ok(profileSteps(cases[2]).some((s) => s.key === "avatar_url"), "a missing photo counts as a detail left");
+  assert.deepEqual(profileSteps(cases[3]), []);
 });

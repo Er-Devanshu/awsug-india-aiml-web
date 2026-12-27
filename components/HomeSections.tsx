@@ -4,6 +4,7 @@ import eventPhoto from "@/public/images/event-speaker.jpg";
 import { testimonials, site } from "@/lib/site";
 import { fetchMeetupEvents, upcoming, type MeetupEvent } from "@/lib/meetup";
 import { when } from "@/lib/when";
+import { whereLabel } from "@/lib/events-v2";
 import { DaysUntil } from "./DaysUntil";
 import { UntilEnded } from "./UntilEnded";
 import { Icon } from "./Icon";
@@ -55,8 +56,8 @@ export function SectionHead({ id, title, icon, link, dark = false }: {
   );
 }
 
-/** "Online", or the venue name without its street address. */
-const where = (e: MeetupEvent) => (e.online ? "Online" : e.location.split(" (")[0]);
+/** "Online", or "In person · " and the venue with its city (lib/events-v2.ts). */
+const where = (e: MeetupEvent) => whereLabel(e);
 
 /* Upcoming events (cream section), live from Meetup's iCal feed and refreshed every 5 minutes (lib/refresh.ts):
    the next event in a dark photo panel, then up to two light cards. The full list, with past events, is on /events. */

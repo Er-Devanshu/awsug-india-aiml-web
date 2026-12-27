@@ -75,3 +75,6 @@
 .mp-rank .mdr-user { overflow-wrap: break-word; word-break: normal; }
 .mp-rank tbody th { width: 100%; }
 .md .md-banner a[aria-current="page"]:not(.btn) { color: #fff; }
+
+/* 400% zoom / 320px phones: the ranking table was 40px wider than the screen. */
+@media (max-width: 359px) { .mp-rank { table-layout: fixed; } .mp-rank td, .mp-rank tbody th, .mp-rank thead th { padding-inline: 6px; } .mp-rank td, .mp-rank tbody th { overflow-wrap: anywhere; } .mp-rank thead th:first-child { width: 50px; } .mp-rank thead th:last-child { width: 4.75rem; } .mp-rank .mdr-user { overflow-wrap: anywhere; min-width: 0; } }

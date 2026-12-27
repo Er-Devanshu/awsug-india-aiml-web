@@ -40,7 +40,7 @@
 AWS User Group India AI/ML is a community for everyone who wants to learn and build with AI and machine learning on AWS. We want every event, chat and post to be safe, welcoming and useful. By joining our Meetup group or attending an event, you agree to follow this Code of Conduct and the [AWS Code of Conduct](https://aws.amazon.com/codeofconduct/).
 
 ## What we expect
-- Be kind and respectful to every member, speaker, volunteer and sponsor.
+- Be kind and respectful to every member, speaker, organiser and sponsor.
 - Help keep the space safe and supportive, especially for people who are new.
 - Give accurate information when you register or join a session.
 - Follow instructions from organisers and moderators.

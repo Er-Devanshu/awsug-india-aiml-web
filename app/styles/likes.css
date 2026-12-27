@@ -21,7 +21,7 @@
   --sc-shade: rgba(0,2,12,.4);
   /* skin keeps its warmth in the evening light, a little dimmer */ --sc-s1: #E2B898; --sc-s2: #C79470; --sc-s3: #A26E4C; --sc-s4: #7D5036; --sc-s5: #553322;
   --sc-hair: #17121F; --sc-grey: #A9A5B4; --sc-green: #6B8746; --sc-cream: #D8D6E4; --sc-maroon: #8E4A7E; --sc-mustard: #B7A3E6; --sc-glass: rgba(246,244,255,.55); --sc-chai: #9A6A45; --sc-samosa: #C99556;
-  --lk-text-2: #BAC3DD; --lk-chip: #17224A; --lk-on: #A45BF7; --lk-on-text: #FFFFFF; --lk-ring: rgba(201,166,255,.28); --lk-flash: #F6F4FF;
+  --lk-text-2: #BAC3DD; --lk-chip: #17224A; --lk-on: #7638D6; --lk-on-text: #FFFFFF; --lk-ring: rgba(201,166,255,.28); --lk-flash: #F6F4FF;
 }
 .lk-sec .sec-head { margin-bottom: 14px; }
 .lk-lede { margin: 0 0 28px; max-width: 60ch; font-size: 1.1875rem; line-height: 1.5; color: var(--lk-text-2); }
@@ -142,7 +142,7 @@
 .ev .sl { opacity: 0; transition: opacity .18s; }
 .ev .scr-net { transition: opacity .4s; }
 .ev[data-ch="session"] .scr-net, .ev[data-ch="questions"] .scr-net { opacity: 0; }
-.ev .sl-title { font-size: 15px; font-weight: 700; }
+.ev .sl-title { font-size: .9375rem; font-weight: 700; }
 .ev[data-slide="hi"] .sl-hi, .ev[data-slide="plan"] .sl-plan, .ev[data-slide="net"] .sl-net, .ev[data-slide="code"] .sl-code,
 .ev[data-slide="flow"] .sl-flow, .ev[data-slide="ask"] .sl-ask, .ev[data-slide="smile"] .sl-smile, .ev[data-slide="cup"] .sl-cup { opacity: 1; }
 .ev[data-slide="cup"] .sl-cup .steam { animation: ev-steam 2.4s ease-in-out infinite; }

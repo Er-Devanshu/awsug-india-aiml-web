@@ -38,6 +38,9 @@
   --color-stone-300: #CBD4E8;
   --color-stone-600: #B9C4DC;
 }
+/* One size for the main title of every public inner page (About, Contact, Code of Conduct, 404). Home's hero and the
+   Events page's painted "Events" keep their own scale. */
+:root { --title-page: clamp(2.75rem, 5.6vw, 6rem); }
 /* Colours used inside SVG markup (Hero, IndiaMap, AboutSkyline). Named after the light value. */
 :root { --art-e9b26a: #E9B26A; --art-f27a1a: #F27A1A; --art-2a221c: #2A221C; --art-1c1713: #1C1713; --art-ffb877: #FFB877; --art-9a4410: #9A4410; --art-14110f: #14110F; --art-d9651a: #D9651A; --art-6e2f0c: #6E2F0C; --art-a8481a: #A8481A; --art-3a1808: #3A1808; --art-0e0b09: #0E0B09; --art-2b1609: #2B1609; --art-0b0908: #0B0908; --art-eab774: #EAB774; --art-8a5a1e: #8A5A1E; --art-ffb066: #FFB066; --art-c2581a: #C2581A; --art-e8862e: #E8862E; --art-ff9a3d: #FF9A3D; --art-e0620f: #E0620F; --art-8a3a0e: #8A3A0E; }
 :root:where([data-theme="dark"]) { --art-e9b26a: #C47DFE; --art-f27a1a: #A25AF5; --art-2a221c: #22376A; --art-1c1713: #16264A; --art-ffb877: #D09DFF; --art-9a4410: #6230B7; --art-14110f: #0A1429; --art-d9651a: #8B4CE4; --art-6e2f0c: #47248A; --art-a8481a: #7036CD; --art-3a1808: #12203E; --art-0e0b09: #091225; --art-2b1609: #0E1A34; --art-0b0908: #081123; --art-eab774: #C886FE; --art-8a5a1e: #612FB5; --art-ffb066: #CB8CFF; --art-c2581a: #7F40DC; --art-e8862e: #A85EF8; --art-ff9a3d: #BC6BFC; --art-e0620f: #894AE3; --art-8a3a0e: #582BA6; }

@@ -46,7 +46,9 @@ export function checkWelcome(raw: Raw): WelcomeCheck {
 /** Friendly words for a ?error= code on /login. Unknown codes get the general line. */
 export function loginErrorText(code: string | undefined): string | null {
   if (!code) return null;
-  if (code === "profile") return "You signed in, but we couldn't load your member profile. Please try again in a moment.";
+  if (code === "profile") return "You signed in, but we couldn't load your member profile. Sign out and sign in again, or email us if it keeps happening.";
   if (code === "cancelled") return "Sign-in was cancelled. You can try again whenever you like.";
+  if (code === "link_expired") return "That sign-in link has expired or was already used. Enter your email to get a new one.";
+  if (code === "link_other_browser") return "Open the link in the same browser you asked for it from, or enter your email again.";
   return "Sign-in didn't work that time. Please try again.";
 }

@@ -37,6 +37,11 @@ test("login error codes become kind words", () => {
   assert.equal(loginErrorText(undefined), null);
   assert.match(loginErrorText("profile")!, /profile/);
   assert.match(loginErrorText("<script>")!, /didn't work/);
+  assert.match(loginErrorText("cancelled")!, /cancelled/);
+  assert.match(loginErrorText("link_expired")!, /expired or was already used/);
+  assert.match(loginErrorText("link_other_browser")!, /same browser/);
+  assert.match(loginErrorText("failed")!, /didn't work/);
+  for (const code of ["cancelled", "link_expired", "link_other_browser", "failed", "profile"]) assert.doesNotMatch(loginErrorText(code)!, /!/);
 });
 
 test("news and offers: optional, never assumed, open to everyone", () => {

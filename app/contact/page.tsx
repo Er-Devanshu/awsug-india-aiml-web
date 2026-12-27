@@ -16,7 +16,7 @@ import { NewTab } from "@/components/NewTab";
 const ASKS = ["Want to give a talk?", "Got a venue for a meetup?", "An idea for the site?"];
 
 export const metadata = pageMeta("/contact", "Contact and FAQ: join or speak · AWS User Group India AI/ML",
-  "How to join AWS User Group India AI/ML, give a talk, host a session or partner with us, plus answers on cost, online sessions and experience needed.");
+  "How to join AWS User Group India AI/ML, give a talk, host a session or partner with us, plus answers on cost, virtual and in-person events and experience needed.");
 
 /**
  * Contact. Title, one paragraph and the four contact buttons next to Devanshu's sunset skyline image, which fills the
@@ -44,8 +44,8 @@ export default async function ContactPage() {
           <div className="cx-art-frame">
             {/* contact-skyline.webp: Devanshu's 1670px image upscaled 2x (Lanczos + light sharpening) so it stays sharp when it fills half the screen. Default quality 75: half the size of 90 with no visible banding in the sky (checked 15 Dec 2026); phones get a smaller copy. */}
             {/* loading="lazy": the copy for the other theme is hidden, so browsers don't download it until the lamp is switched. */}
-            <Image className="cx-sky-day" src={skyline} alt="" loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
-            <Image className="cx-sky-night" src={skylineNight} alt="" loading="lazy" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-day" src={skyline} alt="" loading="eager" fill sizes="(max-width: 1023px) 100vw, 72vw" />
+            <Image className="cx-sky-night" src={skylineNight} alt="" loading="eager" fill sizes="(max-width: 1023px) 100vw, 72vw" />
             <span className="cx-art-sheen" aria-hidden="true" />
           </div>
           <div className="cx-chat" role="group" aria-label="Examples of what people write to us about">
