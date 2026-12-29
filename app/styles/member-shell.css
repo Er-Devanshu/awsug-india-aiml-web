@@ -147,3 +147,8 @@ html:has(.ms-side) .ft { display: none !important; }
   .ms-side, .ms-bar, .ms-sheet { display: none !important; }
   .ms-main { padding: 0 !important; }
 }
+
+/* Keyboard focus and in-page jumps stop clear of the fixed site header and, below 1024 px, the bottom bar
+   (WCAG 2.4.11: a focused control is never hidden underneath them). */
+html:has(.ms-bar) { scroll-padding-top: 96px; }
+@media (max-width: 1023.98px) { html:has(.ms-bar) { scroll-padding-bottom: 88px; } }

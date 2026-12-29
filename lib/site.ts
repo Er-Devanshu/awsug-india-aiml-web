@@ -35,34 +35,48 @@ export const site = {
   showTestimonials: false,
 } as const;
 
-/* Only real people: two Community Leaders, the Lead Organiser and two Event Organisers (Devanshu, 14 Dec 2026). Other roles are open slots, never made-up names. */
+/* Only real people: two Community Leaders and five in the Organising Team (titles from Devanshu, 28 Dec 2026)
+   for technical work and creatives (Devanshu, 28 Dec 2026). Other roles are open slots, never made-up names. */
 /* `photo`: cut out on a transparent background (public/images/), so the colour behind it follows the theme. Without one, the frame shows the initials. */
-/* `focus`: what each person looks after. `icon` is a name from Icon.tsx, or from BrandIcon.tsx when `brand` is set. */
-type Leader = { name: string; initials: string; role: string; photo?: string; focus: { label: string; icon: string; brand?: boolean }[] };
+/* `story`: two short sentences on what each person does (Devanshu, 28 Dec 2026). `link` turns those words of the story into a link.
+   `scene`: which world the person stands in (colour and icon of the person's card in components/about/team-f/TeamShowcase.tsx). Devanshu's story: 28 Dec 2026. */
+export type LeaderScene = "tech" | "plan" | "backstage" | "games" | "virtual" | "cloud" | "design";
+type Leader = { name: string; initials: string; role: string; photo?: string; story: string; link?: { text: string; href: string }; scene: LeaderScene };
 export const leaders: Leader[] = [
   {
-    name: "Devanshu Tayal", initials: "DT", role: "Community Leader",
-    focus: [{ label: "Technical side", icon: "code" }],
-    photo: "/images/leader-devanshu.webp",
+    name: "Devanshu Tayal", initials: "DT", role: "Community Leader", scene: "tech",
+    story: "Devanshu leads everything technical, from session topics and speakers to this website. Have an idea for a talk? Say hello.",
+    link: { text: "Say hello", href: "/contact" },
+    photo: "/images/team-f-portraits/devanshu.webp",
   },
   {
-    name: "Priyanka Khatri", initials: "PK", role: "Community Leader",
-    focus: [{ label: "Operations side", icon: "calendar" }],
+    name: "Priyanka Khatri", initials: "PK", role: "Community Leader", scene: "plan",
+    story: "Priyanka turns every event from a long list into a finished day: venue, budget, swag and the plan from start to finish. By the time you walk in, it's all in place.",
   },
   {
-    name: "Harsh Khatri", initials: "HK", role: "Lead Organiser",
-    focus: [{ label: "Backend operations", icon: "layers" }, { label: "All social media", icon: "globe" }],
-    photo: "/images/organiser-harsh.webp",
+    name: "Harsh Khatri", initials: "HK", role: "Organising Team", scene: "backstage",
+    story: "Harsh runs what happens behind the scenes, so the event you see keeps moving. The posts on our social channels come from Harsh too.",
+    photo: "/images/team-f-portraits/harsh.webp",
   },
   {
-    name: "Shyamal Joshi", initials: "SJ", role: "Event Organiser",
-    focus: [{ label: "Fun games", icon: "game" }, { label: "Instagram", icon: "instagram", brand: true }],
-    photo: "/images/leader-shyamal.webp",
+    name: "Shyamal Joshi", initials: "SJ", role: "Organising Team", scene: "games",
+    story: "When a room full of strangers starts laughing together, it's probably one of Shyamal's games. The fun carries on over on our Instagram.",
+    photo: "/images/team-f-portraits/shyamal.webp",
   },
   {
-    name: "Hitesh Solanki", initials: "HS", role: "Event Organiser",
-    focus: [{ label: "LinkedIn marketing", icon: "linkedin", brand: true }, { label: "Virtual events", icon: "laptop" }],
-    photo: "/images/leader-hitesh.webp",
+    name: "Hitesh Solanki", initials: "HS", role: "Organising Team", scene: "virtual",
+    story: "Hitesh keeps our virtual events running smoothly for everyone joining from home. The community's story on LinkedIn is told by Hitesh too.",
+    photo: "/images/team-f-portraits/hitesh.webp",
+  },
+  {
+    name: "Nidhi Thakore", initials: "NT", role: "Organising Team", scene: "cloud",
+    story: "Nidhi plans our sessions, brings in the technical talks and helps build this platform. She also looks after our challenges, hackathons and learning series.",
+    photo: "/images/team-f-portraits/nidhi.webp",
+  },
+  {
+    name: "Maitry Patel", initials: "MP", role: "Organising Team", scene: "design",
+    story: "Maitry creates everything visual for the community, from social media posts and event banners to UI and UX design. She also builds our learning series together with Nidhi.",
+    photo: "/images/team-f-portraits/maitry.webp",
   },
 ];
 

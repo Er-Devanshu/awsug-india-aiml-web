@@ -8,7 +8,7 @@ import { parseMemberQuery } from "@/lib/leaders";
 import { PreviewBanner, SampleSwitch } from "../PreviewBanner";
 import { previewNav, sampleUser } from "../sample";
 import { previewLink, ROLE_SWITCH_LABEL } from "../team-links";
-import { asTeamRole, SAMPLE_ACTIVITY, SAMPLE_COUNTS, SAMPLE_LIST, SAMPLE_PAGES, sampleTeamData, TEAM_ROLES } from "../team-sample";
+import { asTeamRole, SAMPLE_ACTIVITY, SAMPLE_COUNTS, SAMPLE_LIST, SAMPLE_MEMBERS, sampleTeamData, TEAM_ROLES } from "../team-sample";
 import "../../../styles/member-shell.css";
 import "../../../styles/member.css";
 import "../../../styles/member-dash.css";
@@ -38,10 +38,10 @@ export default async function LeadersPreview({ searchParams }: { searchParams: P
         </div></div>
       ) : (
         <LeadersArea
-          tab={tab} viewerId={SAMPLE_LIST.members[role === "super_admin" ? 0 : 1].id} viewerRole={role}
+          tab={tab} viewerId={SAMPLE_MEMBERS[role === "super_admin" ? 0 : 1].id} viewerRole={role}
           hrefFor={tabHref(base, "overview", { as: role })} linkFor={previewLink(role)} membersBase={base}
           data={sampleTeamData(true)} counts={SAMPLE_COUNTS} list={SAMPLE_LIST} query={parseMemberQuery({})}
-          pages={SAMPLE_PAGES} activity={SAMPLE_ACTIVITY} banner={banner}
+          activity={SAMPLE_ACTIVITY} banner={banner}
         />
       )}
     </ShellFrame>

@@ -22,7 +22,7 @@
 .lf-left { align-self: stretch; display: flex; flex-direction: column; min-width: 0; padding-bottom: clamp(6px, 1.4vh, 18px); container-type: inline-size; }
 .lf-scene { flex: 1 1 0; min-height: 280px; margin-bottom: clamp(14px, 2.6vh, 32px); }
 .lf-title { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .26em; margin: 0; font-size: clamp(2rem, 9.2cqi, 6.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; }
-.lf-word { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--lf-word); cursor: pointer; transition: color .7s var(--ease-brand); }
+.lf-word { padding: 7px 0; margin-block: -7px; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--lf-word); cursor: pointer; transition: color .7s var(--ease-brand); }
 .lf-word[data-lit="true"] { color: var(--lf-hot); }
 .lf-word:focus-visible { outline: 3px solid var(--lf-hot); outline-offset: 4px; }
 @media (hover: hover) { .lf-word:not([data-lit="true"]):hover { color: var(--lf-text); } }

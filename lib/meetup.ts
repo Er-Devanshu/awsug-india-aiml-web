@@ -16,7 +16,7 @@ export type MeetupEvent = {
   startsAt: string; // ISO 8601 in IST, e.g. 2026-12-18T19:00:00+05:30
   endsAt?: string;
   online: boolean;
-  location: string; // "Online", or the venue as Meetup gives it
+  location: string; // "Online", the venue as Meetup gives it, or "In person" when Meetup gives no venue yet
   url: string;
   description: string;
 };
@@ -75,15 +75,16 @@ export function parseIcs(text: string): MeetupEvent[] {
         const url = cur.URL?.value.trim();
         if (start && title && url && cur.STATUS?.value !== "CANCELLED") {
           const loc = cur.LOCATION ? unescapeText(cur.LOCATION.value) : "";
-          // Online only when Meetup says so: it marks online events "Online" and gives them no venue in the feed.
-          const online = !loc || /online/i.test(loc);
+          // Online only when Meetup says so. The feed often has no LOCATION at all (online or not), so a missing
+          // venue means "in person" here; the event format from Meetup's events page (formatsFrom) then corrects it.
+          const online = /online/i.test(loc);
           events.push({
             id: cur.UID?.value ?? url,
             title,
             startsAt: start,
             endsAt: cur.DTEND && toIst(cur.DTEND.value, cur.DTEND.params.TZID),
             online,
-            location: online ? "Online" : loc,
+            location: online ? "Online" : loc || "In person",
             url,
             description: cur.DESCRIPTION ? unescapeText(cur.DESCRIPTION.value) : "",
           });
@@ -107,6 +108,51 @@ export function upcoming(events: MeetupEvent[], now = new Date()): MeetupEvent[]
   return events.filter((e) => !hasEnded(e, now.getTime()));
 }
 
+export type EventFormat = { online: boolean; location: string };
+
+/**
+ * Online or in person for each upcoming event, from the JSON Meetup embeds in its Upcoming events page
+ * (eventType "ONLINE" / isOnline true; otherwise in person, with the venue name and city when Meetup has them).
+ * Keyed by the event's numeric id. Undefined if the page has no event data.
+ */
+export function formatsFrom(html: string): Map<string, EventFormat> | undefined {
+  const json = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+  if (!json) return undefined;
+  let state: Record<string, { eventUrl?: string; isOnline?: boolean; eventType?: string; venue?: { __ref?: string } | null; name?: string; city?: string }>;
+  try {
+    state = JSON.parse(json)?.props?.pageProps?.__APOLLO_STATE__ ?? {};
+  } catch {
+    return undefined;
+  }
+  const out = new Map<string, EventFormat>();
+  for (const [key, e] of Object.entries(state)) {
+    if (!key.startsWith("Event:") || !e.eventUrl) continue;
+    const id = /\/events\/(\d+)/.exec(e.eventUrl)?.[1];
+    if (!id) continue;
+    const online = e.isOnline === true || e.eventType === "ONLINE";
+    const v = e.venue?.__ref ? state[e.venue.__ref] : undefined;
+    const name = v?.name?.trim() ?? "";
+    const city = v?.city?.trim() ?? "";
+    const venue = /online/i.test(name) ? "" : [name, city && !name.includes(city) ? city : ""].filter(Boolean).join(", ");
+    out.set(id, { online, location: online ? "Online" : venue || "In person" });
+  }
+  return out.size ? out : undefined;
+}
+
+/** The Upcoming page's format wins over the feed; events it doesn't list keep the feed's value. */
+export function applyFormats(events: MeetupEvent[], formats: Map<string, EventFormat> | undefined): MeetupEvent[] {
+  if (!formats) return events;
+  return events.map((e) => {
+    const f = formats.get(/\/events\/(\d+)/.exec(e.url)?.[1] ?? "");
+    if (!f) return e;
+    // A venue already in the feed is kept for in-person events (it has the full address)
+    return { ...e, online: f.online, location: f.online ? "Online" : e.location !== "In person" && !/online/i.test(e.location) ? e.location : f.location };
+  });
+}
+
+const UPCOMING_URL = "https://www.meetup.com/awsaimlindia/events/?type=upcoming";
+let lastFormats: Map<string, EventFormat> | undefined;
+
 let lastGood: MeetupEvent[] | null = null;
 
 /**
@@ -123,5 +169,10 @@ export async function fetchMeetupEvents(): Promise<MeetupEvent[] | null> {
       console.warn("[meetup] iCal feed unreadable, using last good events:", (err as Error).message);
     }
   } else if (text !== undefined) console.warn("[meetup] iCal feed is not a calendar, using last good events");
-  return lastGood;
+  if (!lastGood) return lastGood;
+  const page = await readMeetup(UPCOMING_URL, REFRESH.events, "text/html");
+  const formats = page ? formatsFrom(page) : undefined;
+  if (formats) lastFormats = formats;
+  else console.warn(`[meetup] Upcoming page ${page ? "changed shape" : "unreachable"}: ${lastFormats ? "using the last good formats" : "online/in person from the feed only"}`);
+  return applyFormats(lastGood, formats ?? lastFormats);
 }

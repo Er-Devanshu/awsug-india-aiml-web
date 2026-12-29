@@ -10,9 +10,13 @@ import { NavPill, isCurrentPath } from "./header-nav/NavPill";
 
 type NavItem = { label: string; href: string };
 
-/** `nav` is the menu after page switches (app/layout.tsx); `login` is false while member sign-in is off. */
-export function SiteHeader({ nav = site.nav, login = false }: { nav?: readonly NavItem[]; login?: boolean }) {
+/** `nav` is the menu after page switches (app/layout.tsx); `takePart` the new pages that are switched on, and
+    `previewTakePart` every new page as a preview link (only set on a local preview machine, used on /preview/*);
+    `login` is false while member sign-in is off. */
+export function SiteHeader({ nav = site.nav, login = false, takePart = [], previewTakePart = null }:
+  { nav?: readonly NavItem[]; login?: boolean; takePart?: readonly NavItem[]; previewTakePart?: readonly NavItem[] | null }) {
   const path = usePathname();
+  const more = previewTakePart && path.startsWith("/preview/") ? previewTakePart : takePart;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   // Signed in? A Supabase session cookie is enough to swap "Log in" for "Your dashboard"; the pages themselves check properly.
@@ -54,7 +58,7 @@ export function SiteHeader({ nav = site.nav, login = false }: { nav?: readonly N
           </span>
         </Link>
 
-        <NavPill items={nav} path={path} />
+        <NavPill items={nav} path={path} takePart={more} />
         <div className="flex h-full items-center justify-self-end gap-3">
           <ThemeLamp />
           {login && <Link href={account.href} className="login-btn login-bar">{account.label}</Link>}
@@ -68,6 +72,9 @@ export function SiteHeader({ nav = site.nav, login = false }: { nav?: readonly N
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-sand bg-cream px-4 pb-5 pt-2 md:hidden">
           {nav.map((n) => (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={isCurrentPath(path, n.href) ? "page" : undefined} className="np-sheet-link block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
+          ))}
+          {more.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={isCurrentPath(path, n.href) ? "page" : undefined} className="np-sheet-link block rounded-lg px-3 py-3.5 text-[1.0625rem] font-medium text-ink">{n.label}</Link>
           ))}
           {login && <Link href={account.href} onClick={() => setOpen(false)} className="login-btn mt-3 w-full">{account.label}</Link>}

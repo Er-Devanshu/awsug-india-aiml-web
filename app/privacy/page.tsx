@@ -77,7 +77,7 @@ export default function PrivacyPage() {
 
           <Sec n={2}>
             <div className="au-pv-cards">
-              <div className="au-pv-card"><b>Other members</b><p>Only your username and points, on rankings, and only if you choose to appear.</p></div>
+              <div className="au-pv-card"><b>Other members</b><p>Only your username and points on rankings, and your username and streak on the public streak board, and only if you choose to appear.</p></div>
               <div className="au-pv-card"><b>Our community team</b><p>Only our small community team can use your details, and only to run the community.</p></div>
             </div>
           </Sec>

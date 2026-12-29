@@ -10,7 +10,7 @@ export type ShellLink = { key: string; label: string; href: string; icon: string
 
 export const ICON: Record<string, string> = {
   dashboard: "layers", announcements: "mic", learnings: "book", quizzes: "brain", challenges: "target",
-  blogs: "spark", ranking: "chart", profile: "users", admin: "shield", leaders: "star",
+  blogs: "spark", ranking: "chart", profile: "users", admin: "shield", leaders: "star", super: "crown",
 };
 
 export const PROFILE_HREF = "/dashboard/profile";
@@ -26,11 +26,12 @@ export function memberLinks(nav: ShellNav): ShellLink[] {
   ];
 }
 
-/** Team links by role: admins get Admin; Community Leaders and Super admins get Admin and Leaders. */
+/** Team links by role: admins get Admin; Community Leaders get Admin and Leaders; Super admins also get Super admin. */
 export function teamLinks(role: Role): ShellLink[] {
   if (!isTeam(role)) return [];
   const out: ShellLink[] = [{ key: "admin", label: "Admin", href: "/admin", icon: ICON.admin, team: true }];
   if (canLead(role)) out.push({ key: "leaders", label: "Leaders", href: "/leaders", icon: ICON.leaders, team: true });
+  if (role === "super_admin") out.push({ key: "super", label: "Super admin", href: "/super", icon: ICON.super, team: true });
   return out;
 }
 

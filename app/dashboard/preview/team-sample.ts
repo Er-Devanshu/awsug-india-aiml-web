@@ -1,7 +1,7 @@
 /* SAMPLE DATA for the Admin and Leaders previews. Every name says "Sample"; nothing here is a real member, post or
    count, and nothing reads the database. Served only where previewAllowed() is true. */
 import type { Announcement, LearningItem, Section } from "@/lib/content";
-import { pageInfo, type ActivityLine, type Member, type MemberList, type Overview, type PageSwitch, type Role } from "@/lib/leaders";
+import { pageInfo, type ActivityLine, type Member, type MemberList, type Overview, type Role } from "@/lib/leaders";
 import { monthlyJoins, todoItems, type TeamData } from "@/lib/team";
 import { SAMPLE_ANNOUNCEMENTS } from "./sample";
 
@@ -38,19 +38,12 @@ export const SAMPLE_MEMBERS: Member[] = Array.from({ length: 12 }, (_, i) => ({
 export const SAMPLE_LIST: MemberList = { members: SAMPLE_MEMBERS, info: pageInfo(1, SAMPLE_MEMBERS.length), failed: false };
 export const SAMPLE_COUNTS: Overview = { members: 7, admins: 2, leaders: 2, superAdmins: 1, joined30: 6, onboarded: 11, promo: 4 };
 
-export const SAMPLE_PAGES: PageSwitch[] = [
-  { slug: "home", label: "Home", visible: true, alwaysOn: true, ready: true },
-  { slug: "about", label: "About", visible: true, alwaysOn: false, ready: true },
-  { slug: "events", label: "Events", visible: true, alwaysOn: false, ready: true },
-  { slug: "contact", label: "Contact", visible: true, alwaysOn: false, ready: true },
-];
-
 export const SAMPLE_ACTIVITY: ActivityLine[] = [
   { id: "a1", at: day("2026-12-26"), text: "Sample Leader One made Sample Admin Two an Admin." },
-  { id: "a2", at: day("2026-12-24"), text: "Sample Admin One switched Announcements on." },
+  { id: "a2", at: day("2026-12-24"), text: "Sample Super admin switched Announcements on." },
   { id: "a3", at: day("2026-12-20"), text: "Sample Super admin made Sample Leader Two a Community Leader." },
   { id: "a4", at: day("2026-12-18"), text: "Sample Leader One removed an account (fake account)." },
-  { id: "a5", at: day("2026-12-11"), text: "Sample Leader One switched Events on." },
+  { id: "a5", at: day("2026-12-11"), text: "Sample Super admin switched Events on." },
 ];
 
 export const SAMPLE_ADMIN_ANNOUNCEMENTS: Announcement[] = [

@@ -41,7 +41,8 @@ export function eventsSchema(events: EventItem[]) {
       endDate: e.endsAt,
       eventStatus: `https://schema.org/${e.cancelled ? "EventCancelled" : "EventScheduled"}`,
       eventAttendanceMode: `https://schema.org/${e.online ? "Online" : "Offline"}EventAttendanceMode`,
-      location: e.online ? { "@type": "VirtualLocation", url: e.url } : { "@type": "Place", name: e.location, address: e.location },
+      // In person with no venue from Meetup yet: leave the place out rather than invent one
+      location: e.online ? { "@type": "VirtualLocation", url: e.url } : e.location && e.location !== "In person" ? { "@type": "Place", name: e.location, address: e.location } : undefined,
       image: e.image ? [new URL(e.image, site.url).href] : undefined,
       url: e.url,
       organizer: { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url },

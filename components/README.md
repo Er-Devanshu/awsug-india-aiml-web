@@ -52,7 +52,7 @@ In the tables below:
 | [`ThemeLamp.tsx`](ThemeLamp.tsx) | client | The light switch: the logo's bulb on a cord. Lit is light, out is dark. Click, pull, or press Enter or Space. The new theme opens from the bulb, or closes back into it. The choice is saved and shared with other open tabs |
 | [`SiteFooter.tsx`](SiteFooter.tsx) | client | Logo, copyright and network line, Code of Conduct link, round social icons. The icons are left out on `/contact` |
 | [`SocialButtons.tsx`](SocialButtons.tsx) | shared | Meetup, Instagram and LinkedIn as buttons, or round icons with `iconOnly`. `email` adds an Email button, marked "soon" until `site.contactEmail` is set |
-| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for simple pages: title, text, optional "Full page coming soon" label, and Join and Back to home buttons. Used by Challenges and the "page not found" page |
+| [`PageIntro.tsx`](PageIntro.tsx) | server | Top block for simple pages: title, text, optional "Full page coming soon" label, and Join and Back to home buttons. Not used by any page right now (29 Dec 2026); kept as the starting point app/README.md suggests |
 
 <p align="right"><a href="#top">↑ back to top</a></p>
 
@@ -76,9 +76,9 @@ In the tables below:
 | [`member-shell/`](member-shell/) | mixed | Signed-in area frame: sidebar (desktop), bottom bar and More sheet (phone), announcements dot. Items come from open sections ([`lib/sections.ts`](../lib/sections.ts)) |
 | [`member-pages/`](member-pages/) | mixed | Announcements, Learnings (filters, Start / Mark as done) and Ranking pages |
 | [`profile/`](profile/) | client | Profile page: live card, hexagon steps, sections with their own Save, photo upload / login photo / remove, authenticator, leave |
-| [`leaders/`](leaders/) | mixed | Parts used by /leaders: `Overview`, `MembersTable` with `MemberActions` (change role, remove account), `PageSwitches`, `ActivityLog`. Helpers in [`lib/leaders.ts`](../lib/leaders.ts) |
-| [`admin/`](admin/) | mixed | Announcements and learnings forms with preview, member section switches (`SectionSwitchList`) |
-| [`team/`](team/) | mixed | /admin and /leaders: `TeamFrame` (title and tabs), `AdminArea`, `LeadersArea`, `TeamOverview` (to-do, joins per month, team, latest changes), `AccessTable` (who can do what), `TeamGate` (authenticator set-up and 12-hourly code). Data in [`lib/team.ts`](../lib/team.ts) |
+| [`leaders/`](leaders/) | mixed | Parts used by /leaders: `Overview`, `MembersTable` with `MemberActions` (change role, remove account), `ActivityLog`. Helpers in [`lib/leaders.ts`](../lib/leaders.ts) |
+| [`admin/`](admin/) | mixed | Announcements and learnings forms with preview. No page or section switches: only the Super admin switches pages, in /super |
+| [`team/`](team/) | mixed | /admin and /leaders: `TeamFrame` (title and tabs), `AdminArea`, `LeadersArea`, `TeamOverview` (to-do, joins per month, team, latest changes), `AccessTable` (who can do what), `TeamGate` (authenticator set-up and 12-hourly code), `SuperPagesLink` (the one "Switch pages in Super admin" line a Super admin sees). Data in [`lib/team.ts`](../lib/team.ts) |
 | [`Voices.tsx`](Voices.tsx) | client | Not shown while `site.showTestimonials` is false. The testimonials: one card in front, one tilted on each side. The next comes forward every 6 seconds (`--turn` in `home.css`). It waits under the mouse, with keyboard focus, or off screen, and stops after a tap or swipe on a touch screen or with the pause button before the dots. The front card has a two-colour edge with two lights running round it, and Indian landmarks (`skyline-mask.svg`) behind the quote. Orange in front and violet at the sides in dark, the other way round in light |
 
 <details>

@@ -37,6 +37,8 @@
 | `skyline-mask.svg` | Landmarks behind the testimonials, coloured by the theme ([`Voices.tsx`](../../components/Voices.tsx)) | 1454×200 · 50 KB | Made by [`silhouette.mjs`](../../scripts/skyline/silhouette.mjs) |
 | `share.png` | Preview when a link to the site is shared ([`lib/seo.ts`](../../lib/seo.ts)) | 1200×630 · 108 KB | The group's logo kit |
 | `leader-hitesh.webp` | About, Event Organiser card, both themes | 1200×900 · 44 KB | Supplied by Devanshu |
+| `member-nidhi.webp` | About, Organiser card, both themes | 1200×900 · 68 KB | Supplied by Devanshu |
+| `member-maitry.webp` | About, Organiser card, both themes | 1200×900 · 113 KB | Supplied by Devanshu |
 | [`events/`](events/README.md) | Events, past event cards | 600 px wide | The group's Meetup event banners |
 
 > [!IMPORTANT]

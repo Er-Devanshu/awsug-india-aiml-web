@@ -42,9 +42,18 @@ const nextConfig: NextConfig = {
     ],
   }],
   // Event covers on /events come from each Meetup event's preview image (lib/event-images.ts).
-  images: { qualities: [75], remotePatterns: [{ protocol: "https", hostname: "secure.meetupstatic.com", pathname: "/photos/**" }] },
-  // Challenges is hidden until it is ready. To show it: remove this redirect and add the page to the menu in lib/site.ts.
-  redirects: async () => [{ source: "/challenges", destination: "/", permanent: false }],
+  // Quality 90 is for the team portraits on About, which are small and need every pixel.
+  images: { qualities: [75, 90], remotePatterns: [{ protocol: "https", hostname: "secure.meetupstatic.com", pathname: "/photos/**" }] },
+  // Challenges and the other Take part pages answer 404 until the Super admin switches them on (lib/public-pages.ts).
+  // Results, streaks and swag are now the Rewards Hub (/rewards, 28 Dec 2026): permanent (308) redirects.
+  redirects: async () => [
+    { source: "/results", destination: "/rewards", permanent: true },
+    { source: "/preview/results", destination: "/preview/rewards", permanent: true },
+    { source: "/streaks", destination: "/rewards", permanent: true },
+    { source: "/preview/streaks", destination: "/preview/rewards", permanent: true },
+    { source: "/swag", destination: "/rewards#swag", permanent: true },
+    { source: "/preview/swag", destination: "/preview/rewards#swag", permanent: true },
+  ],
 };
 
 export default nextConfig;

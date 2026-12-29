@@ -100,7 +100,7 @@ function Body({ s }: { s: Section }) {
 }
 
 export default async function CodeOfConductPage() {
-  if (!(await isVisible("code-of-conduct"))) notFound(); // switched off by a Community Leader
+  if (!(await isVisible("code-of-conduct"))) notFound(); // switched off by the Super admin
   const { meta, sections } = load();
   return (
     <div className="cc">

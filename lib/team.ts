@@ -45,17 +45,16 @@ export function monthlyJoins(dates: string[], now: number): MonthCount[] {
 const CONTENT_TAB: Record<string, string> = { announcements: "announcements", learnings: "learnings" };
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** The short list of things an admin can act on now. Empty when all is in order. */
+/** The short list of things an admin can act on now. Empty when all is in order. Switching a section on or off is the
+    Super admin's alone (in /super), so only sections the team can fill by publishing are listed. */
 export function todoItems(a: { announcementDrafts: number; learningDrafts: number; sections: Section[] }): TodoItem[] {
   const out: TodoItem[] = [];
   if (a.announcementDrafts > 0) out.push({ key: "ann-drafts", text: `${plural(a.announcementDrafts, "announcement is", "announcements are")} saved as a draft and not published yet.`, href: "/admin?tab=announcements", action: "Open announcements" });
   if (a.learningDrafts > 0) out.push({ key: "learn-drafts", text: `${plural(a.learningDrafts, "learning pick is", "learning picks are")} saved as a draft and not published yet.`, href: "/admin?tab=learnings", action: "Open learnings" });
   for (const s of a.sections) {
-    if (s.is_switched_on && !s.has_content && s.is_ready) {
-      const tab = CONTENT_TAB[s.slug];
-      out.push({ key: `empty-${s.slug}`, text: `${s.label} is switched on but has nothing published, so members can't see it yet.`, href: tab ? `/admin?tab=${tab}` : "/admin?tab=sections", action: tab ? `Add to ${s.label.toLowerCase()}` : "Open sections" });
-    } else if (!s.is_switched_on && s.has_content && s.is_ready) {
-      out.push({ key: `off-${s.slug}`, text: `${s.label} has published items but is switched off, so members can't see it.`, href: "/admin?tab=sections", action: "Open sections" });
+    const tab = CONTENT_TAB[s.slug];
+    if (tab && s.is_switched_on && !s.has_content && s.is_ready) {
+      out.push({ key: `empty-${s.slug}`, text: `${s.label} is switched on but has nothing published, so members can't see it yet.`, href: `/admin?tab=${tab}`, action: `Add to ${s.label.toLowerCase()}` });
     }
   }
   return out;
@@ -87,10 +86,9 @@ export const ACCESS: { what: string; who: Role[] }[] = [
   { what: "See their own dashboard and profile", who: ["member", "admin", "leader", "super_admin"] },
   { what: "See every member and their details", who: ["admin", "leader", "super_admin"] },
   { what: "Write, publish and delete announcements and learnings", who: ["admin", "leader", "super_admin"] },
-  { what: "Switch the six member sections on or off", who: ["admin", "leader", "super_admin"] },
   { what: "Make a member an Admin, or an Admin a member again", who: ["leader", "super_admin"] },
   { what: "Remove member accounts", who: ["leader", "super_admin"] },
-  { what: "Switch public website pages on or off", who: ["leader", "super_admin"] },
+  { what: "Switch member sections and website pages on or off (in Super admin)", who: ["super_admin"] },
   { what: "Read the activity log", who: ["leader", "super_admin"] },
   { what: "Give or take away Community Leader and Super admin", who: ["super_admin"] },
   { what: "Change someone else's profile", who: [] },

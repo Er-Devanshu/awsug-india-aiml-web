@@ -54,7 +54,7 @@ export async function setShowOnRanking(_prev: FormState, formData: FormData): Pr
   const { error } = await viewer.supabase.from("profiles").update({ show_on_ranking: show }).eq("id", viewer.userId);
   if (error) return { error: friendlyError(error) };
   refresh();
-  return { ok: show ? "Your name will be shown on rankings." : "Your name won't be shown on rankings." };
+  return { ok: show ? "Your username will be shown on rankings and the streak board." : "Your username won't be shown on rankings or the streak board." };
 }
 
 export async function setPromoOptIn(_prev: FormState, formData: FormData): Promise<FormState> {

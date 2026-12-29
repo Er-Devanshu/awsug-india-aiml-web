@@ -1,0 +1,71 @@
+/* Super admin area (/super and its sample preview; components/super/*). Builds on member.css (--md-* colours, which
+   already switch between the light cream/orange and dark navy/violet themes), member-dash.css (mx-*), team.css (tm-*)
+   and leaders.css (ld-*). Rules whose colours differ at night are followed by their :where([data-theme="dark"]) twin.
+   No motion of its own; reduced motion is fully static. */
+.sa { display: grid; gap: 20px; min-width: 0; }
+
+.sa-said { margin: 0; min-height: 0; font-size: .9375rem; line-height: 1.5; color: var(--md-muted); }
+.sa-said:empty { display: none; }
+
+/* Four numbers */
+.sa-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.sa-nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--md-card); border: 1px solid var(--md-line); min-width: 0; }
+.sa-nums dt { font-size: .9375rem; line-height: 1.4; color: var(--md-muted); }
+.sa-nums dd { margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--md-ink); }
+@media (max-width: 900px) { .sa-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Set up next and the latest activity */
+.sa-todo { margin-top: 8px; }
+.sa-latest { display: grid; gap: 0; }
+.sa-more { margin: 4px 0 0; display: flex; justify-content: flex-end; }
+
+/* Pages: two groups side by side on wide screens */
+.sa-groups { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1280px) { .sa-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sa-pages { list-style: none; margin: 8px 0 0; padding: 0; }
+.sa-page { padding: 10px 0; border-bottom: 1px solid var(--md-line); }
+.sa-page:last-child { border-bottom: 0; }
+.sa-page-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 48px; }
+.sa-page-name { display: grid; gap: 2px; min-width: 0; }
+.sa-page-name b { font-size: 1.0625rem; }
+.sa-page-name small { font-size: .875rem; color: var(--md-muted); }
+.sa-state { display: inline-flex; align-items: center; gap: 8px; font-size: .9375rem; line-height: 1.4; color: var(--md-ink); }
+.sa-state::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+.sa-state-live::before, .sa-state-always::before { background: var(--md-accent); border-color: var(--md-accent); }
+.sa-state-off, .sa-state-not_built { color: var(--md-muted); }
+.sa-state-not_built::before { border-style: dashed; border-radius: 3px; }
+.sa-state-empty { color: #9A3412; font-weight: 600; }
+.sa-state-empty::before { border-radius: 2px; background: transparent; }
+:where([data-theme="dark"]) .sa-state-empty { color: #F0D9FF; }
+.sa-page .ld-switch em { color: var(--md-muted); }
+.sa-page .ld-switch input:checked + i { background: var(--md-accent-ink); }
+/* Off: an outlined track with a muted knob, so the switch edge and knob stay visible (3:1) on the card in both themes.
+   On at night: a navy knob on the light violet track, as white would barely show. */
+.sa-page .ld-switch input:not(:checked) + i { background: transparent; box-shadow: inset 0 0 0 2px var(--md-muted); }
+.sa-page .ld-switch input:not(:checked) + i::after { background: var(--md-muted); }
+:where([data-theme="dark"]) .sa-page .ld-switch input:checked + i::after { background: var(--md-card); }
+.sa-page > .sa-said, .sa-page > .ld-error { margin-top: 6px; }
+
+/* The confirmation dialog uses leaders.css .ld-dialog; inside the member area it takes the --md colours. */
+.md .ld-dialog { background: var(--md-card); border-color: var(--md-line); color: var(--md-ink); }
+.md .ld-dialog .ld-btn { min-height: 44px; }
+
+/* Content: jump links, then the two editors */
+.sa-jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.sa-jump li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .9375rem; color: var(--md-muted); }
+.md .sa-jump a[href] { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.sa-anchor { scroll-margin-top: 110px; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) { .sa .btn, .sa .btn:hover, .ld-dialog .btn:hover { transition: none; transform: none; } }
+
+/* Weekly chart: week labels ("14 Dec") are longer than month names; on phones show every third week, uncut. */
+.sa .tm-col-m { justify-self: center; overflow: visible; }
+@media (max-width: 560px) {
+  .md .sa .tm-cols li .tm-col-m { visibility: hidden; }
+  .md .sa .tm-cols li:nth-child(3n+1):not(:nth-last-child(2)) .tm-col-m, .md .sa .tm-cols li:last-child .tm-col-m { visibility: visible; }
+}
+/* Keep the first and last week labels inside the chart on phones */
+@media (max-width: 560px) {
+  .md .sa .tm-cols li:first-child .tm-col-m { justify-self: start; }
+  .md .sa .tm-cols li:last-child .tm-col-m { justify-self: end; }
+}

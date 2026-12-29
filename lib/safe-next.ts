@@ -1,5 +1,5 @@
 /* Where to send someone after sign-in. Only paths on this site are followed; anything else goes to the dashboard. */
-const ALLOWED = ["/dashboard", "/welcome", "/leaders", "/admin"];
+const ALLOWED = ["/dashboard", "/welcome", "/leaders", "/admin", "/super"];
 
 export function safeNext(next: string | null | undefined, fallback = "/dashboard"): string {
   if (!next || next.length > 200) return fallback;

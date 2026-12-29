@@ -4,7 +4,8 @@
 .np-ind { position: absolute; top: 5px; bottom: 5px; left: 0; width: var(--ind-w, 0); transform: translateX(var(--ind-x, 0)); opacity: var(--ind-o, 0); border-radius: 999px; background: #FFFDF9; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 0 #E6D3BE, 0 4px 10px -6px rgba(60,38,20,.35); pointer-events: none; }
 :where([data-theme="dark"]) .np-ind { background: #1E2C5A; box-shadow: inset 0 1px 0 rgba(226,208,255,.12), 0 2px 0 #0A1226, 0 4px 12px -6px rgba(0,0,0,.6); }
 @media (prefers-reduced-motion: no-preference) { .np-ind { transition: transform .35s var(--ease-brand), width .35s var(--ease-brand), opacity .2s; } .np-link { transition: color .2s; } }
-.np-link { position: relative; z-index: 1; padding: 8px 18px 10px; border-radius: 999px; font-size: .9375rem; font-weight: 600; color: var(--color-stone-600); white-space: nowrap; }
+/* inline-flex + min-height: every menu link is a 44px target at every width. */
+.np-link { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px 10px; border-radius: 999px; font-size: .9375rem; font-weight: 600; color: var(--color-stone-600); white-space: nowrap; }
 .np-link:hover, .np-link:focus-visible { color: var(--color-ink); }
 .np-link[aria-current="page"] { color: #B03A0A; font-weight: 700; }
 :where([data-theme="dark"]) .np-link[aria-current="page"] { color: #D3A6FF; }
@@ -18,3 +19,17 @@
 
 /* 400% zoom (320px): the menu button was pushed 15px past the right edge. */
 @media (max-width: 339px) { .site-header .wrap { gap: .5rem; } .site-header .wrap > a { gap: .5rem; } .site-header .wrap > div { gap: .5rem; } }
+
+/* "Take part" menu (NavPill.tsx): a button in the pill that opens a small list of the pages that are on */
+.np-more { position: relative; z-index: 2; }
+.np-more-btn { gap: 6px; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.np-more-ic { width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.np-more-btn[aria-expanded="true"] .np-more-ic { transform: scaleY(-1); }
+.np-more-list { position: absolute; top: calc(100% + 10px); left: 50%; min-width: 12rem; margin: 0; padding: 6px; list-style: none; translate: -50% 0; border: 1px solid var(--color-sand); border-radius: 16px; background: #FFFDF9; box-shadow: 0 14px 30px -14px rgba(60,38,20,.35); }
+:where([data-theme="dark"]) .np-more-list { background: #14234A; border-color: #2C4070; box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); }
+.np-more-link { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 10px; font-size: .9375rem; font-weight: 600; color: var(--color-ink); }
+.np-more-link:hover, .np-more-link:focus-visible { background: #FFF1E2; }
+:where([data-theme="dark"]) .np-more-link { color: #F5F5FA; }
+:where([data-theme="dark"]) .np-more-link:hover, :where([data-theme="dark"]) .np-more-link:focus-visible { background: #1B2D55; }
+.np-more-link[aria-current="page"] { color: #B03A0A; font-weight: 700; }
+:where([data-theme="dark"]) .np-more-link[aria-current="page"] { color: #D3A6FF; }

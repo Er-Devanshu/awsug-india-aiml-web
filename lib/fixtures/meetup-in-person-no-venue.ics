@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:event_317990782@meetup.com
+DTSTART;TZID=Asia/Kolkata:20270130T150000
+DTEND;TZID=Asia/Kolkata:20270130T170000
+SUMMARY:Sample in-person afternoon
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/317990782/
+END:VEVENT
+BEGIN:VEVENT
+UID:event_317000002@meetup.com
+DTSTART;TZID=Asia/Kolkata:20270201T190000
+SUMMARY:Sample marked online in the feed
+LOCATION:Online event
+URL;VALUE=URI:https://www.meetup.com/awsaimlindia/events/317000002/
+END:VEVENT
+END:VCALENDAR

@@ -11,6 +11,7 @@ const PAGES = [
   { href: "/dashboard/preview/profile", label: "Profile" },
   { href: "/dashboard/preview/admin", label: "Admin" },
   { href: "/dashboard/preview/leaders", label: "Leaders" },
+  { href: "/dashboard/preview/super", label: "Super admin" },
   { href: "/dashboard/preview/authenticator", label: "Authenticator" },
 ];
 

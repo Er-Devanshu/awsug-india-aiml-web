@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { visiblePages } from "@/lib/pages";
@@ -6,13 +5,13 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { leaders, site } from "@/lib/site";
 import { AnimatedLogo } from "@/components/AnimatedLogo";
-import { BrandIcon } from "@/components/BrandIcon";
 import { AboutSkyline } from "@/components/AboutSkyline";
 import { IndiaMap } from "@/components/IndiaMap";
 import { pageMeta } from "@/lib/seo";
 import { NewTab } from "@/components/NewTab";
 import { GoalArt, type GoalArtName } from "@/components/about/GoalArt";
 import { GoalMotion } from "@/components/about/GoalMotion";
+import { TeamShowcase } from "@/components/about/team-f/TeamShowcase";
 
 export const metadata = pageMeta("/about", "About AWS User Group India AI/ML: mission, goals and team",
   "Meet the people behind AWS User Group India AI/ML, an official AWS User Group for AI, ML, GenAI and data on AWS, led by the community. See our mission, goals and how we differ.");
@@ -48,40 +47,9 @@ const PRESENCE = [
 /** Rising dots in the last banner: position (%), size (px), duration (s) and start (s, negative so some are already on their way). */
 const DOTS = [[4, 3, 11, -2], [11, 2, 8, -5], [19, 4, 13, -9], [27, 2, 9, -1], [36, 3, 12, -7], [44, 2, 10, -4], [52, 3, 9, -6], [59, 4, 14, -11], [66, 2, 8, -3], [72, 3, 11, -8], [79, 5, 13, -5], [85, 2, 9, -2], [91, 4, 12, -10], [96, 3, 10, -6]];
 
-/** The logo's hexagon with rounded corners, in a 200 × 230 box. Frames the organisers. */
-const HEX = "M82.7 10Q100 0 117.3 10L182.7 47.5Q200 57.5 200 77.5L200 152.5Q200 172.5 182.7 182.5L117.3 220Q100 230 82.7 220L17.3 182.5Q0 172.5 0 152.5L0 77.5Q0 57.5 17.3 47.5Z";
-
-/** Slanted frame with rounded corners for the two leaders, in a 250 × 230 box. */
-const SLANT = "M66 24.8Q74 0 100 0L224 0Q250 0 242 24.8L184 205.2Q176 230 150 230L26 230Q0 230 8 205.2Z";
-
-/** One person: photo or initials in a frame, name, title and what they look after. Leaders get the slanted frame, organisers the logo's hexagon. */
-function Person({ l, i, lead = false }: { l: (typeof leaders)[number]; i: number; lead?: boolean }) {
-  return (
-    <li style={{ "--i": i } as React.CSSProperties}>
-      <div className="tm-person">
-        <div className={`tm-frame ${lead ? "tm-slant" : "tm-hex"}`}>
-          <svg viewBox={lead ? "0 0 250 230" : "0 0 200 230"} aria-hidden="true"><path d={lead ? SLANT : HEX} /></svg>
-          {l.photo
-            ? <div className="tm-cut"><Image className="tm-photo" src={l.photo} alt="" width={1200} height={900} sizes={lead ? "420px" : "240px"} /></div>
-            : <span aria-hidden="true">{l.initials}</span>}
-        </div>
-        <div className="tm-id">
-          <h4>{l.name}</h4>
-          <p>{l.role}</p>
-        </div>
-        <ul className="tm-focus" aria-label={`${l.name} looks after`}>
-          {l.focus.map((f) => (
-            <li key={f.label}>{f.brand ? <BrandIcon name={f.icon} className="size-[18px]" /> : <Icon name={f.icon} className="size-[22px]" />}{f.label}</li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
-
 export default async function AboutPage() {
   const visible = await visiblePages();
-  if (!visible.includes("about")) notFound(); // switched off by a Community Leader
+  if (!visible.includes("about")) notFound(); // switched off by the Super admin
   return (
     <div className="av">
       {/* 1. Header */}
@@ -140,9 +108,7 @@ export default async function AboutPage() {
               </ol>
               </GoalMotion>
               </Reveal>
-              {visible.includes("contact") && (
-                <p className="av-next">Want to speak or host? <Link href="/contact#faq-taking-part" className="link-arrow link-tap">Talk to us <Icon name="arrow" className="arrow size-4" /></Link></p>
-              )}
+              {/* "Want to speak or host?" moved into the team section's closing banner (components/about/team-f), so About asks once. */}
             </div>
           </Reveal>
         </div>
@@ -198,30 +164,9 @@ export default async function AboutPage() {
       </section>
 
       {/* 5. The people behind the community */}
-      <section className="av-sec" aria-labelledby="av-team">
+      <section className="av-sec">
         <div className="wrap">
-          <Reveal className="av-panel tm">
-            <div className="tm-intro">
-              <h2 id="av-team" className="av-h2 av-ink">The people behind the <em>community</em></h2>
-            </div>
-            <div className="tm-main">
-              {/* Shared by all frames: the colour, and clips that follow each frame at the sides and bottom but are open at the top */}
-              <svg className="tm-defs" width="0" height="0" aria-hidden="true">
-                <linearGradient id="tm-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" /><stop offset="1" /></linearGradient>
-                <clipPath id="tm-clip-hex" clipPathUnits="objectBoundingBox"><path d="M0 -.6H1L1.0000 0.6630Q1.0000 0.7500 0.9133 0.7933L0.5867 0.9567Q0.5000 1.0000 0.4133 0.9567L0.0867 0.7933Q0.0000 0.7500 0.0000 0.6630Z" /></clipPath>
-                <clipPath id="tm-clip-slant" clipPathUnits="objectBoundingBox"><path d="M0 -.6H1V0L0.7359 0.8924Q0.7040 1.0000 0.6000 1.0000L0.1040 1.0000Q0.0000 1.0000 0.0319 0.8924L0.1954 .34H0Z" /></clipPath>
-              </svg>
-              <h3 className="tm-h"><Icon name="crown" className="size-8" />Leadership</h3>
-              <ul className="tm-leads">
-                {leaders.slice(0, 2).map((l, i) => <Person key={l.name} l={l} i={i} lead />)}
-              </ul>
-              <div className="tm-line" aria-hidden="true" />
-              <h3 className="tm-h"><Icon name="users" className="size-8" />Organising team</h3>
-              <ul className="tm-crew">
-                {leaders.slice(2).map((l, i) => <Person key={l.name} l={l} i={i + 2} />)}
-              </ul>
-            </div>
-          </Reveal>
+          <TeamShowcase people={leaders} links={visible.includes("contact")} />
         </div>
       </section>
 

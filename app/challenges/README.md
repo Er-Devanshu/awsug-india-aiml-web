@@ -1,10 +1,10 @@
-<!-- doc {"title":"Challenges page","tagline":"A placeholder until the first hands-on challenges are announced","section":"Pages","badges":[["route","/challenges"],["status","hidden","B05EF8"]],"links":[["All pages","../README.md"],["Components","../../components/README.md"]]} -->
+<!-- doc {"title":"Challenges page","tagline":"One build at a time on AWS: the open brief, how it goes, and past results","section":"Pages","badges":[["route","/challenges"],["status","hidden","B05EF8"]],"links":[["All pages","../README.md"],["Components","../../components/README.md"]]} -->
 <!-- header: written by scripts/docs.mjs -->
 <a id="top"></a>
 
 <div align="center">
 
-<img src="../../assets/brand/readme/banners/app--challenges--readme.svg" alt="Challenges page. A placeholder until the first hands-on challenges are announced" width="100%">
+<img src="../../assets/brand/readme/banners/app--challenges--readme.svg" alt="Challenges page. One build at a time on AWS: the open brief, how it goes, and past results" width="100%">
 
 ![route: /challenges](https://img.shields.io/badge/route-%2Fchallenges-9050E8?style=for-the-badge)
 ![status: hidden](https://img.shields.io/badge/status-hidden-B05EF8?style=for-the-badge)
@@ -19,20 +19,21 @@
 
 <!-- /header -->
 
-> `/challenges` will hold hands-on AI/ML challenges on AWS, with levels and badges. It is hidden for now: it is not in the menu, and the address leads to Home. To show it, remove the redirect in [`next.config.ts`](../../next.config.ts) and add the page to `nav` in [`lib/site.ts`](../../lib/site.ts).
+> `/challenges` shows one challenge at a time: the open brief is the page. It answers 404 until the Super admin switches it on in `/super` ([`lib/public-pages.ts`](../../lib/public-pages.ts)). The earlier placeholder is kept in `AWS Website - removed 2026-12-13/public-pages-2026-12-28/app/challenges/`.
 
-## 🗺 What's there now
+## 🗺 What's there
 
-[`page.tsx`](page.tsx) uses [`PageIntro`](../../components/PageIntro.tsx) to show a title, one short paragraph, a "Full page coming soon" label, and buttons to join on Meetup or go back home.
+- [`page.tsx`](page.tsx) renders [`ChallengesView`](../../components/challenges/ChallengesView.tsx) with `REAL` from [`lib/challenges.ts`](../../lib/challenges.ts). It is empty today, so the page says "The first challenge will be announced here." with one Meetup link.
+- The open challenge: what to build, why it helps, the AWS service, the level, a live countdown to the close ([`Countdown.tsx`](../../components/challenges/Countdown.tsx)) and what to send (a link; no form).
+- "How a challenge goes": brief, build, send, results as one drawing ([`FlowDrawing.tsx`](../../components/challenges/FlowDrawing.tsx)), still under reduced motion.
+- Past challenges with results by username.
+- The same view with sample content is at `/preview/challenges` (local only, [`app/preview/challenges/page.tsx`](../preview/challenges/page.tsx)).
 
-[`sitemap.ts`](../sitemap.ts) leaves the page out too, until it has real content.
+Styles: [`app/styles/challenges.css`](../styles/challenges.css), all under `.chl`. Helpers are tested in `lib/challenges.test.ts`.
 
 ## 🔜 What's next
 
-- The Challenges page itself: a challenge list with levels and badges.
-- Gamification, such as progress bars. A short burst when someone reaches a level must be one-off, under 700 ms, and off under reduced motion.
-
-When it is ready, remove `soon` from `PageIntro` and add the page to the sitemap.
+Fill `REAL` from the database (the types in `lib/challenges.ts` are shaped for it).
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

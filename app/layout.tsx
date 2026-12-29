@@ -8,6 +8,7 @@ import { jsonLd, siteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { loginEnabled } from "@/lib/auth-config";
 import { PAGE_HREF, visiblePages } from "@/lib/pages";
+import { NEW_PUBLIC_PAGES, NEW_PAGE_HREF, NEW_PAGE_LABEL, previewAllowed, takePartLinks } from "@/lib/public-pages";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
@@ -18,9 +19,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FBF6EF" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Pages a Community Leader switched off leave the menu and footer (read without cookies, cached 5 minutes).
+  // Pages the Super admin switched off leave the menu and footer (read without cookies, cached 5 minutes).
   const visible = await visiblePages();
   const on = (href: string) => visible.some((slug) => PAGE_HREF[slug] === href);
+  // "Take part": the new pages the Super admin switched on. On a local preview machine, /preview/* shows them all.
+  const takePart = takePartLinks(visible).map(({ label, href }) => ({ label, href }));
+  const previewTakePart = previewAllowed() ? NEW_PUBLIC_PAGES.map((p) => ({ label: NEW_PAGE_LABEL[p], href: `/preview${NEW_PAGE_HREF[p]}` })) : null;
   return (
     <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
       <body>
@@ -28,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteSchema)} />
         <a href="#main" className="skip">Skip to content</a>
-        <SiteHeader nav={site.nav.filter((n) => on(n.href))} login={loginEnabled()} />
+        <SiteHeader nav={site.nav.filter((n) => on(n.href))} takePart={takePart} previewTakePart={previewTakePart} login={loginEnabled()} />
         <main id="main">{children}</main>
         <SiteFooter coc={on("/code-of-conduct")} privacy={on("/privacy")} />
       </body>

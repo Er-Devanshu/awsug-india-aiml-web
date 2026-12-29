@@ -1,11 +1,11 @@
 "use server";
 /* Community Leader actions. Each one checks who is signed in again and leaves the permission decision to the
-   database (set_user_role, remove_account and set_page_visibility refuse anyone who isn't allowed). */
-import { revalidatePath, updateTag } from "next/cache";
+   database (set_user_role and remove_account refuse anyone who isn't allowed). Opening and closing pages is the
+   Super admin's alone, in /super (app/super/actions.ts). */
+import { revalidatePath } from "next/cache";
 import { viewerForAction } from "@/lib/auth";
 import { friendlyError } from "@/lib/auth-errors";
 import { canLead, errorHasCode, isRemoveReason, isRole, ROLE_LABEL, TARGET_NEEDS_AUTHENTICATOR } from "@/lib/leaders";
-import { SITE_PAGES_TAG } from "@/lib/pages";
 import { emptyAvatarFolder, type AvatarBucket } from "@/lib/avatars";
 
 export type ActionState = { ok: boolean; message: string; photosLeft?: string } | null;
@@ -38,6 +38,7 @@ export async function changeRole(_prev: ActionState, form: FormData): Promise<Ac
     return { ok: false, message: friendlyError(error) };
   }
   revalidatePath("/leaders");
+  revalidatePath("/super");
   return { ok: true, message: `Done. ${name} is now ${role === "admin" ? "an" : "a"} ${ROLE_LABEL[role]}.` };
 }
 
@@ -62,6 +63,7 @@ export async function removeAccount(_prev: ActionState, form: FormData): Promise
     return { ok: true, photosLeft: userId, message: `${name}'s account has been removed, but we couldn't delete their photos. Please try again.` };
   }
   revalidatePath("/leaders");
+  revalidatePath("/super");
   return { ok: true, message: `${name}'s account has been removed.` };
 }
 
@@ -79,21 +81,6 @@ export async function retryPhotoCleanup(_prev: ActionState, form: FormData): Pro
   const clean = await emptyAvatarFolder(viewer.supabase.storage.from("avatars") as unknown as AvatarBucket, userId);
   if (!clean) return { ok: false, photosLeft: userId, message: "We still couldn't delete the photos. Please try again in a few minutes." };
   revalidatePath("/leaders");
+  revalidatePath("/super");
   return { ok: true, message: "The photos have been deleted too." };
-}
-
-export async function setPageVisibility(_prev: ActionState, form: FormData): Promise<ActionState> {
-  const viewer = await viewerForAction();
-  if (!viewer) return NOT_SIGNED_IN;
-  if (!canLead(viewer.role)) return NOT_ALLOWED;
-  if (!viewer.freshSecondStep) return STALE_STEP;
-  const slug = text(form, "slug");
-  const visible = text(form, "visible");
-  if (!/^[a-z][a-z-]{1,29}$/.test(slug) || (visible !== "1" && visible !== "0")) return { ok: false, message: friendlyError("page_not_found") };
-
-  const { error } = await viewer.supabase.rpc("set_page_visibility", { p_slug: slug, p_visible: visible === "1" });
-  if (error) return { ok: false, message: friendlyError(error) };
-  updateTag(SITE_PAGES_TAG);
-  revalidatePath("/leaders");
-  return { ok: true, message: visible === "1" ? "Switched on." : "Switched off." };
 }

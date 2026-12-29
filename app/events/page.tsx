@@ -61,7 +61,7 @@ const JS_FLAG = `document.documentElement.classList.add("evx2-js")`;
  */
 export default async function EventsPage() {
   const visible = await visiblePages();
-  if (!visible.includes("events")) notFound(); // switched off by a Community Leader
+  if (!visible.includes("events")) notFound(); // switched off by the Super admin
   const [raw, pastList] = await Promise.all([fetchMeetupEvents(), getPastEvents()]);
   // Feed events carry their Meetup "going" count as attendees (like components/StatsBar.tsx), so one that ends keeps its
   // RSVPs in Past. Upcoming sessions never show it (components/events-v2/EventRow.tsx).

@@ -1,0 +1,163 @@
+/* ============ Hackathons (app/hackathons/page.tsx, app/preview/hackathons/page.tsx, components/hackathons/*) ============
+   Everything sits under .hk. Light: cream, charcoal, orange. Dark: navy, violet, white (no orange or cream).
+   Each colour rule is followed by its :where([data-theme="dark"]) twin (see base.css). Motion: small moves in the
+   day's drawings when a part appears; under reduced motion everything is still. */
+
+.hk {
+  --h-paper: #FFFCF7; --h-paper-2: #F7EEE2; --h-line: #E4D8C9; --h-line-2: #CDBBA6;
+  --h-ink: #17130F; --h-ink-2: #4F463D; --h-accent: #B93D0A; --h-deco: #F27A1A; --h-deco-soft: #FCE3CB;
+  --h-night: #1E1914; --h-night-ink: #FFF7EE; --h-night-2: #E9D9C6; --h-night-fig: #FFB877;
+  --h-shadow: 0 1px 0 rgba(60,38,20,.06), 0 26px 50px -30px rgba(60,38,20,.45);
+  color: var(--h-ink); background: var(--color-cream); overflow-x: clip;
+}
+:where([data-theme="dark"]) .hk {
+  --h-paper: #131D3B; --h-paper-2: #18234A; --h-line: #2A3A68; --h-line-2: #3B4F85;
+  --h-ink: #F5F5FA; --h-ink-2: #C3CBE3; --h-accent: #CDB0FF; --h-deco: #A45BF7; --h-deco-soft: #2A2160;
+  --h-night: #241B52; --h-night-ink: #FFFFFF; --h-night-2: #CFC3F5; --h-night-fig: #E2CCFF;
+  --h-shadow: 0 0 0 1px rgba(164,91,247,.08), 0 26px 50px -30px rgba(0,2,10,.9);
+}
+.hk :where(h1, h2, h3, h4) { text-wrap: balance; letter-spacing: -.02em; }
+.hk a { color: var(--h-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Head ---------- */
+.hk-head { padding: clamp(112px, 13vw, 150px) 0 clamp(28px, 3.4vw, 44px); }
+.hk-h1 { margin: 0; font-size: var(--title-page); line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+.hk-lede { max-width: 40rem; margin: 18px 0 0; font-size: 1.125rem; line-height: 1.6; color: var(--h-ink-2); }
+.hk-h2 { margin: 0; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.1; font-weight: 800; }
+
+/* ---------- Next hackathon: a date block and the facts ---------- */
+.hk-next { padding-bottom: clamp(56px, 7vw, 104px); }
+.hk-card { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: var(--h-paper); border: 1px solid var(--h-line); box-shadow: var(--h-shadow); }
+.hk-date { display: grid; align-content: center; justify-items: center; gap: 4px; padding: clamp(24px, 3vw, 40px) 16px; background: var(--h-night); color: var(--h-night-ink); text-align: center; }
+.hk-date-w { font-size: 1rem; font-weight: 600; color: var(--h-night-2); }
+.hk-date-d { font-size: clamp(4rem, 8vw, 7rem); line-height: .95; font-weight: 800; letter-spacing: -.04em; color: var(--h-night-fig); font-variant-numeric: tabular-nums; }
+.hk-date-m { font-size: 1.125rem; font-weight: 700; }
+.hk-card-body { padding: clamp(24px, 3.6vw, 56px); }
+.hk-card-title { margin: 0; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.08; font-weight: 800; max-width: 24ch; }
+.hk-card-theme { max-width: 44rem; margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.65; color: var(--h-ink-2); }
+.hk-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: clamp(20px, 3vw, 32px) 0 0; }
+.hk-facts > div { padding: 14px 16px; border-radius: 16px; background: var(--h-paper-2); border: 1px solid var(--h-line); }
+.hk-facts dt { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 600; color: var(--h-ink-2); }
+.hk-facts dd { margin: 6px 0 0; font-weight: 700; line-height: 1.45; }
+.hk-fact-ic { width: 20px; height: 20px; color: var(--h-accent); }
+
+/* ---------- Empty state ---------- */
+.hk-empty { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(24px, 4vw, 56px); border-radius: 28px; background: var(--h-paper); border: 1px solid var(--h-line); box-shadow: var(--h-shadow); }
+.hk-empty-art { width: 100%; height: auto; }
+.hk-empty-title { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.15; font-weight: 800; }
+.hk-empty-text { margin: 14px 0 0; max-width: 36rem; font-size: 1.0625rem; line-height: 1.65; color: var(--h-ink-2); }
+.hk-empty-text a { display: inline-flex; align-items: center; min-height: 44px; }
+.hk-e-chair { fill: var(--h-paper-2); stroke: var(--h-line-2); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 6 6; }
+.hk-e-table { fill: var(--h-paper); stroke: var(--h-ink); stroke-width: 3; }
+.hk-e-card { fill: var(--h-deco); }
+.hk-e-legs { fill: none; stroke: var(--h-ink); stroke-width: 3; stroke-linecap: round; }
+
+/* ---------- The day ---------- */
+.hk-daysec { padding: clamp(56px, 7vw, 104px) 0; background: var(--h-paper-2); border-block: 1px solid var(--h-line); }
+.hk-day-intro { margin: 10px 0 0; font-size: 1.0625rem; color: var(--h-ink-2); }
+.hk-day { --p: 0; margin-top: clamp(24px, 3vw, 40px); }
+/* The slider: a native range over a drawn track. Its thumb sits on the current part; the fill runs up to it. */
+.hk-track { position: relative; height: 44px; margin-inline: calc(12.5% - 22px); }
+.hk-track::before { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; background: var(--h-line-2); }
+.hk-track-fill { position: absolute; left: 22px; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; width: calc((100% - 44px) * var(--p)); background: var(--h-deco); transition: width .35s var(--ease-brand); }
+.hk-range { position: relative; z-index: 1; width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.hk-range::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.hk-range::-moz-range-track { height: 44px; background: transparent; }
+.hk-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 44px; height: 44px; border-radius: 50%; background: var(--h-paper); border: 4px solid var(--h-deco); box-shadow: 0 6px 16px -6px rgba(0,0,0,.35); }
+.hk-range::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--h-paper); border: 4px solid var(--h-deco); box-shadow: 0 6px 16px -6px rgba(0,0,0,.35); }
+.hk-range:focus-visible { outline: none; }
+.hk-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--h-accent); outline-offset: 3px; }
+.hk-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--h-accent); outline-offset: 3px; }
+
+.hk-stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.hk-stop { display: grid; justify-items: center; gap: 4px; width: 100%; min-height: 44px; padding: 10px 8px; border: 1px solid transparent; border-radius: 16px; background: transparent; color: var(--h-ink); font: inherit; text-align: center; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.hk-stop:hover { background: color-mix(in oklab, var(--h-paper) 70%, transparent); border-color: var(--h-line); }
+.hk-stop-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-weight: 800; border: 2px solid var(--h-line-2); background: var(--h-paper); }
+.hk-stop.is-done .hk-stop-n { border-color: var(--h-deco); }
+.hk-stop.is-on { background: var(--h-paper); border-color: var(--h-deco); }
+.hk-stop.is-on .hk-stop-n { background: var(--h-night); color: var(--h-night-ink); border-color: var(--h-night); }
+.hk-stop-t { font-weight: 700; font-size: 1.0625rem; }
+.hk-stop-time { font-size: .9375rem; color: var(--h-ink-2); font-variant-numeric: tabular-nums; }
+
+.hk-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(20px, 3vw, 36px); padding: clamp(16px, 2.6vw, 36px); border-radius: 28px; background: var(--h-paper); border: 1px solid var(--h-line); box-shadow: var(--h-shadow); }
+.hk-panel-title { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.15; font-weight: 800; }
+.hk-panel-time { font-weight: 600; color: var(--h-accent); }
+.hk-panel-copy p { margin: 12px 0 0; max-width: 32rem; font-size: 1.125rem; line-height: 1.65; color: var(--h-ink-2); }
+.hk-panel-copy .hk-panel-n { font-size: .9375rem; font-weight: 600; }
+
+/* The drawings */
+.hk-art { display: block; width: 100%; height: auto; }
+.hk-art-bg { fill: var(--h-paper-2); }
+.hk-scene { display: none; }
+.hk-scene.is-on { display: inline; animation: hk-arrive .45s var(--ease-brand) both; }
+.hk-ink { stroke: var(--h-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.hk-fill { fill: var(--h-paper); }
+.hk-fill.hk-ink { fill: var(--h-paper); }
+.hk-accent-fill { fill: var(--h-deco); }
+.hk-accent-fill.hk-ink { fill: var(--h-deco); }
+.hk-soft { fill: none; stroke: var(--h-line-2); stroke-width: 8; stroke-linecap: round; }
+.hk-note { fill: var(--h-deco-soft); stroke: var(--h-ink); stroke-width: 3; }
+.hk-note--hot { fill: var(--h-deco); }
+.hk-code { fill: none; stroke: var(--h-ink-2); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 140; stroke-dashoffset: 140; animation: hk-write .6s ease-out forwards; }
+.hk-code--hot { stroke: var(--h-deco); }
+.hk-code-2 { animation-delay: .25s; } .hk-code-3 { animation-delay: .5s; } .hk-code-4 { animation-delay: .75s; }
+.hk-timer-well { fill: var(--h-paper-2); }
+.hk-timer { fill: var(--h-deco); transform-box: fill-box; transform-origin: 50% 100%; animation: hk-drain 6s linear infinite alternate; }
+.hk-bar { fill: var(--h-line-2); transform-box: fill-box; transform-origin: 50% 100%; animation: hk-grow .6s var(--ease-brand) both; animation-delay: calc(var(--i) * .1s); }
+.hk-bar--hot { fill: var(--h-deco); }
+.hk-walk { animation: hk-in-c .6s var(--ease-brand) both; }
+.hk-walk--l { animation-name: hk-in-l; }
+.hk-walk--r { animation-name: hk-in-r; }
+.hk-row { animation: hk-in-l .5s var(--ease-brand) both; animation-delay: calc(var(--i) * .12s); }
+.hk-row-box { fill: var(--h-paper-2); stroke: var(--h-line-2); stroke-width: 2; }
+.hk-row-box--hot { fill: var(--h-deco-soft); stroke: var(--h-deco); stroke-width: 3; }
+.hk-dot { fill: var(--h-line-2); }
+.hk-tick { fill: none; stroke: var(--h-accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes hk-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes hk-write { to { stroke-dashoffset: 0; } }
+@keyframes hk-drain { from { transform: scaleY(1); } to { transform: scaleY(.25); } }
+@keyframes hk-grow { from { transform: scaleY(.1); } to { transform: none; } }
+@keyframes hk-in-l { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes hk-in-r { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes hk-in-c { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Past hackathons ---------- */
+.hk-past { padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 120px); }
+.hk-past-list { display: grid; gap: clamp(16px, 2vw, 24px); margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
+.hk-past-item { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(18px, 3vw, 48px); padding: clamp(20px, 3vw, 40px); border-radius: 22px; background: var(--h-paper); border: 1px solid var(--h-line); }
+.hk-past-title { margin: 0; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.2; font-weight: 800; }
+.hk-past-meta { margin: 8px 0 0; font-size: .9375rem; font-weight: 600; color: var(--h-accent); }
+.hk-past-theme { margin: 12px 0 0; line-height: 1.65; color: var(--h-ink-2); }
+.hk-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hk-proj { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: var(--h-paper-2); border: 1px solid var(--h-line); }
+.hk-proj--out { border-color: var(--h-deco); background: color-mix(in oklab, var(--h-paper) 70%, var(--h-deco-soft)); }
+.hk-proj-team { margin: 0; font-size: 1.0625rem; font-weight: 800; }
+.hk-proj p { margin: 0; }
+.hk-proj-built { line-height: 1.55; color: var(--h-ink-2); }
+.hk-proj-who { margin-top: auto !important; font-size: .9375rem; font-weight: 600; overflow-wrap: anywhere; }
+.hk-proj-out { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 700; color: var(--h-accent); }
+.hk-proj-ic { width: 18px; height: 18px; }
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1023px) {
+  .hk-facts { grid-template-columns: 1fr; }
+  .hk-past-item { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .hk-card { grid-template-columns: 1fr; }
+  .hk-date { grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 14px; padding: 18px 22px; text-align: left; }
+  .hk-date-d { grid-column: 1; grid-row: 1 / span 2; font-size: 3.5rem; }
+  .hk-date-w, .hk-date-m { grid-column: 2; justify-self: start; }
+  .hk-empty { grid-template-columns: 1fr; }
+  .hk-empty-art { max-width: 12rem; }
+  .hk-stops { gap: 4px; }
+  .hk-stop { padding: 8px 2px; }
+  .hk-stop-t { font-size: .9375rem; line-height: 1.25; }
+  .hk-stop-time { font-size: .875rem; }
+  .hk-panel { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk *, .hk *::before, .hk *::after { animation: none !important; transition: none !important; }
+  .hk-code { stroke-dashoffset: 0; }
+}

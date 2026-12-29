@@ -8,7 +8,7 @@ import { parseMemberQuery } from "@/lib/leaders";
 import { PreviewBanner, SampleSwitch } from "../PreviewBanner";
 import { previewNav, sampleUser } from "../sample";
 import { previewLink, ROLE_SWITCH_LABEL } from "../team-links";
-import { asTeamRole, SAMPLE_ADMIN_ANNOUNCEMENTS, SAMPLE_ADMIN_LEARNINGS, SAMPLE_LIST, SAMPLE_SECTIONS, sampleTeamData, TEAM_ROLES } from "../team-sample";
+import { asTeamRole, SAMPLE_ADMIN_ANNOUNCEMENTS, SAMPLE_ADMIN_LEARNINGS, SAMPLE_LIST, sampleTeamData, TEAM_ROLES } from "../team-sample";
 import "../../../styles/member-shell.css";
 import "../../../styles/member.css";
 import "../../../styles/member-dash.css";
@@ -30,7 +30,7 @@ export default async function AdminPreview({ searchParams }: { searchParams: Pro
       <AdminArea
         tab={tab} viewerRole={role} hrefFor={tabHref(base, "overview", { as: role })} linkFor={previewLink(role)} membersBase={base}
         data={sampleTeamData(false)} list={SAMPLE_LIST} query={parseMemberQuery({})}
-        announcements={SAMPLE_ADMIN_ANNOUNCEMENTS} learnings={SAMPLE_ADMIN_LEARNINGS} topics={["Generative AI", "Machine learning", "MLOps"]} sections={SAMPLE_SECTIONS}
+        announcements={SAMPLE_ADMIN_ANNOUNCEMENTS} learnings={SAMPLE_ADMIN_LEARNINGS} topics={["Generative AI", "Machine learning", "MLOps"]}
         banner={
           <PreviewBanner current={base}>
             <SampleSwitch label="Sample role" current={role} items={TEAM_ROLES.map((r) => ({ key: r, label: ROLE_SWITCH_LABEL[r], href: `${base}?as=${r}${tab === "overview" ? "" : `&tab=${tab}`}` }))} />

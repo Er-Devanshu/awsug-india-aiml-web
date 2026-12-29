@@ -25,7 +25,7 @@ export const metadata = pageMeta("/contact", "Contact and FAQ: join or speak · 
  * a sticky side (title, one line, jump chips per group, a Meetup link) and the questions as cards, grouped as in topics.ts.
  */
 export default async function ContactPage() {
-  if (!(await isVisible("contact"))) notFound(); // switched off by a Community Leader
+  if (!(await isVisible("contact"))) notFound(); // switched off by the Super admin
   return (
     <div className="cx">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(FAQ_PLAIN))} />

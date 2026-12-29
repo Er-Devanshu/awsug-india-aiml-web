@@ -60,7 +60,7 @@ export function WelcomeForm({ fullName, username }: { fullName: string; username
 
       <div className="au-field">
         <label htmlFor="au-user">Username</label>
-        <p id="au-user-rule" className="au-muted au-small">{USERNAME_RULE} Shown next to your points on rankings, if you choose to appear.</p>
+        <p id="au-user-rule" className="au-muted au-small">{USERNAME_RULE} Shown on rankings and the streak board, if you choose to appear.</p>
         <input id="au-user" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={20}
           value={user} onChange={(e) => setUser(e.target.value.toLowerCase())}
           aria-invalid={!!userError} aria-describedby={`au-user-rule au-user-live${f.username ? " au-user-err" : ""}`} />

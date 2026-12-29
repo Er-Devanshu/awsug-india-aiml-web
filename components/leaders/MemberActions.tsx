@@ -9,9 +9,9 @@ import { assignableRoles, REMOVE_REASONS, ROLE_LABEL, roleChangeBlocked, type Me
 const withArticle = (r: Role) => `${r === "admin" ? "an" : "a"} ${ROLE_LABEL[r]}`;
 const ROLE_MEANS: Record<Role, string> = {
   member: "Members see their own dashboard only.",
-  admin: "Admins can see every member's details. They need the authenticator app set up in their profile.",
-  leader: "Community Leaders can change roles, remove accounts and switch pages on or off. They need the authenticator app set up in their profile.",
-  super_admin: "Super admins can do everything a Community Leader can, and they alone give or take away the Community Leader and Super admin roles. They need the authenticator app set up in their profile.",
+  admin: "Admins can see every member's details and write announcements and learnings. They need the authenticator app set up in their profile.",
+  leader: "Community Leaders can change roles and remove accounts. They need the authenticator app set up in their profile.",
+  super_admin: "Super admins can do everything a Community Leader can, and they alone open or close pages and give or take away the Community Leader and Super admin roles. They need the authenticator app set up in their profile.",
 };
 
 export function MemberActions({ member, isSelf, viewerRole, superCount, joined, lastActive }: {

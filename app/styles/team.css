@@ -30,6 +30,17 @@
 .tm-cols li.is-now > .tm-col { background: var(--md-card); outline: 2px dashed var(--md-accent); outline-offset: -2px; }
 .tm-col-m { grid-row: 3; padding-top: 6px; font-size: .75rem; color: var(--md-muted); white-space: nowrap; overflow: hidden; text-overflow: clip; }
 @media (max-width: 560px) { .tm-cols li:nth-child(odd):not(:last-child) .tm-col-m { visibility: hidden; } }
+/* Month labels: "Jan 2026" doesn't fit a narrow column, so narrow charts show "Jan" (the full label stays for screen
+   readers) and, like the Super admin's weekly chart, let a label spill over its hidden neighbours instead of cutting it. */
+.tm-joins { container-type: inline-size; }
+.tm-col-short { display: none; }
+@container (max-width: 760px) {
+  .tm-cols li { grid-template-columns: minmax(0, 1fr); } /* the track stays the column's width, so a label can centre over it */
+  .tm-col-m { justify-self: center; overflow: visible; }
+  .tm-cols li:last-child .tm-col-m { justify-self: unsafe end; } /* keeps the last label inside the chart */
+  .tm-col-full { display: none; }
+  .tm-col-short { display: inline; }
+}
 
 /* Learning: two big numbers */
 .tm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 0; }

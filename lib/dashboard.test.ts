@@ -138,3 +138,10 @@ test("the dashboard's details left and the profile's count use the same six deta
   assert.ok(profileSteps(cases[2]).some((s) => s.key === "avatar_url"), "a missing photo counts as a detail left");
   assert.deepEqual(profileSteps(cases[3]), []);
 });
+
+test("own results: hidden while my_dashboard has no results field, empty for team accounts", () => {
+  assert.equal(parseDashboard({}).results, null);
+  const r = parseDashboard({ results: [{ id: "a", kind: "quiz", title: "Sample quiz: a", held_on: "2026-12-01", place: 2, taking_part: 9, published: false }] }).results!;
+  assert.equal(r.length, 1); assert.equal(r[0].published, false);
+  assert.deepEqual(parseDashboard({ ranking_status: "team", results: [{ id: "a", kind: "quiz", title: "x", held_on: "2026-12-01" }] }).results, []);
+});

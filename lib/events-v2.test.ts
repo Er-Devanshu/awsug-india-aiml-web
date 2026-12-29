@@ -40,7 +40,14 @@ test("eventsSchema follows each event's attendance mode (sample data)", async ()
     { ...base, id: "b", title: "Sample in person", online: false, location: "Sample Hall, Sampletown" },
   ] as never)["@graph"];
   assert.equal(g[0].eventAttendanceMode, "https://schema.org/OnlineEventAttendanceMode");
-  assert.equal(g[0].location["@type"], "VirtualLocation");
+  assert.equal(g[0].location!["@type"], "VirtualLocation");
   assert.equal(g[1].eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
   assert.deepEqual(g[1].location, { "@type": "Place", name: "Sample Hall, Sampletown", address: "Sample Hall, Sampletown" });
+});
+
+test("structured data: in person with no venue yet is Offline and names no place", async () => {
+  const { eventsSchema } = await import("./seo.ts");
+  const g = eventsSchema([{ id: "c", title: "Sample", startsAt: "2027-01-30T15:00:00+05:30", online: false, location: "In person", url: "u", summary: "", topics: [] }] as never)["@graph"];
+  assert.equal(g[0].eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
+  assert.equal(g[0].location, undefined);
 });

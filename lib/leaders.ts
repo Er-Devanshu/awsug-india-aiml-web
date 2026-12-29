@@ -11,7 +11,8 @@ export const ROLE_LABEL: Record<Role, string> = { member: "Member", admin: "Admi
 /* One place for "who may do what" on screen. The database checks the same rules again. */
 /** Admin, Community Leader or Super admin: opens /admin, stays out of the ranking. */
 export const isTeam = (r: Role) => r !== "member";
-/** Community Leader or Super admin: opens /leaders, changes roles, removes member accounts, switches pages. */
+/** Community Leader or Super admin: opens /leaders, changes roles, removes member accounts. Only the Super admin
+    switches pages, in /super; Admins and Community Leaders have no page controls. */
 export const canLead = (r: Role) => r === "leader" || r === "super_admin";
 /** Only a Super admin gives or takes away Community Leader and Super admin. */
 export const SUPER_ONLY: Role[] = ["leader", "super_admin"];
@@ -34,6 +35,7 @@ export type Member = {
   lastActiveAt: string | null; // ISO date
 };
 
+/** One site_pages row. */
 export type PageSwitch = { slug: string; label: string; visible: boolean; alwaysOn: boolean; ready: boolean };
 
 /** One audit_log row, as the database stores it. */
@@ -146,7 +148,7 @@ const reasonName = (v: unknown) => REMOVE_REASONS.find((r) => r.value === v)?.la
 
 /** One sentence for the activity log. `names` maps user ids to names, `pageLabels` maps page slugs to labels.
  *  Actions from the database: role_changed {from,to}, page_shown, page_hidden, account_removed {reason},
- *  account_deleted_by_owner. A deleted account has no name left, so it reads as "a deleted account". */
+ *  account_deleted_by_owner; any other action gets the plain default line. A deleted account has no name left, so it reads as "a deleted account". */
 export function describeActivity(a: Activity, names: Record<string, string> = {}, pageLabels: Record<string, string> = {}): string {
   const d = a.details ?? {};
   const who = a.actorId ? names[a.actorId] ?? "A deleted account" : "A deleted account";
@@ -158,8 +160,9 @@ export function describeActivity(a: Activity, names: Record<string, string> = {}
       const to = roleName(pick(d, "to"));
       return to ? `${who} changed ${target}'s role${from ? ` from ${from}` : ""} to ${to}.` : `${who} changed ${target}'s role.`;
     }
-    case "page_shown": return `${who} switched ${page} on.`;
-    case "page_hidden": return `${who} switched ${page} off.`;
+    case "page_shown":
+    case "page_hidden":
+      return `${who} switched ${page} ${a.action === "page_shown" ? "on" : "off"}.`;
     case "account_removed": {
       const why = reasonName(pick(d, "reason"));
       return `${who} removed ${target}'s account${why ? ` (reason: ${why})` : ""}.`;
@@ -246,7 +249,8 @@ export async function loadMembers(supabase: Supa, mq: MemberQuery): Promise<Memb
 }
 
 export async function loadPages(supabase: Supa): Promise<PageSwitch[] | null> {
-  const { data, error } = await supabase.from("site_pages").select("slug, label, is_visible, always_on, is_ready, sort_order").order("sort_order");
+  const { data, error } = await supabase.from("site_pages")
+    .select("slug, label, is_visible, always_on, is_ready, sort_order").order("sort_order");
   if (error) return null;
   return (data ?? []).map((p) => ({ slug: p.slug, label: p.label, visible: !!p.is_visible, alwaysOn: !!p.always_on, ready: !!p.is_ready }));
 }

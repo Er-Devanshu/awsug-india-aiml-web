@@ -47,7 +47,7 @@
 | `/welcome` | [`welcome/page.tsx`](welcome/page.tsx) | First visit: confirm name, pick a username, 18-or-over answer, agree to the Code of Conduct and Privacy notice |
 | `/dashboard` | [`dashboard/page.tsx`](dashboard/page.tsx) | Member home and [`/dashboard/profile`](dashboard/profile/page.tsx) (details, photo, rankings, authenticator app, delete account) |
 | `/admin` | [`admin/page.tsx`](admin/page.tsx) | Admins and leaders, with an authenticator code from the last 12 hours: read-only member list |
-| `/leaders` | [`leaders/page.tsx`](leaders/page.tsx) | Community Leaders, with an authenticator code from the last 12 hours: overview, members and roles, page switches, activity log |
+| `/leaders` | [`leaders/page.tsx`](leaders/page.tsx) | Community Leaders, with an authenticator code from the last 12 hours: overview, members and roles, activity log. Only the Super admin switches pages, in `/super` |
 | `/privacy` | [`privacy/page.tsx`](privacy/page.tsx) | Draft privacy notice. Not in the menu; linked from sign-in and the first visit |
 
 The signed-in pages above (all but `/privacy`) answer "page not found" unless member sign-in is on: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_LOGIN_ENABLED=true` (see [`.env.example`](../.env.example)). [`../proxy.ts`](../proxy.ts) refreshes the session on those routes only, so the public pages stay static.

@@ -1,18 +1,17 @@
 /* The first tab of /admin and /leaders: what needs doing, quick actions, member numbers with joins per month,
-   learning use, latest announcements; for Community Leaders and Super admins also the team, website pages and the
-   latest changes. Plain props, so the preview can pass sample data. Blocks with nothing in them are left out. */
+   learning use, latest announcements; for Community Leaders and Super admins also the team and the latest changes.
+   No page or section controls: only the Super admin switches those, in /super. Plain props, so the preview can pass sample data. Blocks with nothing in them are left out. */
 import Link from "next/link";
-import type { ActivityLine, PageSwitch } from "@/lib/leaders";
+import type { ActivityLine } from "@/lib/leaders";
 import { ROLE_LABEL } from "@/lib/leaders";
 import type { TeamData } from "@/lib/team";
-import { PageSwitches } from "@/components/leaders/PageSwitches";
 import { JoinsChart } from "./JoinsChart";
 
 const n = (v: number) => v.toLocaleString("en-IN");
 const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "");
 
-export function TeamOverview({ data, lead, pages, activity, hrefFor }: {
-  data: TeamData; lead: boolean; pages?: PageSwitch[] | null; activity?: ActivityLine[] | null;
+export function TeamOverview({ data, lead, activity, hrefFor }: {
+  data: TeamData; lead: boolean; activity?: ActivityLine[] | null;
   /** Where the overview's links go (the preview keeps people inside the preview). */
   hrefFor: (path: string) => string;
 }) {
@@ -38,7 +37,6 @@ export function TeamOverview({ data, lead, pages, activity, hrefFor }: {
       <div className="tm-actions">
         <Link className="btn btn-hero" href={hrefFor("/admin?tab=announcements")}>Write an announcement</Link>
         <Link className="btn btn-ghost" href={hrefFor("/admin?tab=learnings")}>Add a learning pick</Link>
-        <Link className="btn btn-ghost" href={hrefFor("/admin?tab=sections")}>Member sections</Link>
       </div>
 
       {members && (
@@ -95,10 +93,6 @@ export function TeamOverview({ data, lead, pages, activity, hrefFor }: {
               {activity.slice(0, 6).map((a) => <li key={a.id}><span>{a.text}</span><span className="mx-list-meta">{day(a.at)}</span></li>)}
             </ul>
           </section>
-        )}
-
-        {lead && pages && pages.length > 0 && (
-          <div className="tm-pages is-wide"><PageSwitches pages={pages} /></div>
         )}
       </div>
     </>

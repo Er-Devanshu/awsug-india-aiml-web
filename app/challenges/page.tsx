@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import { PageIntro } from "@/components/PageIntro";
+import { notFound } from "next/navigation";
+import { pageIsOpen } from "@/lib/public-pages";
+import { pageMeta } from "@/lib/seo";
+import { REAL } from "@/lib/challenges";
+import { ChallengesView } from "@/components/challenges/ChallengesView";
 
-export const metadata: Metadata = { title: "Challenges · AWS User Group India AI/ML" };
+export const metadata = pageMeta("/challenges", "AWS AI/ML challenges · AWS User Group India AI/ML",
+  "Build one thing at a time with AWS AI/ML services: read the brief, build it your way, share a link before it closes and see what everyone else made.");
 
-export default function ChallengesPage() {
-  return (
-    <PageIntro title="Challenges" soon>
-      Hands-on AI/ML challenges on AWS, with levels and badges as you progress. The first challenges will be announced on Meetup.
-    </PageIntro>
-  );
+/* Off (404) until the Super admin switches it on in /super. Content: lib/challenges.ts (REAL, empty until the team
+   sets the first challenge). The same view with sample content is at /preview/challenges (local only). */
+export default async function ChallengesPage() {
+  if (!(await pageIsOpen("challenges"))) notFound();
+  return <ChallengesView content={REAL} />;
 }

@@ -14,10 +14,10 @@ test("monthlyJoins: 12 months ending this month, India time, oldest first", () =
   assert.equal(m[0].count, 1);  // Dec 2025 falls outside the window
 });
 
-test("todoItems: drafts, sections on but empty, sections with items but off; nothing when in order", () => {
+test("todoItems: drafts and content sections on but empty; nothing when in order", () => {
   assert.deepEqual(todoItems({ announcementDrafts: 0, learningDrafts: 0, sections: [sec("announcements", "Announcements", true, true)] }), []);
   const t = todoItems({ announcementDrafts: 1, learningDrafts: 2, sections: [sec("learnings", "Learnings", true, false), sec("ranking", "Ranking", false, true), sec("quizzes", "Quizzes", true, false, false)] });
-  assert.deepEqual(t.map((x) => x.key), ["ann-drafts", "learn-drafts", "empty-learnings", "off-ranking"]);
+  assert.deepEqual(t.map((x) => x.key), ["ann-drafts", "learn-drafts", "empty-learnings"]);
   assert.match(t[0].text, /^1 announcement is/);
   assert.match(t[1].text, /^2 learning picks are/);
 });

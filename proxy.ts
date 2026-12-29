@@ -32,5 +32,5 @@ async function route(request: NextRequest): Promise<NextResponse> {
 }
 
 export const config = {
-  matcher: ["/login", "/welcome", "/dashboard/:path*", "/admin/:path*", "/leaders/:path*", "/auth/:path*"],
+  matcher: ["/login", "/welcome", "/dashboard/:path*", "/admin/:path*", "/leaders/:path*", "/super/:path*", "/auth/:path*"],
 };

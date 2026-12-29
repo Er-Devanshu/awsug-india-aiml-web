@@ -4,6 +4,7 @@
    Pure: no Supabase imports, so it can be tested with node. */
 
 import { profileDetails, type DetailsSource } from "./profile.ts";
+import { parseMyResults, SAMPLE_MY_RESULTS, type MyResult } from "./results.ts";
 
 export type Level = { points: number; level: number; level_starts_at: number; next_level_at: number | null };
 export type Period = { starts_on: string; quiz: number; challenge: number; blog: number; active: boolean };
@@ -20,6 +21,9 @@ export type Dashboard = {
   counts: { quizzes: number; challenges: number; blogs: number };
   periods: Period[]; streak: Streak | null; ranking_status: RankingStatus;
   ranking_overall: Ranking; ranking_challenge: Ranking; learning: Learning; recent: Recent[];
+  /** The member's own quiz and challenge results, published or not yet (my_dashboard `results`, lib/results.ts).
+      null when the field isn't there yet: the dashboard hides the block. Always empty for team accounts. */
+  results: MyResult[] | null;
 };
 
 /** One row of points_ledger (the member's own). `at` is earned_at. A row with 0 points still means they took part. */
@@ -77,6 +81,7 @@ export function parseDashboard(raw: unknown): Dashboard {
       next: arr(l.next).slice(0, 3).map((n) => { const x = obj(n); return { id: str(x.id), title: str(x.title), url: str(x.url), topic: x.topic ? str(x.topic) : null, level: x.level ? str(x.level) : null, started: x.started === true }; }),
     },
     recent: arr(o.recent).slice(0, 8).map((r) => { const x = obj(r); return { source: str(x.source), title: str(x.title), points: num(x.points), at: str(x.at) }; }),
+    results: st === "team" ? [] : parseMyResults(o.results),
   };
 }
 
@@ -365,6 +370,7 @@ const active: Dashboard = {
   },
   learning: { published: 12, started: 1, done: 5, next: LEARN },
   recent: recentFrom(ACTIVE_LEDGER),
+  results: SAMPLE_MY_RESULTS,
 };
 
 const month: Dashboard = {

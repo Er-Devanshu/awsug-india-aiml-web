@@ -1,14 +1,14 @@
 "use server";
-/* Admin area: announcements, learning picks and member section switches. Each action checks who is signed in again,
+/* Admin area: announcements and learning picks. Member sections are opened and closed by the Super admin only, in
+   /super (app/super/actions.ts); Admins and Community Leaders have no page controls. Each action checks who is signed in again,
    needs an Admin or Community Leader with an authenticator code from the last 12 hours, validates with the same
    rules the database uses (lib/content.ts), and reads back the changed row so a change the database quietly refused
    (row-level security returns zero rows, not an error) is reported instead of looking saved. */
-import { refresh, updateTag } from "next/cache";
+import { refresh } from "next/cache";
 import { viewerForAction, type Viewer } from "@/lib/auth";
 import { friendlyError } from "@/lib/auth-errors";
 import { isTeam } from "@/lib/leaders";
 import { checkAnnouncement, checkLearning, LEVELS, type FieldErrors, type LearningLevel } from "@/lib/content";
-import { MEMBER_SLUGS, SITE_PAGES_TAG } from "@/lib/pages";
 import { SUMMARY_MAX, TOPIC_MAX } from "@/components/admin/limits";
 
 export type ContentResult = { ok?: boolean; error?: string; fieldErrors?: FieldErrors; message?: string };
@@ -177,17 +177,4 @@ export async function deleteLearning(id: string): Promise<ContentResult> {
   if (!data?.length) return { error: GONE };
   refresh();
   return { ok: true, message: "Learning pick deleted." };
-}
-
-/* ---------- Member section switches ---------- */
-
-export async function setSectionSwitch(slug: string, on: boolean): Promise<ContentResult> {
-  const g = await staff();
-  if ("error" in g) return { error: g.error };
-  if (!(MEMBER_SLUGS as readonly string[]).includes(slug)) return { error: friendlyError("page_not_found") };
-  const { error } = await g.viewer.supabase.rpc("set_page_visibility", { p_slug: slug, p_visible: on === true });
-  if (error) return { error: friendlyError(error) };
-  updateTag(SITE_PAGES_TAG); // immediate expiry from a server action (revalidateTag's one-argument form is deprecated in this Next)
-  refresh();
-  return { ok: true, message: on ? "Switched on." : "Switched off." };
 }

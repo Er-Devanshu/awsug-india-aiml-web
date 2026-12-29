@@ -22,6 +22,7 @@
      mfa?: { needsIt: boolean };      // defaults to role !== "member"
      preview?: boolean;
    }; */
+import { streakSwitchShown } from "@/lib/streaks";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { saveAbout, saveLearning, setPromoOptIn, setShowOnRanking } from "@/app/dashboard/profile/actions";
@@ -174,7 +175,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
   async function saveSwitch(k: "seen" | "email") {
     const on = k === "seen" ? show : promo;
     const okText = k === "seen"
-      ? (on ? "Your username will be shown on rankings." : "Your username won't be shown on rankings.")
+      ? (on ? "Your username will be shown on rankings and the streak board." : "Your username won't be shown on rankings or the streak board.")
       : (on ? "We'll email you about events, news and offers." : "We won't email you news and offers.");
     const commit = () => (k === "seen" ? setShowSaved(on) : setPromoSaved(on));
     if (preview) { commit(); say(k, { kind: "ok", text: PREVIEW_SAVED }); return; }
@@ -213,7 +214,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </div>
           <div className="pf-field">
             <label htmlFor="pf-username">Username</label>
-            <p id="pf-username-rule" className="pf-hint">{USERNAME_RULE} Shown next to your points on rankings, if you choose to appear.</p>
+            <p id="pf-username-rule" className="pf-hint">{USERNAME_RULE}{streakSwitchShown(role) ? " Shown on rankings and the streak board, if you choose to appear." : ""}</p>
             <div className="pf-at">
               <span aria-hidden="true">@</span>
               <input id="pf-username" value={about.username}
@@ -301,7 +302,7 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
           </section>
         )}
 
-        {!team && <Section id="pf-seen" title="What others see" sub="Rankings show only your username and points, never your name."
+        {streakSwitchShown(role) && <Section id="pf-seen" title="What others see" sub="Rankings show only your username and points, and the public streak board your username and streak. Never your name."
           dirty={dirty.seen} saving={busy.seen} status={status.seen} onSave={() => saveSwitch("seen")}>
           <div className="pf-rank-preview">
             <p id="pf-rank-cap" className="pf-hint">{show ? "Your row in the rankings looks like this:" : "Hidden: others won't see this row."}</p>
@@ -311,8 +312,8 @@ export function ProfileView({ profile: p, role, level, points, loginPhoto = null
               <span className="pf-rank-pts">{pts(points)}</span>
             </div>
           </div>
-          <Switch id="pf-show" checked={show} onChange={setShow} disabled={busy.seen} label="Show my username on member rankings"
-            hint="When this is off, you still see your own progress, but others won't see you on rankings." />
+          <Switch id="pf-show" checked={show} onChange={setShow} disabled={busy.seen} label="Show my username on rankings and the streak board"
+            hint="When this is off, you still see your own progress, but others won't see you on rankings or the streak board." />
         </Section>}
 
         <Section id="pf-email" title="Emails" dirty={dirty.email} saving={busy.email} status={status.email} onSave={() => saveSwitch("email")}>

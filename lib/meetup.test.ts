@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseIcs, toIst, unfold, upcoming } from "./meetup.ts";
+import { applyFormats, formatsFrom, parseIcs, toIst, unfold, upcoming } from "./meetup.ts";
 
 // A copy of the real feed (meetup.com/awsaimlindia/events/ical/, 9 Dec 2026) plus two test events:
 // an in-person one with a UTC time and a folded LOCATION, and a cancelled one.
@@ -26,8 +26,9 @@ test("parses the real feed: titles, links, online, soonest first, cancelled skip
   assert.equal(ev[0].title, "AI-DLC in practice");
   assert.equal(ev[0].url, "https://www.meetup.com/awsaimlindia/events/317367143/");
   assert.equal(ev[0].endsAt, "2026-12-18T19:30:00+05:30");
-  assert.equal(ev[0].online, true);
-  assert.equal(ev[0].location, "Online");
+  // The feed has no LOCATION for this one and nothing marks it online, so from the feed alone it is in person
+  assert.equal(ev[0].online, false);
+  assert.equal(ev[0].location, "In person");
   assert.match(ev[0].description, /AI-DLC \(AI-Driven Development Life Cycle\)/);
   assert.match(ev[0].description, /In this session, I'll/);
 });
@@ -48,4 +49,40 @@ test("upcoming drops events that have ended", () => {
 test("garbage in, nothing out", () => {
   assert.deepEqual(parseIcs("hello"), []);
   assert.deepEqual(parseIcs("BEGIN:VEVENT\nSUMMARY:No date\nEND:VEVENT"), []);
+});
+
+const upcomingPage = readFileSync(new URL("./fixtures/meetup-upcoming.html", import.meta.url), "utf8");
+const noVenue = readFileSync(new URL("./fixtures/meetup-in-person-no-venue.ics", import.meta.url), "utf8");
+
+test("format: no location and no online mark means in person, never online", () => {
+  const [ev, marked] = parseIcs(noVenue);
+  assert.equal(ev.online, false);
+  assert.equal(ev.location, "In person");
+  assert.equal(marked.online, true);
+  assert.equal(marked.location, "Online");
+});
+
+test("format: the Upcoming page decides (online, physical with venue, physical without venue)", () => {
+  const f = formatsFrom(upcomingPage)!;
+  assert.deepEqual(f.get("317655013"), { online: true, location: "Online" });
+  assert.deepEqual(f.get("317990782"), { online: false, location: "Four Points by Sheraton Ahmedabad" });
+  assert.deepEqual(f.get("317000001"), { online: false, location: "In person" });
+  assert.equal(formatsFrom("<html>no data</html>"), undefined);
+});
+
+test("format: page says online while the feed is empty, so it is online; the 30 Jan event stays in person", () => {
+  const f = formatsFrom(upcomingPage);
+  const feed = parseIcs(ics); // 317655013 has no LOCATION in the feed
+  const voice = applyFormats(feed, f).find((e) => e.url.includes("317655013"))!;
+  assert.equal(voice.online, true);
+  const jan30 = applyFormats(parseIcs(noVenue), f)[0];
+  assert.equal(jan30.online, false);
+  assert.equal(jan30.location, "Four Points by Sheraton Ahmedabad");
+});
+
+test("format: without page data the feed value stays, and a feed venue is kept", () => {
+  const feed = parseIcs(ics);
+  assert.deepEqual(applyFormats(feed, undefined), feed);
+  const venue = applyFormats(feed, new Map([["999", { online: false, location: "X" }]]))[2];
+  assert.equal(venue.location, "Example Tech Park, Level 3 (12 MG Road, Bengaluru, India)");
 });

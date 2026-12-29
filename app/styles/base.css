@@ -48,7 +48,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 :focus-visible { outline: 3px solid var(--color-orange-600); outline-offset: 2px; border-radius: 6px; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--color-ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; display: inline-flex; align-items: center; min-height: 44px; background: var(--color-ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
 :where([data-theme="dark"]) .skip { background: var(--color-orange-700); }
 .skip:focus { left: 8px; }
 

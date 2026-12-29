@@ -6,7 +6,6 @@ import { pickTab, tabHref } from "@/components/team/TeamFrame";
 import { TeamGate } from "@/components/team/TeamGate";
 import { requireViewer } from "@/lib/auth";
 import { canLead, loadActivity, loadMembers, loadOverview, loadPages, parseMemberQuery } from "@/lib/leaders";
-import { MEMBER_SLUGS } from "@/lib/pages";
 import { loadSections } from "@/lib/sections";
 import { loadTeamData } from "@/lib/team";
 import "../styles/leaders.css";
@@ -20,11 +19,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const publicPages = <T extends { slug: string }>(pages: T[] | null) => pages && pages.filter((p) => !(MEMBER_SLUGS as readonly string[]).includes(p.slug));
-
 /* Checked on every request: signed in (requireViewer), Community Leader or Super admin role from the database, and an
    authenticator code in the last 12 hours. Everyone else gets "page not found"; nothing is read before the code.
-   Tabs (?tab=): overview (default), members, pages, activity, access. */
+   Tabs (?tab=): overview (default), members, activity, access. No page controls: only the
+   Super admin switches pages, in /super. */
 export default async function LeadersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const viewer = await requireViewer("/leaders");
   if (!canLead(viewer.role)) notFound();
@@ -43,14 +41,13 @@ export default async function LeadersPage({ searchParams }: { searchParams: Prom
       loadTeamData(supabase, { viewerId: viewer.userId, sections, withTeam: true }),
       loadActivity(supabase, pages),
     ]);
-    return <LeadersArea {...common} data={data} pages={publicPages(pages)} activity={activity} />;
+    return <LeadersArea {...common} data={data} activity={activity} />;
   }
   if (tab === "members") {
     const query = parseMemberQuery(params);
     const [counts, list] = await Promise.all([loadOverview(supabase), loadMembers(supabase, query)]);
     return <LeadersArea {...common} counts={counts} list={list} query={query} />;
   }
-  if (tab === "pages") return <LeadersArea {...common} pages={publicPages(await loadPages(supabase))} />;
   if (tab === "activity") {
     const pages = await loadPages(supabase);
     return <LeadersArea {...common} activity={await loadActivity(supabase, pages)} />;

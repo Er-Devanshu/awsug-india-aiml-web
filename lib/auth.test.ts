@@ -18,6 +18,7 @@ test("sign-in is on only with all three values, and the switch must be exactly t
 
 test("after sign-in only our own signed-in paths are followed", () => {
   assert.equal(safeNext("/leaders"), "/leaders");
+  assert.equal(safeNext("/super"), "/super"); // the proxy sends a signed-out Super admin to /login?next=/super
   assert.equal(safeNext("/dashboard/profile?tab=app"), "/dashboard/profile?tab=app");
   for (const bad of ["https://evil.com", "//evil.com", "/\\evil.com", "/%2F%2Fevil.com".replace("/%2F", "%2F"), "javascript:alert(1)", "/about", "/dashboard/../x", "", null, "/dash"]) {
     assert.equal(safeNext(bad as string | null), "/dashboard", String(bad));

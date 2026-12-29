@@ -40,6 +40,7 @@
 | `v3/tech-talks-photo.webp` | Events, "What to expect": tech talks (1200×800) | [Speaker on stage addressing large audience](https://unsplash.com/photos/6vAjp0pscX0) | Alexandre Pellaes, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `v3/hands-on-photo.webp` | Events, "What to expect": hands-on sessions (1600×1067) | [Group of people using laptop computer](https://unsplash.com/photos/QckxruozjRg) | Annie Spratt, Unsplash | [Unsplash License](https://unsplash.com/license) |
 | `v3/meetups-photo.webp` | Events, "What to expect": meetups (1600×1067) | [People gathering in room](https://unsplash.com/photos/5H0p6JPUHbI) | Product School, Unsplash | [Unsplash License](https://unsplash.com/license) |
+| `team-showcase/meetup-stock.webp` | About, team section: the taped instant photo (1600×1205), a stand-in until we have our own group photo | [Collaborative teamwork in a modern office setting](https://www.pexels.com/photo/collaborative-teamwork-in-a-modern-office-setting-32866724/) (strangers, not our members; caption "Better together") | Rashed Hossain, Pexels | [Pexels License](https://www.pexels.com/license/) |
 | `events/<Meetup event ID>.jpg` | Events, past event cards | Each event's own banner from its Meetup page | AWS User Group India AI/ML on Meetup, saved 10 Dec 2026 | Owned by the user group |
 | `contact-skyline.webp` | Contact page background, light theme (3340×1884, enlarged 2× from a 1670 px original) | "Golden Indian Skyline at Sunset" | Supplied by the Product Owner, 11 Dec 2026 | Supplied by the team |
 | `contact-skyline-night.webp` | Contact page background, dark theme (3340×1884) | Violet dusk recolour of `contact-skyline.webp` | Same source, recoloured 12 Dec 2026 | Supplied by the team |
@@ -51,6 +52,14 @@
 | `organiser-harsh.webp` | About page, Lead Organiser card (1200×900) | Portrait of Harsh Khatri, cropped to head and shoulders with the riverside background removed | Supplied by Devanshu, 14 Dec 2026 | For this website only |
 | `leader-shyamal.webp` | About page, Event Organiser card (1200×900) | Portrait of Shyamal Joshi, cropped to head and shoulders with the garden background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
 | `leader-hitesh.webp` | About page, Event Organiser card (1200×900) | Portrait of Hitesh Solanki, cropped to head and shoulders with the lounge background removed | Supplied by Devanshu, 13 Dec 2026 | For this website only |
+| `member-nidhi.webp` | About page, Organiser card (1200×900) | Portrait of Nidhi Thakore, cropped to head and shoulders with the wallpaper background removed; colour balance and sharpness adjusted, face and skin brightness unchanged | Supplied by Devanshu, 28 Dec 2026 | For this website only |
+| `member-maitry.webp` | About page, Organiser card (1200×900) | Portrait of Maitry Patel, cropped to head and shoulders with the garden background removed; warm colour cast and blue tint in the hair reduced, face and skin brightness unchanged | Supplied by Devanshu, 28 Dec 2026 | For this website only |
+| `team-f-portraits/devanshu.webp` | About page, Community Leader card, higher-quality replacement (3600×2700); not yet wired in | Portrait of Devanshu Tayal, rebuilt from the original photo: head to chest, white studio background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by the person shown, 13 Dec 2026 | For this website only |
+| `team-f-portraits/harsh.webp` | About page, Lead Organiser card, higher-quality replacement (1200×900); not yet wired in | Portrait of Harsh Khatri, rebuilt from the original photo: head to chest, riverside background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by Devanshu, 14 Dec 2026 | For this website only |
+| `team-f-portraits/shyamal.webp` | About page, Event Organiser card, higher-quality replacement (1200×900); not yet wired in | Portrait of Shyamal Joshi, rebuilt from the original photo: head to chest, garden background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by Devanshu, 13 Dec 2026 | For this website only |
+| `team-f-portraits/hitesh.webp` | About page, Event Organiser card, higher-quality replacement (1200×900); not yet wired in | Portrait of Hitesh Solanki, rebuilt from the original photo: head to chest, lounge background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by Devanshu, 13 Dec 2026 | For this website only |
+| `team-f-portraits/nidhi.webp` | About page, Organiser card, higher-quality replacement (1200×900); not yet wired in | Portrait of Nidhi Thakore, rebuilt from the original photo: head to chest, wallpaper background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by Devanshu, 28 Dec 2026 | For this website only |
+| `team-f-portraits/maitry.webp` | About page, Organiser card, higher-quality replacement (1400×1050); not yet wired in | Portrait of Maitry Patel, rebuilt from the original photo: head to chest, garden background removed, shared framing and tone; face, skin colour and body unchanged ([details](team-f-portraits/README.md)) | Supplied by Devanshu, 28 Dec 2026 | For this website only |
 
 > [!IMPORTANT]
 > **Stock = Unsplash, mood only.** `event-speaker.jpg` and the photos in `v3/` are general mood photos of strangers. They are never our events: never caption, frame or describe them as ours.
@@ -84,6 +93,68 @@ The landmark line art in the About page header (`components/AboutSkyline.tsx`, g
 **India outline.** The outline on the About page (`components/india-outline.ts`, generated by `scripts/india-outline.mjs`) comes from Natural Earth, `ne_10m_admin_0_countries_ind` (India point of view), v5. Public domain, [naturalearthdata.com](https://www.naturalearthdata.com/about/terms-of-use/). Outer boundary only.
 
 **World dots.** The dotted world map in the home KPI strip (`components/world-dots.ts`, generated by `scripts/world-dots.mjs`) comes from Natural Earth, 110m land. Public domain, same terms.
+
+## Results page objects (drawn in-house)
+
+Drawn in-house as SVG and rendered to WebP; no third-party art. The logo on the items is our own mark from `brand/`.
+
+- `results/trophy.webp`: gold cup with a star on a dark podium.
+- `results/gift.webp`: open violet gift box, gold ribbon.
+- `results/crown.webp`: gold crown.
+- `results/flame.webp`: orange-gold flame.
+- `results/calendar.webp`: desk calendar, three green ticks, flame.
+- `results/summit.webp`: mountain peak with a red flag.
+- `results/laurel-l.webp`: gold laurel branch, left.
+- `results/laurel-r.webp`: gold laurel branch, right.
+- `results/star.webp`: gold star.
+- `results/medal-1.webp`: gold medal 1.
+- `results/medal-2.webp`: silver medal 2.
+- `results/medal-3.webp`: bronze medal 3.
+- `results/icon-streaks.webp`: small flame icon.
+- `results/icon-winners.webp`: small trophy icon.
+- `results/icon-swag.webp`: small gift icon.
+- `results/icon-levels.webp`: small calendar icon.
+- `results/item-stickers.webp`: sticker pack with the community logo.
+- `results/item-mug.webp`: white mug with the community logo.
+- `results/item-notebook.webp`: violet notebook with the community logo.
+- `results/item-tshirt.webp`: white T-shirt with the community logo.
+- `results/item-hoodie.webp`: navy hoodie with the community logo.
+- `results/hero-scene.webp`: trophy, gift, headphones, logo bottle, books and leaves on a rock (light page).
+- `results/hero-scene-dark.webp`: the same scene with a cooler rim light (navy page).
+
+## Team objects (drawn in-house)
+
+Drawn in-house as SVG and rendered to WebP; no third-party art.
+
+- `team-world/devanshu-laptop.webp`
+- `team-world/devanshu-cloud-parts.webp`
+- `team-world/devanshu-chip.webp`
+- `team-world/priyanka-calendar.webp`
+- `team-world/priyanka-venue.webp`
+- `team-world/priyanka-ticket.webp`
+- `team-world/priyanka-initials.webp`
+- `team-world/harsh-stage-lights.webp`
+- `team-world/harsh-megaphone.webp`
+- `team-world/harsh-checklist.webp`
+- `team-world/shyamal-buzzer.webp`
+- `team-world/shyamal-controller.webp`
+- `team-world/shyamal-dice.webp`
+- `team-world/hitesh-camera.webp`
+- `team-world/hitesh-microphone.webp`
+- `team-world/hitesh-live-screen.webp`
+- `team-world/nidhi-server.webp`
+- `team-world/nidhi-terminal.webp`
+- `team-world/nidhi-blocks.webp`
+- `team-world/maitry-pen.webp`
+- `team-world/maitry-colour-fan.webp`
+- `team-world/maitry-frame.webp`
+- `team-world/podium-violet.webp`
+- `team-world/podium-blue.webp`
+- `team-world/podium-teal.webp`
+- `team-world/podium-green.webp`
+- `team-world/podium-gold.webp`
+- `team-world/podium-orange.webp`
+- `team-world/podium-pink.webp`
 
 <!-- footer: written by scripts/docs.mjs -->
 ---

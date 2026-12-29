@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { friendlyError } from "@/lib/auth-errors";
 import "@/app/styles/team-gate.css";
 
-type Area = "admin" | "leaders";
+type Area = "admin" | "leaders" | "super";
 type Phase = "loading" | "setup" | "scan" | "code";
 type Enrol = { id: string; qr: string; secret: string };
 
@@ -18,8 +18,9 @@ const NEED_CODE = "Please enter the 6-digit code from your app.";
 const SAMPLE_KEY = "SAMPLEKEY234ABCDEF";
 
 const OPENS: Record<Area, string[]> = {
-  admin: ["Members and their details", "Announcements and learnings", "Member sections"],
-  leaders: ["Members and their details", "Announcements and learnings", "Member sections", "Roles", "Website pages", "Activity log"],
+  admin: ["Members and their details", "Announcements and learnings"],
+  leaders: ["Members and their details", "Announcements and learnings", "Roles", "Activity log"],
+  super: ["Switching website and member pages on or off", "Members and roles", "Announcements and learnings", "Activity log"],
 };
 
 const STEPS = [

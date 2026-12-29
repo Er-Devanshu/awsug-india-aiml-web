@@ -27,7 +27,8 @@ const FOCUS_TOPICS = [...focus.pipeline.map((f) => f.title), focus.guard.title, 
 
 /* Admins, Community Leaders and Super admins, with an authenticator code in the last 12 hours; everyone else gets
    "page not found". Nothing is read before the code is entered. The database applies the same rules to every read
-   and write. Tabs (?tab=): overview (default), members, announcements, learnings, sections, access. */
+   and write. Tabs (?tab=): overview (default), members, announcements, learnings, access. No page or section
+   controls: only the Super admin switches those, in /super. */
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const viewer = await requireViewer("/admin");
   if (!isTeam(viewer.role)) notFound();
@@ -61,6 +62,5 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       .order("sort_order").order("title").limit(300);
     return <AdminArea {...common} learnings={error ? null : ((data ?? []) as LearningItem[])} topics={FOCUS_TOPICS} />;
   }
-  if (tab === "sections") return <AdminArea {...common} sections={await loadSections(supabase)} />;
   return <AdminArea {...common} />;
 }

@@ -6,6 +6,7 @@ import { parseDashboard, parseLedger, parseLevels, profileSteps, type DashEvent 
 import { fetchMeetupEvents, upcoming } from "@/lib/meetup";
 import { loadAnnouncements } from "@/lib/member-pages";
 import { firstName } from "@/lib/profile";
+import { streaksShown, visiblePages } from "@/lib/pages";
 import { loadSections, openSlugs } from "@/lib/sections";
 import "../styles/member.css";
 import "../styles/member-dash.css";
@@ -22,7 +23,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const viewer = await requireViewer("/dashboard");
   const { supabase, profile, role, userId } = viewer;
 
-  const [, dash, ledger, levels, sections, events] = await Promise.all([
+  const [, dash, ledger, levels, sections, events, visible] = await Promise.all([
     supabase.rpc("touch_last_active").then(() => null, () => null), // best effort
     supabase.rpc("my_dashboard").then(({ data, error }) => ({ raw: error ? null : (data as unknown), failed: !!error }), () => ({ raw: null, failed: true })),
     supabase.from("points_ledger").select("id, source, title, points, earned_at").eq("user_id", userId).order("earned_at", { ascending: true }).limit(2000)
@@ -30,6 +31,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     supabase.from("levels").select("track, level, min_points").then(({ data, error }) => (error ? [] : parseLevels(data)), () => []),
     loadSections(supabase),
     fetchMeetupEvents().catch(() => null),
+    visiblePages().catch(() => [] as string[]),
   ]);
   const open = openSlugs(sections);
   /* Team accounts need the authenticator app for /admin and /leaders; until one is set up, that is their one step. */
@@ -44,7 +46,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <MemberDashboard
       name={firstName(profile.full_name)} role={role} data={parseDashboard(dash.raw)} ledger={ledger} levels={levels} open={open}
       announcements={anns} event={event} steps={profileSteps(profile)} now={Date.now()}
-      loadFailed={dash.failed} promoFailed={note === "promo"} needsAuthenticator={needsAuthenticator}
+      loadFailed={dash.failed} promoFailed={note === "promo"} needsAuthenticator={needsAuthenticator} streaks={streaksShown(visible)}
     />
   );
 }

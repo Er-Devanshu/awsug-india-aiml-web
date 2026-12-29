@@ -1,6 +1,7 @@
 /* Member home. Plain props, so /dashboard and the local preview (/dashboard/preview) draw the same thing.
    What it answers, top to bottom: what to do next, how I'm doing, then only the blocks that have something in them.
    A block with no data is left out, never shown empty. */
+import { dashboardStreakShown, placeText } from "@/lib/streaks";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { canLead, isTeam, ROLE_LABEL, type Role } from "@/lib/leaders";
@@ -16,6 +17,8 @@ export type DashProps = {
   name: string; role: Role; data: Dashboard; ledger: LedgerRow[]; levels: LevelRow[]; open: string[];
   announcements: DashAnnouncement[]; event: DashEvent | null; steps: ProfileStep[]; now: number;
   loadFailed?: boolean; promoFailed?: boolean; banner?: ReactNode;
+  /** The streak block is on (the Super admin switched "results" on; lib/pages.ts streaksShown). Left out: hidden. */
+  streaks?: boolean;
   /** Team account (Admin, Community Leader, Super admin) with no authenticator app yet: the one step that opens their team pages. */
   needsAuthenticator?: boolean;
 };
@@ -107,14 +110,17 @@ export function MemberDashboard(p: DashProps) {
   const showHistory = !team && history.points.length >= 2;
   const sources = team ? [] : bySource(p.ledger);
   const near = ranked && !team ? around(data.ranking_overall) : [];
-  const streakOn = !team && data.streak && data.periods.some((x) => x.active);
+  /* Members only (lib/streaks.ts dashboardStreakShown): hidden, never a zero, for team roles or ranking_status "team". */
+  const streakOn = dashboardStreakShown({ role: p.role, switchOn: !!p.streaks, rankingStatus: data.ranking_status, hasStreak: !!data.streak, anyActive: data.periods.some((x) => x.active) });
   const learnNext = has("learnings") ? data.learning.next.filter((n) => !(next?.kind === "learning" && next.item.id === n.id)).slice(0, 2) : [];
   const anns = has("announcements") ? p.announcements.slice(0, 2) : [];
   const recent = team ? [] : data.recent.slice(0, 5);
+  /* The member's own quiz and challenge results (my_dashboard `results`); hidden when the field isn't there, and for team accounts. */
+  const myResults = team || !data.results ? [] : data.results.slice(0, 4);
   /* The chart key names only the kinds of result this member actually has. */
   const keySources = Object.keys(SOURCE_LABEL).filter((k) => p.ledger.some((r) => r.source === k));
   const lvl = !team && data.overall.points > 0 ? levelProgress(data.overall) : null;
-  const blocks = [showHistory, sources.length >= 2, near.length > 0, streakOn, learnNext.length > 0, anns.length > 0, recent.length > 0].filter(Boolean).length;
+  const blocks = [showHistory, sources.length >= 2, near.length > 0, streakOn, myResults.length > 0, learnNext.length > 0, anns.length > 0, recent.length > 0].filter(Boolean).length;
   const profileCard = next?.kind !== "profile" && p.steps.length > 0;
 
   return (
@@ -234,6 +240,20 @@ export function MemberDashboard(p: DashProps) {
                   <li key={a.id}>
                     <Link href="/dashboard/announcements">{a.title}</Link>
                     <span className="mx-list-meta">{shortDate(a.published_at ?? a.created_at)}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+
+          {myResults.length > 0 && (
+            <Card id="mx-myresults" title="Your results" aside={p.streaks ? <Link href="/rewards#winners" className="mx-more">All results</Link> : undefined}>
+              <ul className="mx-list">
+                {myResults.map((r) => (
+                  <li key={r.id} className="mx-res">
+                    <Shape source={r.kind} />
+                    <span className="mx-res-t">{r.title}<span className="mx-list-meta">{r.kindLabel} · {shortDate(r.heldOn)}{r.published ? "" : " · not published yet"}</span></span>
+                    <span className="mx-res-p">{r.place ? `${placeText(r.place)}${r.takingPart ? ` of ${r.takingPart}` : ""}` : "Took part"}</span>
                   </li>
                 ))}
               </ul>

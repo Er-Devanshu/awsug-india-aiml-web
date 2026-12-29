@@ -69,6 +69,10 @@ test("activity lines are plain sentences with names", () => {
   assert.equal(describeActivity(act({ action: "page_shown", targetType: "page", targetId: "learning", details: {} }), names, { learning: "Learning" }), "Asha Rao switched Learning on.");
   assert.equal(describeActivity(act({ action: "page_hidden", targetType: "page", targetId: "code-of-conduct", details: {} }), names), "Asha Rao switched Code of conduct off.");
   assert.equal(describeActivity(act({ action: "account_removed", targetId: "u-ravi", details: { reason: "fake_account" } }), names), "Asha Rao removed Ravi Kumar's account (reason: fake account).");
+  const ev = { events: "Events" };
+  assert.equal(describeActivity(act({ action: "page_shown", targetType: "page", targetId: "events", details: { asked_by: "u-ravi" } }), names, ev), "Asha Rao switched Events on.");
+  assert.equal(describeActivity(act({ action: "page_hidden", targetType: "page", targetId: "events", details: null }), names, ev), "Asha Rao switched Events off.");
+  assert.equal(describeActivity(act({ action: "something_new", targetType: "page", targetId: "events", details: {} }), names, ev), "Asha Rao: Something new.");
   assert.equal(describeActivity(act({ action: "account_deleted_by_owner", actorId: null, targetId: "u-x", details: {} }), names), "A member deleted their own account.");
   assert.equal(describeActivity(act({ action: "role_changed", actorId: null, targetId: "u-ravi", details: { from: "admin", to: "member" } }), names), "A deleted account changed Ravi Kumar's role from Admin to Member.");
 });

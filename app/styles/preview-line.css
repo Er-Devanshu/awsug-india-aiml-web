@@ -1,0 +1,5 @@
+/* The thin "Preview with sample content" line on /preview/* pages (components/preview/PreviewLine.tsx).
+   Fixed to the bottom of the screen, so the fixed header never covers it and it stays in view while scrolling. */
+.pv-line { position: fixed; inset: auto 0 0 0; z-index: 60; margin: 0; padding: 6px 16px calc(6px + env(safe-area-inset-bottom)); text-align: center; font-size: .8125rem; font-weight: 600; color: #17130F; background: #FFE3C2; border-top: 1px solid #E8C9A4; }
+:where([data-theme="dark"]) .pv-line { color: #F5F5FA; background: #24305C; border-top-color: #3B4F85; }
+body:has(.pv-line) { padding-bottom: 2rem; }
