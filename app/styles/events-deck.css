@@ -17,9 +17,3 @@
     transition-delay: 0s;
   }
 }
-
-/* Pause / play */
-.evx2 .evd-toggle { position: absolute; z-index: 5; right: 3%; bottom: 21%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); box-shadow: var(--elev-2, 0 2px 8px rgba(0,0,0,.12)); cursor: pointer; }
-.evx2 .evd-toggle:hover { color: var(--accent); }
-.evx2 .evd-toggle:focus-visible { outline: 3px solid var(--ring, var(--accent)); outline-offset: 3px; }

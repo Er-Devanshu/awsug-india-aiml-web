@@ -23,7 +23,7 @@ import { BOTTOM_TICKS, CHEVRONS, H, NODES, SEGMENTS, SIGNAL, TOP_TICKS, W, servi
  * keeps the height of its tallest entry and nothing jumps; the others are visibility: hidden.
  *
  * Guided run: the first time the map is on screen it steps through the six areas once (2.6 s each) and comes back
- * to step 1. A Pause button shows while it runs; it waits while the map is off screen, stops for good at the first
+ * to step 1. It waits while the map is off screen, stops for good at the first
  * click, tap or key press in the map, and never starts with reduced motion. Without JavaScript every entry is listed.
  * `sessions`: per area id, up to two real sessions whose title names that topic (lib/session-links.ts, strict keywords);
  * an area with none shows nothing extra.
@@ -35,7 +35,7 @@ const TOUR_MS = 2600;
 export function ServicesMap({ label = "AWS service areas", more = "and more as AWS releases them", sessions = {} }: { label?: string; more?: string; sessions?: Record<string, SessionLink[]> }) {
   const [sel, setSel] = useState(NODES[0].id);
   const [said, setSaid] = useState("");
-  const [tour, setTour] = useState<"off" | "run" | "paused" | "done">("off");
+  const [tour, setTour] = useState<"off" | "run" | "done">("off");
   const [step, setStep] = useState(0);
   const [onScreen, setOnScreen] = useState(false);
   const [entered, setEntered] = useState(false);
@@ -63,7 +63,7 @@ export function ServicesMap({ label = "AWS service areas", more = "and more as A
     return () => io.disconnect();
   }, []);
 
-  // the guided run: one area every TOUR_MS while on screen and not paused, then back to step 1 and done
+  // the guided run: one area every TOUR_MS while on screen, then back to step 1 and done
   useEffect(() => {
     if (tour !== "run" || !onScreen) return;
     const t = setTimeout(() => {
@@ -76,7 +76,7 @@ export function ServicesMap({ label = "AWS service areas", more = "and more as A
     return () => clearTimeout(t);
   }, [tour, onScreen, step]);
 
-  const stopTour = useCallback(() => setTour((t) => (t === "run" || t === "paused" ? "done" : t)), []);
+  const stopTour = useCallback(() => setTour((t) => (t === "run" ? "done" : t)), []);
 
   const choose = (n: MapNode, announce = true) => {
     stopTour();
@@ -92,14 +92,13 @@ export function ServicesMap({ label = "AWS service areas", more = "and more as A
     document.getElementById(nodeId(NODES[(to + NODES.length) % NODES.length].id))?.focus(); // onFocus chooses it
   };
 
-  const touring = tour === "run" || tour === "paused";
   const pts = servicePoints(cur);
   const boardCls = ["sk-board", cur.kind === "stage" ? "is-stage-sel" : `is-band-sel is-${cur.id}-sel`].join(" ");
 
   return (
-    <div ref={root} className={`sk${entered ? " is-in" : ""}${touring ? " is-touring" : ""}`}
-      onPointerDownCapture={(e) => { if (!(e.target as Element).closest(".sk-tour")) stopTour(); }}
-      onKeyDownCapture={(e) => { if (!(e.target as Element).closest(".sk-tour")) stopTour(); }}>
+    <div ref={root} className={`sk${entered ? " is-in" : ""}`}
+      onPointerDownCapture={stopTour}
+      onKeyDownCapture={stopTour}>
       <div className="sk-stage">
         <div className={boardCls} role="group" aria-label={label}>
           <svg className="sk-routes" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
@@ -182,15 +181,6 @@ export function ServicesMap({ label = "AWS service areas", more = "and more as A
               </section>
             );
           })}
-          {touring && (
-            <button type="button" className="sk-tour"
-              onClick={() => setTour((t) => (t === "run" ? "paused" : "run"))}>
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" className="sk-tour-ic">
-                {tour === "run" ? <path d="M5 3.5v9M11 3.5v9" /> : <path d="M5.5 3.5 12 8l-6.5 4.5z" />}
-              </svg>
-              {tour === "run" ? "Pause" : "Play"}<span className="sk-sr"> the walk through the areas</span>
-            </button>
-          )}
         </div>
       </div>
       <p className="sk-sr" aria-live="polite">{said}</p>

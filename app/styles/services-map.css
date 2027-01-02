@@ -142,17 +142,12 @@
 .sk-talk-up { padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; text-decoration: none; color: var(--sk-text-2); background: var(--sk-accent-soft); }
 .sk-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--sk-rim); }
 .sk-more { margin-bottom: 18px; }
-.is-touring .sk-foot { padding-right: 7rem; }
 .sk-next { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 100%; text-align: start; min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1.5px solid color-mix(in oklab, var(--sk-accent) 40%, transparent); background: none; color: var(--sk-text-2); font: inherit; font-size: .9375rem; cursor: pointer; transition: background-color .15s, transform .1s; }
 .sk-next b { color: var(--sk-accent); }
 .sk-next-ic { width: 16px; height: 16px; }
 .sk-next:hover { background: var(--sk-accent-soft); }
 .sk-next:active { transform: translateY(1px); }
-.sk-next:focus-visible, .sk-tour:focus-visible { outline: 3px solid var(--sk-ring); outline-offset: 3px; }
-.sk-tour { position: absolute; z-index: 1; right: clamp(16px, 2.2vw, 40px); bottom: 1.8cqw; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px 6px 12px; border-radius: 22px;
-  border: 1px solid var(--sk-rim-2); background: var(--sk-surface); color: var(--sk-text-2); font: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
-.sk-tour:hover { color: var(--sk-text); background: var(--sk-card-2); }
-.sk-tour-ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sk-next:focus-visible { outline: 3px solid var(--sk-ring); outline-offset: 3px; }
 
 /* No JavaScript: every entry listed, one under another; the buttons that move between areas need JavaScript */
 @media (scripting: none) {
@@ -167,7 +162,6 @@
   .sk-stage { grid-template-columns: minmax(0, 1fr); border-radius: 32px; }
   .sk-panel { border-left: 0; border-top: 1px solid var(--sk-rim); }
   .sk-detail { padding: clamp(18px, 3cqw, 28px) clamp(14px, 3cqw, 28px); }
-  .sk-tour { right: clamp(14px, 3cqw, 28px); bottom: clamp(18px, 3cqw, 28px); }
 }
 
 /* ---- Phones (query on .sk): the steps as a vertical list between the two bands, details under it ---- */
@@ -198,8 +192,6 @@
   .sk-node:focus-visible { outline-offset: 2px; }
   .sk-detail { padding: 1.25rem .25rem .25rem; }
   .sk-next { width: 100%; min-height: 2.75rem; justify-content: center; }
-  .is-touring .sk-foot { padding-right: 0; padding-bottom: 56px; }
-  .sk-tour { right: .25rem; bottom: .25rem; }
   .sk-detail-head .sk-emblem { width: 3rem; }
   .sk-svc li { padding: 8px 12px 8px 8px; }
 }

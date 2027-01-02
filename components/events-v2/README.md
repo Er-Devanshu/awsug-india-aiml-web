@@ -10,7 +10,7 @@ The `/events` page ([`app/events/page.tsx`](../../app/events/page.tsx)), brought
 | [`NoUpcoming.tsx`](NoUpcoming.tsx) | server | Nothing scheduled (or the feed did not load): a ticket emblem, a note, "Follow the group on Meetup" |
 | [`EventsBrowser.tsx`](EventsBrowser.tsx) | client | "All sessions": Upcoming / Past / All tabs, search, Format control, Clear, the card list |
 | [`EventRow.tsx`](EventRow.tsx) | server | One session card. No "going" count on upcoming sessions |
-| [`HeroDeck.tsx`](HeroDeck.tsx), [`DeckRotate.tsx`](DeckRotate.tsx) | server, client | Banners of upcoming and held sessions in a stack that keeps changing (pause button; still under reduced motion) |
+| [`HeroDeck.tsx`](HeroDeck.tsx), [`DeckRotate.tsx`](DeckRotate.tsx) | server, client | Banners of upcoming and held sessions in a stack that keeps changing (waits on hover; still under reduced motion) |
 | [`FormatEmblem.tsx`](FormatEmblem.tsx) | server | Hexagon emblem on each "What to expect" photo (the section itself is in `page.tsx`: stock photos from `public/images/v3/`, never captioned as ours) |
 | [`EventCover.tsx`](EventCover.tsx) | server | 16:9 banner, or a branded cover |
 | [`AddToCalendar.tsx`](AddToCalendar.tsx) | client | Downloads the session as an .ics file |

@@ -4,7 +4,7 @@
    portrait cards (the person rises above the card's top edge) with the story always visible underneath; a closing banner.
    Dark theme follows the reference (navy, violet glow). Light theme is its own light version: cream panel, light cards.
    Motion: brush strokes drift, each person breathes very slowly in depth, the cloud drifts, the underline draws once. Transform and opacity only;
-   nothing rotates. Pause button, and reduced motion holds everything still. */
+   nothing rotates. Reduced motion holds everything still. */
 
 .tf {
   --bg: #FFF7EC;
@@ -49,15 +49,7 @@
 .tf-glow-a { top: -12%; left: 30%; width: 40%; height: 40%; background: radial-gradient(closest-side, rgba(139, 92, 246, .14), transparent); }
 .tf-glow-b { bottom: 0; right: 10%; width: 36%; height: 36%; background: radial-gradient(closest-side, rgba(242, 122, 26, .12), transparent); animation-delay: -4s; }
 
-/* ---- Pause ---- */
-.tf-pause {
-  position: absolute; top: 14px; right: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: .875rem; font-weight: 700; cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-.tf-pause:hover { border-color: color-mix(in oklab, var(--g1) 50%, transparent); }
-.tf-pause svg { width: 14px; height: 14px; fill: currentColor; }
-.tf-pause:focus-visible, .tf-btn:focus-visible, .tf-link:focus-visible { outline: 3px solid var(--g1); outline-offset: 3px; }
+.tf-btn:focus-visible, .tf-link:focus-visible { outline: 3px solid var(--g1); outline-offset: 3px; }
 
 /* ---- Header: heading and sentence on the left, the polaroid on the right ---- */
 .tf-head { display: grid; gap: clamp(24px, 3vw, 48px); align-items: center; }
@@ -264,7 +256,6 @@
 @keyframes tf-cloud { from { transform: translateX(0); } to { transform: translateX(-14px); } }
 @keyframes tf-reveal { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes tf-reveal-back { from { transform: translateX(100%); } to { transform: none; } }
-.tf-paused *, .tf-paused { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .tf *, .tf *::before, .tf *::after { animation: none !important; transition: none !important; }
