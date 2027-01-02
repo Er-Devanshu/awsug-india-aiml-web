@@ -201,7 +201,8 @@
 .ev-steps li { flex: 1 0 auto; }
 .ev-steps button, .ev-steps-wait li { position: relative; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 14px; overflow: hidden; white-space: nowrap; cursor: pointer;
   font: inherit; font-size: .9375rem; font-weight: 700; color: var(--lk-text-2); background: var(--lk-chip); border: 1.5px solid var(--lk-ring); transition: background-color .2s, color .2s, border-color .2s; }
-.ev-steps-wait li { display: grid; place-items: center; cursor: default; }
+.ev-steps-wait { overflow: hidden; }
+.ev-steps-wait li { display: grid; place-items: center; width: auto; cursor: default; }
 .ev-steps button:hover { border-color: var(--sc-a1); color: var(--sc-ink); }
 :where([data-theme="dark"]) .ev-steps button:hover { color: #F6F4FF; }
 .ev-steps button[aria-current="step"] { color: var(--lk-on-text); background: var(--lk-on); border-color: var(--lk-on); }

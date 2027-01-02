@@ -10,8 +10,8 @@ const STEP_MS = 4500;
  * The changing banner stack (see HeroDeck). Every STEP_MS the front banner slides away and the next one comes forward,
  * the two behind shifting up, looping through every card without end. Only the three shown, the next one (so it never
  * flashes blank) and the one leaving are rendered. A banner that fails to load falls back to its local copy, then is
- * skipped. It pauses on hover, on keyboard focus, off screen, in a hidden tab and with the pause button; under
- * reduced motion it stays still. The front banner's alt names its session; nothing is announced when it changes.
+ * skipped. It pauses on hover, off screen and in a hidden tab; under reduced motion it stays still. No pause button
+ * (removed at the team's request, 2 Jan 2027). The front banner's alt names its session; nothing is announced when it changes.
  */
 export function DeckRotate({ cards: all, sizes }: { cards: DeckCard[]; sizes: string }) {
   const [failed, setFailed] = useState<Record<string, number>>({});
@@ -19,8 +19,7 @@ export function DeckRotate({ cards: all, sizes }: { cards: DeckCard[]; sizes: st
   const n = cards.length;
   const [start, setStart] = useState(0);
   const [moved, setMoved] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
-  const [held, setHeld] = useState({ hover: false, focus: false });
+  const [hover, setHover] = useState(false);
   const [env, setEnv] = useState({ visible: false, hidden: false, still: true });
   const [seen, setSeen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -41,7 +40,7 @@ export function DeckRotate({ cards: all, sizes }: { cards: DeckCard[]; sizes: st
     return () => { io.disconnect(); mq.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync); };
   }, []);
 
-  const running = n > 1 && !env.still && env.visible && !env.hidden && !userPaused && !held.hover && !held.focus;
+  const running = n > 1 && !env.still && env.visible && !env.hidden && !hover;
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => { setMoved(true); setStart((s) => s + 1); }, STEP_MS);
@@ -66,10 +65,8 @@ export function DeckRotate({ cards: all, sizes }: { cards: DeckCard[]; sizes: st
       aria-roledescription="banner stack"
       aria-label="Banners of our sessions"
       data-n={Math.min(n, 3)}
-      onMouseEnter={() => setHeld((h) => ({ ...h, hover: true }))}
-      onMouseLeave={() => setHeld((h) => ({ ...h, hover: false }))}
-      onFocus={() => setHeld((h) => ({ ...h, focus: true }))}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHeld((h) => ({ ...h, focus: false })); }}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
     >
       {render.map(({ c, slot }) => {
         const out = slot === n - 1 && slot > 3;
@@ -91,13 +88,6 @@ export function DeckRotate({ cards: all, sizes }: { cards: DeckCard[]; sizes: st
           </div>
         );
       })}
-      {n > 1 && !env.still && (
-        <button type="button" className="evd-toggle" onClick={() => setUserPaused((p) => !p)} aria-pressed={userPaused} aria-label={userPaused ? "Play banners" : "Pause banners"}>
-          {userPaused
-            ? <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
-            : <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>}
-        </button>
-      )}
     </div>
   );
 }

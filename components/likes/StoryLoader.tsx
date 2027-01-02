@@ -11,7 +11,8 @@ function Waiting() {
   return (
     <div className="ev ev-wait">
       <div className="ev-stage" />
-      <ol className="ev-steps ev-steps-wait">{CHAPTERS.map((c) => <li key={c.id}>{c.name}</li>)}</ol>
+      <div className="ev-controls"><ol className="ev-steps ev-steps-wait">{CHAPTERS.map((c) => <li key={c.id}>{c.name}</li>)}</ol></div>
+      <p className="ev-line"><b>{CHAPTERS[0].name}.</b> {CHAPTERS[0].line}</p>
       <ul className="ev-likes" aria-label="What members liked about our events">
         {QUALITIES.map((q) => <li key={q.name}><span>{q.name}</span></li>)}
       </ul>

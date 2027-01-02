@@ -86,3 +86,10 @@ test("format: without page data the feed value stays, and a feed venue is kept",
   const venue = applyFormats(feed, new Map([["999", { online: false, location: "X" }]]))[2];
   assert.equal(venue.location, "Example Tech Park, Level 3 (12 MG Road, Bengaluru, India)");
 });
+
+test("events whose link is not a Meetup page are skipped", () => {
+  const event = (url: string) => `BEGIN:VEVENT\nDTSTART:20270116T133000Z\nSUMMARY:Talk\nURL:${url}\nEND:VEVENT`;
+  const bad = ["javascript:alert(1)", "https://evil.example/events/1/", "http://www.meetup.com/a/events/1/", "https://www.meetup.com.evil.example/", "https://www.meetup.com@evil.example/"];
+  assert.deepEqual(parseIcs(bad.map(event).join("\n")), []);
+  assert.equal(parseIcs(event("https://www.meetup.com/awsaimlindia/events/1/")).length, 1);
+});

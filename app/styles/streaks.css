@@ -2,7 +2,7 @@
    Light follows the owner's "Rewards Hub" picture (lilac-white ground, deep violet panels, orange and gold); dark
    follows his dashboard picture (deep navy, violet, electric blue, teal, gold and orange glow). On this page only,
    both themes may use those colours (owner's request, 28 Dec 2026). Medals are gold, silver and bronze in both.
-   Text never below .875rem. Motion: transform and opacity only, nothing spins; paused by the pause button, off
+   Text never below .875rem. Motion: transform and opacity only, nothing spins; paused off
    screen and in hidden tabs; still under reduced motion (components/rewards/RewardsMotion.tsx). */
 
 .rw {
@@ -65,11 +65,6 @@
 .rw-ph span { font-size: .875rem; font-weight: 700; color: var(--muted); padding: .25rem; text-align: center; overflow-wrap: anywhere; }
 .rw-medal { width: 2.25rem; height: 2.25rem; }
 .rw-medal.rw-ph span { display: none; }
-
-/* Pause */
-.rw-pause { position: absolute; z-index: 5; top: 6.25rem; right: max(1rem, calc((100vw - 84rem) / 2)); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 1.5px solid var(--line); background: var(--soft); color: var(--ink); cursor: pointer; box-shadow: var(--shadow); }
-.rw-pause svg { width: 16px; height: 16px; fill: currentColor; }
 
 /* ================= 1. Hero ================= */
 .rw-hero { display: grid; gap: 2rem 3rem; align-items: center; padding-top: clamp(7rem, 10vw, 8.5rem); }
@@ -138,7 +133,7 @@
 .rw-who { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .rw-user { min-width: 0; overflow-wrap: break-word; }
 .rw-av { flex: none; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; font-size: .875rem; font-weight: 800; letter-spacing: .02em; color: #FFFFFF; }
-.rw-av--0 { background: #6A3FE0; } .rw-av--1 { background: #2F6BFF; } .rw-av--2 { background: #D9480F; } .rw-av--3 { background: #0F8A7E; } .rw-av--4 { background: #B4237A; }
+.rw-av--0 { background: #6A3FE0; } .rw-av--1 { background: #2459E0; } .rw-av--2 { background: #C2410C; } .rw-av--3 { background: #0B7268; } .rw-av--4 { background: #B4237A; }
 .rw-td-n { width: 4.5rem; text-align: right; }
 .rw-pill { display: inline-grid; place-items: center; min-width: 3rem; padding: .25rem .625rem; border-radius: 999px; font-size: .9375rem; font-weight: 850; font-variant-numeric: tabular-nums; color: #FFFFFF; background: linear-gradient(180deg, #6A3FE0, #4A26B0); }
 :where([data-theme="dark"]) .rw-pill { background: linear-gradient(180deg, #7B4DFF, #4A26C8); box-shadow: 0 0 12px -2px rgba(123,77,255,.8); }
@@ -220,7 +215,7 @@
 .rw-full-head .rw-meta { flex: 1 0 100%; margin: 0; }
 .rw-chip { display: inline-flex; padding: .25rem .75rem; border-radius: 999px; font-size: .875rem; font-weight: 800; color: #FFFFFF; background: #2F5BD8; }
 .rw-chip--b { background: #C2410C; } .rw-chip--c { background: #6A3FE0; } .rw-chip--d { background: #0F7A64; }
-:where([data-theme="dark"]) .rw-chip--c { background: #0F8A7E; }
+:where([data-theme="dark"]) .rw-chip--c { background: #0B7268; }
 .rw-places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .375rem 1.25rem; }
 .rw-places li { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .25rem .5rem; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .rw-places li.is-me { border-radius: .75rem; background: color-mix(in srgb, var(--acc) 14%, transparent); }
@@ -288,7 +283,7 @@
 :where([data-theme="dark"]) .rw-lv-dot { background: #0E1240; }
 .rw-lv-dot .rw-ic { width: 1rem; height: 1rem; fill: currentColor; stroke: none; }
 .rw-lv-tab { margin-top: -.875rem; padding: .375rem .875rem; border-radius: .75rem; background: var(--lc); color: #FFFFFF; font-size: .9375rem; font-weight: 850; text-align: center; line-height: 1.2; box-shadow: 0 8px 16px -10px var(--lc); }
-.rw-lv-card--0 .rw-lv-tab { background: #148A55; } .rw-lv-card--3 .rw-lv-tab { background: #C2560C; } .rw-lv-card--4 .rw-lv-tab { background: #C42D55; } .rw-lv-card--1 .rw-lv-tab { background: #2557D6; }
+.rw-lv-card--0 .rw-lv-tab { background: #0F7447; } .rw-lv-card--3 .rw-lv-tab { background: #C2560C; } .rw-lv-card--4 .rw-lv-tab { background: #C42D55; } .rw-lv-card--1 .rw-lv-tab { background: #2557D6; }
 .rw-lv-art { width: 100%; max-width: 9rem; aspect-ratio: 1; height: auto; }
 .rw-lv-item { font-size: 1.0625rem; font-weight: 850; }
 .rw-foot { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0 auto; padding: .625rem 1.25rem; border-radius: 999px; background: var(--soft); border: 1px solid var(--soft-edge); font-size: .875rem; color: var(--muted); }
@@ -329,9 +324,8 @@
 @keyframes rw-breathe { from { transform: scale(1); opacity: .92; } to { transform: scale(1.07); opacity: 1; } }
 @keyframes rw-run { 0% { transform: translateX(-120%); } 70%, 100% { transform: translateX(560%); } }
 @keyframes rw-run-v { 0% { transform: translateY(-120%); } 70%, 100% { transform: translateY(560%); } }
-.rw-hold *, .rw-hidden *, .rw .is-off, .rw .is-off * { animation-play-state: paused !important; }
+.rw-hidden *, .rw .is-off, .rw .is-off * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
-  .rw-pause { display: none; }
   .rw-btn, .rw-panel, .rw-card, .rw-lv-card, .rw-chev, .rw-art img { transition: none; }
   .rw-btn:hover { transform: none; }
 }
@@ -339,7 +333,6 @@
 /* Phones */
 @media (max-width: 639.98px) {
   .rw-hero { padding-top: 9rem; }
-  .rw-pause { top: 5.75rem; }
   .rw-table { padding: .375rem .25rem; }
   .rw-table td { padding: 0 .25rem; font-size: .875rem; }
   .rw-td-place { width: 2.25rem; }
