@@ -217,7 +217,7 @@ flowchart LR
 
 ## 🔐 Security
 
-- **Nothing to steal:** no accounts, no forms, no database, no tracking. The only thing saved is the visitor's theme, in their own browser.
+- **Little to steal:** no tracking, and visitors leave nothing but their theme, in their own browser. Members who sign in share the details listed in the [Privacy notice](app/privacy/page.tsx), kept in Supabase.
 - **Untrusted input:** text from Meetup is shown as plain text, never as HTML.
 - **No secrets in the code:** the site needs no keys today.
 - **Few dependencies:** three runtime packages, pinned by a lockfile.
