@@ -62,7 +62,12 @@ export function toIst(value: string, tzid?: string): string | undefined {
   return `${ist.getUTCFullYear()}-${p(ist.getUTCMonth() + 1)}-${p(ist.getUTCDate())}T${p(ist.getUTCHours())}:${p(ist.getUTCMinutes())}:${p(ist.getUTCSeconds())}+05:30`;
 }
 
-/** Parse VEVENTs from an iCal feed. Events without a title, start or link are skipped. Sorted soonest first. */
+/** Event links become hrefs, so only real Meetup pages are accepted (never javascript: or another site). */
+export const isMeetupUrl = (url: string): boolean => {
+  try { return new URL(url).origin === "https://www.meetup.com"; } catch { return false; }
+};
+
+/** Parse VEVENTs from an iCal feed. Events without a title, start or Meetup link are skipped. Sorted soonest first. */
 export function parseIcs(text: string): MeetupEvent[] {
   const events: MeetupEvent[] = [];
   let cur: Record<string, { value: string; params: Record<string, string> }> | null = null;
@@ -73,7 +78,7 @@ export function parseIcs(text: string): MeetupEvent[] {
         const start = cur.DTSTART && toIst(cur.DTSTART.value, cur.DTSTART.params.TZID);
         const title = cur.SUMMARY && unescapeText(cur.SUMMARY.value);
         const url = cur.URL?.value.trim();
-        if (start && title && url && cur.STATUS?.value !== "CANCELLED") {
+        if (start && title && url && isMeetupUrl(url) && cur.STATUS?.value !== "CANCELLED") {
           const loc = cur.LOCATION ? unescapeText(cur.LOCATION.value) : "";
           // Online only when Meetup says so. The feed often has no LOCATION at all (online or not), so a missing
           // venue means "in person" here; the event format from Meetup's events page (formatsFrom) then corrects it.
